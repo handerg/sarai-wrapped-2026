@@ -971,22 +971,24 @@ img {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  height: 175px;
   align-items: end;
+  padding-top: 22px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
 
 .s-bar-col {
-  height: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 7px;
 }
 
 .s-peak-tag {
+  position: absolute;
+  top: -24px;
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.14em;
@@ -994,6 +996,7 @@ img {
   border-radius: 99px;
   background: var(--crimson);
   color: var(--ivory);
+  white-space: nowrap;
 }
 
 .s-bar-val {
@@ -1005,6 +1008,14 @@ img {
 .s-bar-col.is-peak .s-bar-val {
   color: var(--ivory);
   font-weight: 700;
+}
+
+.s-bar-track {
+  width: 100%;
+  height: 132px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .s-bar-pillar {
