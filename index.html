@@ -15,10 +15,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background Layers -->
-  <div class="ambient-bg" aria-hidden="true">
+  <!-- Ambient Dynamic Background + Starfield & Shooting Stars Canvas -->
+  <div class="ambient-bg" id="ambient-bg" data-theme="0" aria-hidden="true">
+    <div class="bg-aurora aurora-a"></div>
+    <div class="bg-aurora aurora-b"></div>
+    <div class="bg-aurora aurora-c"></div>
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
+    <canvas id="cosmos-canvas"></canvas>
     <div class="grain-overlay"></div>
   </div>
 
@@ -54,6 +58,7 @@
             </button>
 
             <button class="pill-track-trigger" id="pill-drawer-btn" aria-label="Cambiar canción">
+              <img class="pill-cover" id="pill-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="Portada" />
               <span class="eq-bars" id="eq-bars" aria-hidden="true">
                 <span></span><span></span><span></span>
               </span>
@@ -445,10 +450,15 @@
 
           <div class="soundtrack-card reveal" style="--d: 0.16s">
             <div class="vinyl-header">
-              <div class="vinyl-disc" id="vinyl-disc">
-                <div class="vinyl-grooves"></div>
-                <div class="vinyl-label">
-                  <span>S</span>
+              <div class="cover-vinyl-stack">
+                <div class="album-cover-frame">
+                  <img id="np-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="Portada de canción" />
+                </div>
+                <div class="vinyl-disc" id="vinyl-disc">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-label">
+                    <img id="vinyl-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="" />
+                  </div>
                 </div>
               </div>
 
@@ -683,10 +693,19 @@
 
             <div class="summary-tracks">
               <span class="summary-subhead">TOP 3 CANCIONES QUE ME RECUERDAN A TI</span>
-              <ol>
-                <li><span>Online</span><em>Aribela</em></li>
-                <li><span>WO OH OH</span><em>Omar Courtz &amp; Roa</em></li>
-                <li><span>Hecha Pa' Mí</span><em>Grupo Frontera</em></li>
+              <ol class="summary-track-list">
+                <li>
+                  <img src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="Online" />
+                  <span>Online</span><em>Aribela</em>
+                </li>
+                <li>
+                  <img src="https://i.ytimg.com/vi/nONFnjR5VFI/hqdefault.jpg" alt="WO OH OH" />
+                  <span>WO OH OH</span><em>Omar Courtz &amp; Roa</em>
+                </li>
+                <li>
+                  <img src="https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg" alt="Hecha Pa' Mí" />
+                  <span>Hecha Pa' Mí</span><em>Grupo Frontera</em>
+                </li>
               </ol>
             </div>
 
@@ -719,7 +738,10 @@
         <span>Anterior</span>
       </button>
 
-      <span class="nav-hint" id="nav-hint">Desliza o usa las flechas</span>
+      <div class="block-song-chip" id="block-song-chip" title="Canción de este bloque">
+        <img id="block-chip-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="" />
+        <span id="block-chip-text">Bloque · Online</span>
+      </div>
 
       <button class="nav-btn next" id="next-slide-btn" aria-label="Siguiente">
         <span>Siguiente</span>

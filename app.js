@@ -11,21 +11,30 @@
       id: 'G9YbYu37Gk0',
       title: 'Online',
       artist: 'Aribela',
+      cover: 'https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg',
+      blockLabel: 'Bloque I · Inicio y Números',
       note: 'Porque incluso a través de una pantalla lograste estar presente en cada parte de mi día.'
     },
     {
       id: 'nONFnjR5VFI',
       title: 'WO OH OH',
       artist: 'Omar Courtz & Roa',
+      cover: 'https://i.ytimg.com/vi/nONFnjR5VFI/hqdefault.jpg',
+      blockLabel: 'Bloque II · Rituales y Galería',
       note: 'Tiene esa vibra nocturna que me devuelve directo a nuestras conversaciones hasta tarde.'
     },
     {
       id: 'IbE7peGTpmc',
       title: "Hecha Pa' Mí",
       artist: 'Grupo Frontera',
+      cover: 'https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg',
+      blockLabel: 'Bloque III · Puzzles y Carta',
       note: 'Sin rodeos: la escucho y no hay forma de que no piense en ti.'
     }
   ];
+
+  // Maps each slide index (0..10) to its musical block (0, 1, or 2)
+  const SLIDE_TO_BLOCK = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2];
 
   const PHOTOS = [
     {
@@ -108,12 +117,15 @@
   let currentSlide = 0;
   let statsAnimated = false;
 
-  // Music State
+  // Music State — starts on a random song automatically
   let ytPlayer = null;
   let ytReady = false;
-  let currentTrackIndex = 0;
+  let currentTrackIndex = Math.floor(Math.random() * TRACKS.length);
+  let lastBlockIndex = null;
   let isPlaying = false;
-  let pendingPlay = false;
+  let userPaused = false;
+  let pendingPlay = true;
+  let unlockedAudio = false;
 
   // Puzzle State
   let puzzleOrder = [];
@@ -140,18 +152,26 @@
   const gotoLetterBtn = document.getElementById('goto-letter-btn');
   const slidesViewport = document.getElementById('slides-viewport');
 
-  // Music DOM
+  // Music & Theme DOM
+  const ambientBg = document.getElementById('ambient-bg');
+  const cosmosCanvas = document.getElementById('cosmos-canvas');
   const musicPillWrap = document.querySelector('.music-pill-wrap');
   const musicPill = document.getElementById('music-pill');
   const pillPlayBtn = document.getElementById('pill-play-btn');
   const pillNextBtn = document.getElementById('pill-next-btn');
   const pillDrawerBtn = document.getElementById('pill-drawer-btn');
+  const pillCover = document.getElementById('pill-cover');
   const pillTrackTitle = document.getElementById('pill-track-title');
   const pillTrackArtist = document.getElementById('pill-track-artist');
   const musicDrawer = document.getElementById('music-drawer');
   const drawerList = document.getElementById('drawer-list');
 
+  const blockChipCover = document.getElementById('block-chip-cover');
+  const blockChipText = document.getElementById('block-chip-text');
+
   const vinylDisc = document.getElementById('vinyl-disc');
+  const npCover = document.getElementById('np-cover');
+  const vinylCover = document.getElementById('vinyl-cover');
   const npStatus = document.getElementById('np-status');
   const npTitle = document.getElementById('np-title');
   const npArtist = document.getElementById('np-artist');
@@ -209,7 +229,7 @@
     }
   }
 
-  function goToSlide(index) {
+  function goToSlide(index, isInitial = false) {
     if (index < 0 || index >= totalSlides) return;
     currentSlide = index;
 
@@ -230,6 +250,33 @@
 
     prevSlideBtn.disabled = currentSlide === 0;
     nextSlideBtn.disabled = currentSlide === totalSlides - 1;
+
+    // Update dynamic per-slide atmospheric background
+    if (ambientBg) {
+      ambientBg.setAttribute('data-theme', String(currentSlide));
+    }
+
+    // Trigger a graceful shooting star on slide change
+    if (!isInitial && typeof spawnShootingStar === 'function') {
+      spawnShootingStar();
+    }
+
+    // Sync block song when transitioning between chapters (after initial random cover song)
+    const blockIdx = SLIDE_TO_BLOCK[currentSlide];
+    const blockTrack = TRACKS[blockIdx];
+    if (blockChipCover && blockChipText && blockTrack) {
+      blockChipCover.src = blockTrack.cover;
+      blockChipText.textContent = `${blockTrack.title} · ${blockTrack.artist}`;
+    }
+
+    if (!isInitial && lastBlockIndex !== null && blockIdx !== lastBlockIndex) {
+      lastBlockIndex = blockIdx;
+      if (!userPaused && currentTrackIndex !== blockIdx) {
+        playTrack(blockIdx, true);
+      }
+    } else if (lastBlockIndex === null) {
+      lastBlockIndex = blockIdx;
+    }
 
     if (currentSlide === 1 && !statsAnimated) {
       statsAnimated = true;
@@ -262,7 +309,10 @@
   nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
 
   startBtn.addEventListener('click', () => {
-    playTrack(currentTrackIndex, true);
+    userPaused = false;
+    if (!isPlaying) {
+      playTrack(currentTrackIndex, true);
+    }
     goToSlide(1);
   });
 
@@ -306,31 +356,37 @@
     TRACKS.forEach((track, idx) => {
       const isCurrent = idx === currentTrackIndex;
 
-      // Floating drawer item
+      // Floating drawer item with album cover
       const dBtn = document.createElement('button');
       dBtn.className = `drawer-item${isCurrent ? ' active' : ''}`;
       dBtn.innerHTML = `
-        <div>
-          <span class="drawer-item-title">${track.title}</span>
-          <span class="drawer-item-artist">${track.artist}</span>
+        <div class="drawer-item-left">
+          <img class="drawer-item-cover" src="${track.cover}" alt="${track.title}" />
+          <div>
+            <span class="drawer-item-title">${track.title}</span>
+            <span class="drawer-item-artist">${track.artist}</span>
+          </div>
         </div>
         <span class="drawer-item-num">0${idx + 1}</span>
       `;
       dBtn.addEventListener('click', () => {
+        userPaused = false;
         playTrack(idx, true);
         closeMusicDrawer();
       });
       drawerList.appendChild(dBtn);
 
-      // Soundtrack slide row
+      // Soundtrack slide row with album cover & block label
       const sBtn = document.createElement('button');
       sBtn.className = `track-row${isCurrent ? ' active' : ''}`;
       sBtn.innerHTML = `
         <div class="track-row-left">
           <span class="track-idx">0${idx + 1}</span>
+          <img class="track-row-cover" src="${track.cover}" alt="${track.title}" />
           <div>
             <span class="track-row-name">${track.title}</span>
             <span class="track-row-artist">${track.artist}</span>
+            <span class="track-row-block">${track.blockLabel}</span>
           </div>
         </div>
         <span class="track-row-status">${isCurrent ? (isPlaying ? 'SONANDO' : 'PAUSADA') : 'ESCUCHAR'}</span>
@@ -339,6 +395,7 @@
         if (idx === currentTrackIndex && isPlaying) {
           togglePlay();
         } else {
+          userPaused = false;
           playTrack(idx, true);
         }
       });
@@ -348,9 +405,12 @@
 
   function syncMusicUI() {
     const track = TRACKS[currentTrackIndex];
+    pillCover.src = track.cover;
     pillTrackTitle.textContent = track.title;
     pillTrackArtist.textContent = track.artist;
 
+    npCover.src = track.cover;
+    vinylCover.src = track.cover;
     npTitle.textContent = track.title;
     npArtist.textContent = track.artist;
     npNote.textContent = track.note;
@@ -370,6 +430,7 @@
 
     if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
       if (autoPlay) {
+        ytPlayer.unMute();
         ytPlayer.loadVideoById(track.id);
         ytPlayer.playVideo();
         isPlaying = true;
@@ -390,14 +451,35 @@
       return;
     }
     if (isPlaying) {
+      userPaused = true;
       ytPlayer.pauseVideo();
       isPlaying = false;
     } else {
+      userPaused = false;
+      ytPlayer.unMute();
       ytPlayer.playVideo();
       isPlaying = true;
     }
     syncMusicUI();
   }
+
+  // Seamless first-interaction audio unlock if browser blocked unmuted autoplay
+  function unlockAudioOnGesture() {
+    if (unlockedAudio) return;
+    unlockedAudio = true;
+    if (!userPaused && ytReady && ytPlayer) {
+      ytPlayer.unMute();
+      if (!isPlaying) {
+        ytPlayer.playVideo();
+      }
+    }
+    document.removeEventListener('pointerdown', unlockAudioOnGesture);
+    document.removeEventListener('touchstart', unlockAudioOnGesture);
+    document.removeEventListener('keydown', unlockAudioOnGesture);
+  }
+  document.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+  document.addEventListener('touchstart', unlockAudioOnGesture, { passive: true });
+  document.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
 
   function closeMusicDrawer() {
     musicDrawer.hidden = true;
@@ -429,14 +511,14 @@
   stPrevBtn.addEventListener('click', () => playTrack(currentTrackIndex - 1, true));
   stNextBtn.addEventListener('click', () => playTrack(currentTrackIndex + 1, true));
 
-  // YouTube IFrame API Global Callback
+  // YouTube IFrame API Global Callback — attempts immediate random autoplay
   window.onYouTubeIframeAPIReady = () => {
     ytPlayer = new YT.Player('yt-player', {
       height: '1',
       width: '1',
-      videoId: TRACKS[0].id,
+      videoId: TRACKS[currentTrackIndex].id,
       playerVars: {
-        autoplay: 0,
+        autoplay: 1,
         controls: 0,
         playsinline: 1,
         rel: 0,
@@ -445,9 +527,10 @@
       events: {
         onReady: () => {
           ytReady = true;
-          if (pendingPlay) {
+          if (pendingPlay && !userPaused) {
             pendingPlay = false;
-            playTrack(currentTrackIndex, true);
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
           }
         },
         onStateChange: (event) => {
@@ -696,9 +779,163 @@
     envelopeStage.hidden = false;
   });
 
+  /* ========================================================================
+     7. COSMOS CANVAS — TWINKLING STARS & SHOOTING STARS (ESTRELLAS FUGACES)
+     ======================================================================== */
+  let spawnShootingStar = null;
+
+  function initCosmos() {
+    if (!cosmosCanvas) return;
+    const ctx = cosmosCanvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const stars = [];
+    const shooters = [];
+
+    const STAR_COLORS = [
+      '247, 241, 235',
+      '216, 184, 146',
+      '224, 150, 165'
+    ];
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cosmosCanvas.width = Math.floor(width * dpr);
+      cosmosCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      stars.length = 0;
+      const count = Math.min(95, Math.max(55, Math.floor((width * height) / 14000)));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.35 + 0.35,
+          vx: (Math.random() - 0.5) * 0.09,
+          vy: (Math.random() - 0.5) * 0.06,
+          baseAlpha: Math.random() * 0.45 + 0.18,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: Math.random() * 0.02 + 0.008,
+          color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)]
+        });
+      }
+    }
+
+    spawnShootingStar = () => {
+      const fromRight = Math.random() > 0.35;
+      const startX = fromRight
+        ? width * (0.45 + Math.random() * 0.55)
+        : width * (Math.random() * 0.55);
+      const startY = Math.random() * height * 0.45;
+      const angle = fromRight
+        ? Math.PI * (0.68 + Math.random() * 0.14)
+        : Math.PI * (0.18 + Math.random() * 0.14);
+      const speed = 7 + Math.random() * 6;
+
+      shooters.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 75 + Math.random() * 95,
+        life: 0,
+        maxLife: 44 + Math.random() * 28,
+        tint: Math.random() > 0.35 ? '247, 241, 235' : '216, 184, 146'
+      });
+    };
+
+    let nextShooterDelay = 1200;
+    let lastTime = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw drifting twinkling stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += s.twinkleSpeed;
+
+        if (s.x < -5) s.x = width + 5;
+        if (s.x > width + 5) s.x = -5;
+        if (s.y < -5) s.y = height + 5;
+        if (s.y > height + 5) s.y = -5;
+
+        const alpha = s.baseAlpha + Math.sin(s.phase) * 0.2;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.color}, ${Math.max(0.05, alpha).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Spawn periodic shooting stars
+      nextShooterDelay -= dt;
+      if (nextShooterDelay <= 0) {
+        spawnShootingStar();
+        nextShooterDelay = 2000 + Math.random() * 2600;
+      }
+
+      // Draw & update shooting stars
+      for (let i = shooters.length - 1; i >= 0; i--) {
+        const sh = shooters[i];
+        sh.x += sh.vx;
+        sh.y += sh.vy;
+        sh.life++;
+
+        const progress = sh.life / sh.maxLife;
+        const opacity = progress < 0.2
+          ? progress / 0.2
+          : Math.max(0, 1 - (progress - 0.2) / 0.8);
+
+        const speedMag = Math.hypot(sh.vx, sh.vy) || 1;
+        const tailX = sh.x - (sh.vx / speedMag) * sh.len;
+        const tailY = sh.y - (sh.vy / speedMag) * sh.len;
+
+        const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(${sh.tint}, ${(opacity * 0.92).toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(196, 39, 68, ${(opacity * 0.45).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(196, 39, 68, 0)');
+
+        ctx.beginPath();
+        ctx.moveTo(sh.x, sh.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Crisp star head glow
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 245, ${(opacity * 0.95).toFixed(3)})`;
+        ctx.fill();
+
+        if (sh.life >= sh.maxLife) {
+          shooters.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  }
+
   /* ---------- INIT ---------- */
+  initCosmos();
   buildProgressSegments();
-  goToSlide(0);
+  goToSlide(0, true);
   syncMusicUI();
   selectPhoto(0);
   initPuzzle();
