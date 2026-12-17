@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SARAI WRAPPED 2026 — Tactile Physics, Confetti, Fireworks & Music Engine
+   SARAI WRAPPED 2026 — 9 Distinct Chapters · Tactile Physics & FX Engine
    ========================================================================== */
 
 (() => {
@@ -12,57 +12,90 @@
       title: 'Online',
       artist: 'Aribela',
       cover: 'https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg',
-      blockLabel: 'Bloque I · Inicio y Números',
-      note: 'Porque incluso a través de una pantalla lograste estar presente en cada parte de mi día.'
+      blockLabel: 'Bloque I · Inicio y Tus Favoritos',
+      note: 'Presente en mi día incluso a través de una pantalla.'
     },
     {
       id: 'nONFnjR5VFI',
       title: 'WO OH OH',
       artist: 'Omar Courtz & Roa',
       cover: 'https://i.ytimg.com/vi/nONFnjR5VFI/hqdefault.jpg',
-      blockLabel: 'Bloque II · Rituales y Galería',
-      note: 'Tiene esa vibra nocturna que me devuelve directo a nuestras conversaciones hasta tarde.'
+      blockLabel: 'Bloque II · Planes, Cartas y Fotos',
+      note: 'Vibra nocturna directo a nuestras conversaciones.'
     },
     {
       id: 'IbE7peGTpmc',
       title: "Hecha Pa' Mí",
       artist: 'Grupo Frontera',
       cover: 'https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg',
-      blockLabel: 'Bloque III · Puzzles y Carta',
-      note: 'Sin rodeos: la escucho y no hay forma de que no piense en ti.'
+      blockLabel: 'Bloque III · Soundtrack, Puzzle y Carta',
+      note: 'Suena y no hay forma de no pensar en ti.'
     }
   ];
 
-  const SLIDE_TO_BLOCK = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2];
+  // 9 slides mapped cleanly to the 3 musical blocks (3 slides per block)
+  const SLIDE_TO_BLOCK = [0, 0, 0, 1, 1, 1, 2, 2, 2];
 
-  const RITUALS = [
+  const COLLAGE_ITEMS = [
     {
-      num: '01 / 04',
+      img: 'img/collage-sushi.jpg',
+      title: 'Sushi',
+      note: 'Siempre de camarones. Nunca falla.',
+      rot: -3.2
+    },
+    {
+      img: 'img/collage-flips.jpg',
+      title: 'Flips',
+      note: 'De cualquier sabor, todos te gustan.',
+      rot: 2.6
+    },
+    {
+      img: 'img/collage-empanadas.jpg',
+      title: 'Empanadas',
+      note: 'De carne o mariscos. Y si es con malta, mejor.',
+      rot: -2.1
+    },
+    {
+      img: 'img/collage-gatorade.jpg',
+      title: 'Gatorade',
+      note: 'Literalmente: amor eterno al Gatorade.',
+      rot: 3.1
+    },
+    {
+      img: 'img/collage-acai.jpg',
+      title: 'Açai y fresa',
+      note: 'Con kiwi y chocolate. Cero mantecado.',
+      rot: -2.7
+    },
+    {
+      img: 'img/collage-mani.jpg',
+      title: 'Maní',
+      note: 'Otro amor eterno tuyo.',
+      rot: 2.2
+    }
+  ];
+
+  const PLANS = [
+    {
+      num: '01 / 03',
       tag: 'PLAN NOCTURNO',
-      title: 'Series y películas',
-      text: 'Desde ese clásico "¿seguimos viendo la serie hoy?" hasta elegir película de madrugada solo para quedarnos un rato más conectados.',
+      title: 'Series juntos',
+      text: 'El clásico "¿seguimos viendo la serie hoy?" cuando ya casi todo el mundo dormía.',
       icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>'
     },
     {
-      num: '02 / 04',
-      tag: 'RIVALIDAD OFICIAL',
-      title: 'Partidas de Plato',
-      text: 'Pool, Ludo y el eterno dilema de las 9 PM: "¿serie o Plato?". Siempre terminaba siendo la mejor excusa para picarnos y reír.',
-      icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="15" y1="13" x2="15.01" y2="13"></line><line x1="18" y1="11" x2="18.01" y2="11"></line><rect x="2" y="6" width="20" height="12" rx="4"></rect></svg>'
-    },
-    {
-      num: '03 / 04',
-      tag: 'ICÓNICAS',
-      title: '185 videonotas',
-      text: 'Más que mensajes, se volvieron mi parte favorita del día. Cuando llegan varias seguidas contándome tu rutina me cambian el ánimo al segundo.',
+      num: '02 / 03',
+      tag: 'CINE IMPROVISADO',
+      title: 'Películas',
+      text: 'Elegir una peli a última hora como excusa perfecta para quedarnos conectados.',
       icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
     },
     {
-      num: '04 / 04',
-      tag: 'HORA PICO',
-      title: 'Noches de 9 a 11',
-      text: 'Justo cuando el ruido del día bajaba era cuando más hablábamos. Casi dos mil mensajes por hora en ese tramo.',
-      icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+      num: '03 / 03',
+      tag: 'REVANCHA',
+      title: 'Partidas de Plato',
+      text: 'Pool, Ludo y el dilema oficial de cada noche: "¿serie o Plato?".',
+      icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="15" y1="13" x2="15.01" y2="13"></line><line x1="18" y1="11" x2="18.01" y2="11"></line><rect x="2" y="6" width="20" height="12" rx="4"></rect></svg>'
     }
   ];
 
@@ -71,25 +104,25 @@
       code: 'CARTA 01',
       rarity: 'ICÓNICA',
       title: 'Tu pelo rojo',
-      text: 'Siempre que me cruzo en la calle con un cabello así, volteo automáticamente a ver si eres tú.'
+      text: 'Cada vez que me cruzo con uno en la calle, volteo a ver si eres tú.'
     },
     {
       code: 'CARTA 02',
       rarity: 'INOLVIDABLE',
       title: 'Tu risa',
-      text: 'Tiene algo genuino y contagioso. Es imposible escucharte reír sin que a mí también se me escape una sonrisa.'
+      text: 'Imposible escucharla sin que me cambie el ánimo al segundo.'
     },
     {
       code: 'CARTA 03',
       rarity: 'HIPNÓTICA',
       title: 'Tus ojos café',
-      text: 'Ese café profundo tuyo, honestamente, me quita el sueño. Hay miradas que se quedan y la tuya es una.'
+      text: 'Ese tono café que honestamente me quita el sueño.'
     },
     {
       code: 'CARTA 04',
       rarity: 'FAVORITA',
       title: 'Tus videonotas',
-      text: 'Son completamente icónicas. Ver varias seguidas tuyas contándome cualquier historia me alegra el día entero.'
+      text: 'Son icónicas. Cuando mandas varias seguidas me alegras el día entero.'
     }
   ];
 
@@ -98,58 +131,22 @@
       src: 'img/foto-3.jpeg',
       stamp: 'TOP 01 // 03',
       pos: 'center 18%',
-      title: 'Elegancia sin esfuerzo',
-      caption: 'Ese porte, el contraste del negro con tu cabello rojo y la seguridad con la que te ves aquí. Simplemente espectacular.'
+      title: 'Porte sin esfuerzo',
+      caption: 'Negro, cabello rojo y esa seguridad tuya. Simplemente espectacular.'
     },
     {
       src: 'img/foto-1.jpeg',
       stamp: 'TOP 02 // 03',
       pos: 'center 32%',
-      title: 'Todas mis debilidades juntas',
-      caption: 'Tus ojos café, ese delineado perfecto, tus lentes, el collar con la S y el tono de tu cabello. Imposible no guardarla.'
+      title: 'Ojos, lentes y la S',
+      caption: 'Todo lo que me gusta de tu mirada en una sola foto.'
     },
     {
       src: 'img/foto-2.jpeg',
       stamp: 'TOP 03 // 03',
       pos: 'center 22%',
-      title: 'Tu versión más natural',
-      caption: 'Esa sonrisa sutil y esa mirada cercana con la que te ves increíble incluso en un día cualquiera de trabajo.'
-    }
-  ];
-
-  const TRIVIA = [
-    {
-      question: '¿Cuál fue nuestro mes récord en mensajes?',
-      options: [
-        'Septiembre (cuando empezamos)',
-        'Octubre (noches de Plato)',
-        'Noviembre (9,370 mensajes)'
-      ],
-      correct: 2,
-      feedbackCorrect: 'Exacto. En noviembre rompimos todos los récords, incluyendo 2,929 mensajes en una sola semana.',
-      feedbackWrong: 'Casi. Fue noviembre, con 9,370 mensajes en total y 2,929 en una sola semana.'
-    },
-    {
-      question: '¿Cuántas videonotas icónicas me enviaste en estos meses?',
-      options: [
-        '42 videonotas',
-        '185 videonotas',
-        '95 videonotas'
-      ],
-      correct: 1,
-      feedbackCorrect: 'Correcto: 185 videonotas. Y cada vez que llegaban varias seguidas, me alegrabas el día.',
-      feedbackWrong: 'Fueron nada menos que 185 videonotas, y todas valieron oro.'
-    },
-    {
-      question: 'Cuando llegaba la noche, ¿cuál era nuestro clásico dilema?',
-      options: [
-        '¿Serie, película o partida de Plato?',
-        '¿Salir a correr a las 10 PM?',
-        '¿Dormir temprano a las 8 PM?'
-      ],
-      correct: 0,
-      feedbackCorrect: 'Obvio. Entre series, películas y partidas de Pool o Ludo en Plato siempre encontrábamos plan.',
-      feedbackWrong: 'Nuestro clásico siempre fue elegir entre ver serie, película o echarnos unas partidas en Plato.'
+      title: 'Al natural',
+      caption: 'Esa sonrisa sutil con la que te ves increíble cualquier día.'
     }
   ];
 
@@ -172,10 +169,8 @@
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
   let currentSlide = 0;
-  let statsAnimated = false;
-  let finalFireworksFired = false;
 
-  // Music State — starts randomly
+  // Music State — random song on entry
   let ytPlayer = null;
   let ytReady = false;
   let currentTrackIndex = Math.floor(Math.random() * TRACKS.length);
@@ -185,7 +180,7 @@
   let pendingPlay = true;
   let unlockedAudio = false;
 
-  // Interactive decks state
+  // Interactive sections state
   let ritualIndex = 0;
   let polaroidIndex = 0;
   let packOpened = false;
@@ -195,11 +190,6 @@
   let selectedTilePos = null;
   let puzzleMoves = 0;
   let puzzleSolved = false;
-
-  // Trivia State
-  let triviaIndex = 0;
-  let triviaScore = 0;
-  let triviaAnswered = false;
 
   // Letter State
   const REQUIRED_TAPS = 12;
@@ -221,10 +211,16 @@
   const unlockLabel = document.getElementById('unlock-label');
   const unlockKnob = document.getElementById('unlock-knob');
 
-  // Slide 2 celebrate
-  const celebrateNumbersBtn = document.getElementById('celebrate-numbers-btn');
+  // Slide 2 origin
+  const originShot = document.getElementById('origin-shot');
+  const originSparkBtn = document.getElementById('origin-spark-btn');
 
-  // Slide 4 Ritual Deck
+  // Slide 3 collage
+  const scrapbookCollage = document.getElementById('scrapbook-collage');
+  const ccTitle = document.getElementById('cc-title');
+  const ccNote = document.getElementById('cc-note');
+
+  // Slide 4 Plans Deck
   const ritualDeck = document.getElementById('ritual-deck');
   const ritualCounter = document.getElementById('ritual-counter');
   const ritualPrevBtn = document.getElementById('ritual-prev-btn');
@@ -280,16 +276,7 @@
   const puzzleSolveBtn = document.getElementById('puzzle-solve-btn');
   const puzzleReward = document.getElementById('puzzle-reward');
 
-  // Trivia DOM
-  const triviaStep = document.getElementById('trivia-step');
-  const triviaScorePill = document.getElementById('trivia-score-pill');
-  const triviaQuestion = document.getElementById('trivia-question');
-  const triviaOptions = document.getElementById('trivia-options');
-  const triviaFeedback = document.getElementById('trivia-feedback');
-  const triviaNextBtn = document.getElementById('trivia-next-btn');
-  const triviaRetryBtn = document.getElementById('trivia-retry-btn');
-
-  // Letter & Final DOM
+  // Letter DOM
   const envelopeStage = document.getElementById('envelope-stage');
   const envelopeTrigger = document.getElementById('envelope-trigger');
   const sealRingFill = document.getElementById('seal-ring-fill');
@@ -300,10 +287,9 @@
   const resealBtn = document.getElementById('reseal-btn');
   const fireworksBtn = document.getElementById('fireworks-btn');
   const restartBtn = document.getElementById('restart-btn');
-  const gotoLetterBtn = document.getElementById('goto-letter-btn');
 
   /* ========================================================================
-     1. CONFETTI & FIREWORKS FX ENGINE (#fx-canvas)
+     1. CONFETTI & FIREWORKS FX ENGINE
      ======================================================================== */
   const FX_PALETTE = ['#cf2a49', '#9e1b32', '#dfc19a', '#f8f2ec', '#b83254', '#e8c9a0'];
   const confettiParticles = [];
@@ -333,7 +319,6 @@
     function loopFX() {
       fxCtx.clearRect(0, 0, fxW, fxH);
 
-      // Update & draw 3D tumbling confetti
       for (let i = confettiParticles.length - 1; i >= 0; i--) {
         const p = confettiParticles[i];
         p.vx *= 0.985;
@@ -357,12 +342,9 @@
         fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         fxCtx.restore();
 
-        if (p.life >= p.maxLife || p.y > fxH + 30) {
-          confettiParticles.splice(i, 1);
-        }
+        if (p.life >= p.maxLife || p.y > fxH + 30) confettiParticles.splice(i, 1);
       }
 
-      // Update & draw firework rockets
       for (let i = fireworkRockets.length - 1; i >= 0; i--) {
         const r = fireworkRockets[i];
         r.prevX = r.x;
@@ -389,7 +371,6 @@
         }
       }
 
-      // Update & draw firework sparks
       for (let i = fireworkSparks.length - 1; i >= 0; i--) {
         const s = fireworkSparks[i];
         s.prevX = s.x;
@@ -411,9 +392,7 @@
         fxCtx.stroke();
         fxCtx.globalAlpha = 1;
 
-        if (s.life >= s.maxLife) {
-          fireworkSparks.splice(i, 1);
-        }
+        if (s.life >= s.maxLife) fireworkSparks.splice(i, 1);
       }
 
       requestAnimationFrame(loopFX);
@@ -445,7 +424,7 @@
     }
   }
 
-  function burstSparks(x, y, count = 22) {
+  function burstSparks(x, y, count = 20) {
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 1.8 + Math.random() * 4.8;
@@ -679,7 +658,6 @@
       spawnShootingStar();
     }
 
-    // Sync block music & chip
     const blockIdx = SLIDE_TO_BLOCK[currentSlide];
     const blockTrack = TRACKS[blockIdx];
     if (blockChipCover && blockChipText && blockTrack) {
@@ -696,46 +674,15 @@
       lastBlockIndex = blockIdx;
     }
 
-    if (currentSlide === 1 && !statsAnimated) {
-      statsAnimated = true;
-      animateCounters();
-    }
-
-    if (currentSlide === 10 && !finalFireworksFired) {
-      finalFireworksFired = true;
-      launchFireworks(4);
-    }
-
     closeMusicDrawer();
-  }
-
-  function animateCounters() {
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const target = parseInt(el.getAttribute('data-count'), 10);
-      const duration = 1100;
-      const startTime = performance.now();
-      function tick(now) {
-        const p = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString('es-ES');
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
   }
 
   prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
   nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
   restartBtn.addEventListener('click', () => {
     resetSlideUnlock();
     goToSlide(0);
-  });
-  gotoLetterBtn.addEventListener('click', () => goToSlide(9));
-
-  celebrateNumbersBtn.addEventListener('click', () => {
-    const rect = celebrateNumbersBtn.getBoundingClientRect();
-    fireConfetti(rect.left + rect.width / 2, rect.top, 65);
-    launchFireworks(3);
   });
 
   fireworksBtn.addEventListener('click', () => {
@@ -748,15 +695,14 @@
     if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
   });
 
-  // Slide-level horizontal swipe (ignored when interacting with draggable controls)
+  // Slide-level horizontal swipe (ignored on interactive widgets)
   let touchStartX = 0;
   let touchStartY = 0;
   let ignoreSlideSwipe = false;
 
   slidesViewport.addEventListener('touchstart', (e) => {
-    const target = e.target;
     ignoreSlideSwipe = Boolean(
-      target.closest('#slide-unlock, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
+      e.target.closest('#slide-unlock, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
     );
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
@@ -827,7 +773,6 @@
     if (!unlockDragging) return;
     unlockDragging = false;
     if (!unlockMoved) {
-      // Single click fallback smoothly slides and unlocks!
       const maxDist = slideUnlock.clientWidth - unlockKnob.clientWidth - 10;
       unlockKnob.style.transition = 'transform 0.35s var(--ease-out)';
       unlockFill.style.transition = 'width 0.35s var(--ease-out)';
@@ -841,24 +786,65 @@
   });
 
   /* ========================================================================
-     5. SLIDE 4 — DRAGGABLE / PUSHABLE RITUAL CARD DECK
+     5. SLIDE 2 — 29 DE AGOSTO INTERACTION
+     ======================================================================== */
+  if (originShot) {
+    originShot.addEventListener('click', () => {
+      originShot.classList.toggle('zoomed');
+      const r = originShot.getBoundingClientRect();
+      burstSparks(r.left + r.width / 2, r.top + r.height / 2, 20);
+    });
+  }
+
+  if (originSparkBtn) {
+    originSparkBtn.addEventListener('click', () => {
+      const r = originSparkBtn.getBoundingClientRect();
+      fireConfetti(r.left + r.width / 2, r.top, 60);
+    });
+  }
+
+  /* ========================================================================
+     6. SLIDE 3 — INTERACTIVE SCRAPBOOK COLLAGE
+     ======================================================================== */
+  function renderCollage() {
+    scrapbookCollage.innerHTML = '';
+    COLLAGE_ITEMS.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'collage-tile';
+      btn.style.setProperty('--rot', `${item.rot}deg`);
+      btn.innerHTML = `
+        <img src="${item.img}" alt="${item.title}" loading="lazy" />
+        <span class="collage-tag">${item.title}</span>
+      `;
+      btn.addEventListener('click', () => {
+        const all = scrapbookCollage.querySelectorAll('.collage-tile');
+        all.forEach((t, i) => t.classList.toggle('active', i === idx));
+        ccTitle.textContent = item.title;
+        ccNote.textContent = item.note;
+        const r = btn.getBoundingClientRect();
+        burstSparks(r.left + r.width / 2, r.top + r.height / 2, 18);
+      });
+      scrapbookCollage.appendChild(btn);
+    });
+  }
+
+  /* ========================================================================
+     7. SLIDE 4 — DRAGGABLE / PUSHABLE PLANS DECK
      ======================================================================== */
   function renderRitualDeck() {
     ritualDeck.innerHTML = '';
-    const total = RITUALS.length;
+    const total = PLANS.length;
 
-    // Render back-to-front so top card is last in DOM
     for (let offset = total - 1; offset >= 0; offset--) {
       const idx = (ritualIndex + offset) % total;
-      const item = RITUALS[idx];
+      const item = PLANS[idx];
       const card = document.createElement('article');
       card.className = 'deck-card';
 
-      const scale = 1 - offset * 0.045;
+      const scale = 1 - offset * 0.05;
       const ty = offset * 12;
-      const rot = offset === 0 ? 0 : (offset % 2 === 1 ? -3.2 : 3.2);
+      const rot = offset === 0 ? 0 : (offset % 2 === 1 ? -3.4 : 3.4);
       card.style.transform = `translateY(${ty}px) scale(${scale}) rotate(${rot}deg)`;
-      card.style.opacity = offset > 2 ? '0.45' : '1';
       card.style.zIndex = String(total - offset);
 
       card.innerHTML = `
@@ -872,7 +858,7 @@
         </div>
         <div class="deck-card-foot">
           <span>${item.tag}</span>
-          <span>ARRASTRA O EMPUJA</span>
+          <span>EMPUJA O DESLIZA</span>
         </div>
       `;
 
@@ -887,21 +873,21 @@
     }
 
     const numStr = String(ritualIndex + 1).padStart(2, '0');
-    ritualCounter.textContent = `${numStr} / 0${total} · Arrastra la tarjeta`;
+    ritualCounter.textContent = `${numStr} / 0${total} · Empuja la tarjeta`;
   }
 
   ritualPrevBtn.addEventListener('click', () => {
-    ritualIndex = (ritualIndex - 1 + RITUALS.length) % RITUALS.length;
+    ritualIndex = (ritualIndex - 1 + PLANS.length) % PLANS.length;
     renderRitualDeck();
   });
 
   ritualNextBtn.addEventListener('click', () => {
-    ritualIndex = (ritualIndex + 1) % RITUALS.length;
+    ritualIndex = (ritualIndex + 1) % PLANS.length;
     renderRitualDeck();
   });
 
   /* ========================================================================
-     6. SLIDE 5 — COLLECTIBLE BOOSTER PACK (RIP-TO-OPEN + 3D FLIP CARDS)
+     8. SLIDE 5 — COLLECTIBLE BOOSTER PACK + 3D FLIP CARDS
      ======================================================================== */
   let ripDragging = false;
   let ripStartX = 0;
@@ -974,7 +960,7 @@
             <span>${item.rarity}</span>
           </div>
           <h3>${item.title}</h3>
-          <span class="flip-tap-tag">Tocar para revelar</span>
+          <span class="flip-tap-tag">Tocar para voltear</span>
         </div>
         <div class="flip-face flip-back">
           <div class="flip-meta">
@@ -1006,7 +992,7 @@
   }
 
   /* ========================================================================
-     7. SLIDE 6 — DRAGGABLE POLAROID PHOTO STACK
+     9. SLIDE 6 — DRAGGABLE POLAROID PHOTO STACK
      ======================================================================== */
   function renderPolaroidStack() {
     polaroidStack.innerHTML = '';
@@ -1063,7 +1049,6 @@
     renderPolaroidStack();
   });
 
-  /* Shared Drag & Flick Physics for Stacked Cards / Polaroids */
   function attachSwipePhysics(el, onDismiss) {
     let dragging = false;
     let startX = 0;
@@ -1085,8 +1070,7 @@
       if (!dragging) return;
       currX = e.clientX - startX;
       currY = (e.clientY - startY) * 0.35;
-      const rot = currX * 0.06;
-      el.style.transform = `translate(${currX}px, ${currY}px) rotate(${rot}deg)`;
+      el.style.transform = `translate(${currX}px, ${currY}px) rotate(${currX * 0.06}deg)`;
     });
 
     const endDrag = () => {
@@ -1111,7 +1095,7 @@
   }
 
   /* ========================================================================
-     8. YOUTUBE MUSIC ENGINE (RANDOM AUTOPLAY + COVERS + BLOCK SYNC)
+     10. YOUTUBE MUSIC ENGINE (RANDOM AUTOPLAY + COVERS + BLOCK SYNC)
      ======================================================================== */
   if (window.location.protocol === 'file:') {
     ytFallbackNote.hidden = false;
@@ -1307,7 +1291,7 @@
   };
 
   /* ========================================================================
-     9. PUZZLE 3x3 + CONFETTI/FIREWORKS REWARD
+     11. PUZZLE 3x3 + CONFETTI/FIREWORKS
      ======================================================================== */
   function initPuzzle() {
     puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -1394,73 +1378,7 @@
   });
 
   /* ========================================================================
-     10. MINI TRIVIA + CONFETTI ON CORRECT ANSWERS
-     ======================================================================== */
-  function renderTrivia() {
-    triviaAnswered = false;
-    triviaFeedback.textContent = '';
-    triviaNextBtn.hidden = true;
-    triviaRetryBtn.hidden = true;
-
-    if (triviaIndex >= TRIVIA.length) {
-      triviaStep.textContent = 'COMPLETADO';
-      triviaScorePill.textContent = `RESULTADO: ${triviaScore} / ${TRIVIA.length}`;
-      triviaQuestion.textContent =
-        triviaScore === TRIVIA.length
-          ? 'Memoria impecable. Te sabes nuestra historia de principio a fin.'
-          : 'Bastante bien. Igual lo importante no son los números, sino haberlos vivido.';
-      triviaOptions.innerHTML = '';
-      triviaRetryBtn.hidden = false;
-      if (triviaScore === TRIVIA.length) launchFireworks(4);
-      return;
-    }
-
-    const item = TRIVIA[triviaIndex];
-    triviaStep.textContent = `PREGUNTA ${triviaIndex + 1} DE ${TRIVIA.length}`;
-    triviaScorePill.textContent = `ACIERTOS: ${triviaScore}`;
-    triviaQuestion.textContent = item.question;
-    triviaOptions.innerHTML = '';
-
-    item.options.forEach((optText, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'trivia-opt';
-      btn.textContent = optText;
-      btn.addEventListener('click', () => handleTriviaAnswer(idx, btn));
-      triviaOptions.appendChild(btn);
-    });
-  }
-
-  function handleTriviaAnswer(selectedIdx, btnEl) {
-    if (triviaAnswered) return;
-    triviaAnswered = true;
-
-    const item = TRIVIA[triviaIndex];
-    const allBtns = Array.from(triviaOptions.querySelectorAll('.trivia-opt'));
-    allBtns.forEach((b) => (b.disabled = true));
-
-    if (selectedIdx === item.correct) {
-      triviaScore++;
-      btnEl.classList.add('correct');
-      triviaFeedback.textContent = item.feedbackCorrect;
-      const r = btnEl.getBoundingClientRect();
-      fireConfetti(r.left + r.width / 2, r.top, 55);
-    } else {
-      btnEl.classList.add('wrong');
-      allBtns[item.correct].classList.add('correct');
-      triviaFeedback.textContent = item.feedbackWrong;
-    }
-
-    triviaScorePill.textContent = `ACIERTOS: ${triviaScore}`;
-    triviaNextBtn.textContent =
-      triviaIndex === TRIVIA.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
-    triviaNextBtn.hidden = false;
-  }
-
-  triviaNextBtn.addEventListener('click', () => { triviaIndex++; renderTrivia(); });
-  triviaRetryBtn.addEventListener('click', () => { triviaIndex = 0; triviaScore = 0; renderTrivia(); });
-
-  /* ========================================================================
-     11. INTERACTIVE WAX-SEAL LETTER ("TÓCAME" 12 TAPS + FIREWORKS)
+     12. INTERACTIVE WAX-SEAL LETTER ("TÓCAME" 12 TAPS + FIREWORKS)
      ======================================================================== */
   const RING_CIRCUMFERENCE = 326.7;
 
@@ -1510,10 +1428,10 @@
   buildProgressSegments();
   goToSlide(0, true);
   syncMusicUI();
+  renderCollage();
   renderRitualDeck();
   renderCollectibleCards();
   renderPolaroidStack();
   initPuzzle();
-  renderTrivia();
   updateLetterSeal();
 })();

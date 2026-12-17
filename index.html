@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sarai · Wrapped 2026</title>
-  <meta name="description" content="Una edición interactiva especial de nuestros momentos en 2026." />
+  <meta name="description" content="Una recapitulación de lo que vivimos este año." />
   <meta name="theme-color" content="#080507" />
 
-  <!-- Bold Avant-Garde Editorial Typography (Syne + Instrument Serif + Space Grotesk + Space Mono) -->
+  <!-- Bold Avant-Garde Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- Layer 0: Dynamic Multi-Theme Atmosphere + Shooting Stars -->
+  <!-- Dynamic Multi-Theme Atmosphere + Shooting Stars -->
   <div class="ambient-bg" id="ambient-bg" data-theme="0" aria-hidden="true">
     <div class="bg-ribbon ribbon-1"></div>
     <div class="bg-ribbon ribbon-2"></div>
@@ -25,7 +25,7 @@
     <div class="grain-overlay"></div>
   </div>
 
-  <!-- Layer 90: Dedicated Confetti & Fireworks Canvas -->
+  <!-- Confetti & Fireworks FX Canvas -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <!-- Hidden YouTube Player Host -->
@@ -35,7 +35,7 @@
 
   <!-- Main App Shell -->
   <div class="app-shell">
-    <!-- Top Chrome: Story Progress + Persistent Music Pill -->
+    <!-- Top Chrome: Story Progress (9 Distinct Chapters) + Persistent Music Pill -->
     <header class="top-chrome">
       <div class="progress-track" id="progress-track" role="tablist" aria-label="Progreso de la historia"></div>
 
@@ -43,7 +43,7 @@
         <div class="brand-tag">
           <span class="brand-pulse"></span>
           <span class="brand-text">SARAI // 26</span>
-          <span class="slide-counter" id="slide-counter">01/11</span>
+          <span class="slide-counter" id="slide-counter">01/09</span>
         </div>
 
         <!-- Persistent Music Controller -->
@@ -96,7 +96,7 @@
     <main class="slides-viewport" id="slides-viewport">
 
       <!-- =========================================================
-           SLIDE 1: PORTADA + SLIDE-TO-UNLOCK INTERACTIVO
+           SLIDE 1: PORTADA + SLIDE-TO-UNLOCK
            ========================================================= -->
       <section class="slide active" data-slide="0">
         <div class="slide-inner cover-poster">
@@ -104,13 +104,13 @@
             <div class="marquee-track">
               <span>SARAI WRAPPED 2026</span>
               <span class="m-sep">/</span>
-              <span>SEPTIEMBRE — DICIEMBRE</span>
+              <span>29 AGO — DIC 2026</span>
               <span class="m-sep">/</span>
               <span>EDICIÓN ESPECIAL</span>
               <span class="m-sep">/</span>
               <span>SARAI WRAPPED 2026</span>
               <span class="m-sep">/</span>
-              <span>SEPTIEMBRE — DICIEMBRE</span>
+              <span>29 AGO — DIC 2026</span>
               <span class="m-sep">/</span>
               <span>EDICIÓN ESPECIAL</span>
               <span class="m-sep">/</span>
@@ -118,21 +118,20 @@
           </div>
 
           <div class="cover-hero reveal">
-            <span class="stamp-tag">VOL. 01 · EDICIÓN PRIVADA</span>
+            <span class="stamp-tag">29 DE AGOSTO — DICIEMBRE 2026</span>
             <h1 class="mega-title">
               <span class="mt-top">SARAI</span>
               <span class="mt-accent">Wrapped <em>'26</em></span>
             </h1>
             <p class="cover-lead">
-              Noventa y ocho días, tres canciones que tienen tu nombre, tus fotos favoritas y un par de secretos interactivos.
+              Una recapitulación de lo que vivimos este año.
             </p>
           </div>
 
-          <!-- Draggable Slide-to-Unlock Control -->
           <div class="unlock-zone reveal" style="--d: 0.2s">
             <div class="slide-unlock" id="slide-unlock" role="slider" aria-label="Desliza para abrir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="unlock-fill" id="unlock-fill"></div>
-              <span class="unlock-label" id="unlock-label">Desliza para abrir 2026</span>
+              <span class="unlock-label" id="unlock-label">Desliza para abrir</span>
               <div class="unlock-chevrons" aria-hidden="true">
                 <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -144,114 +143,81 @@
                 </svg>
               </button>
             </div>
-            <span class="micro-hint">Arrastra el botón hacia la derecha o tócalo · Audio automático activado</span>
+            <span class="micro-hint">Arrastra hacia la derecha · Música activada</span>
           </div>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 2: NUESTROS NÚMEROS (TIPOGRAFÍA CINÉTICA SIN CAJAS)
+           SLIDE 2: DONDE EMPEZÓ TODO (29 DE AGOSTO · CAPTURA REAL)
            ========================================================= -->
       <section class="slide" data-slide="1">
-        <div class="slide-inner editorial-numbers">
-          <span class="kicker-line reveal">01 // EL TIEMPO QUE COMPARTIMOS</span>
-
-          <div class="giant-stat-hero reveal" style="--d: 0.08s">
-            <div class="giant-num-row">
-              <span class="giant-num" data-count="98">0</span>
-              <div class="giant-unit-col">
-                <span class="giant-unit">DÍAS</span>
-                <span class="giant-sub">de 101 posibles hablando contigo</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="slash-divider reveal" style="--d: 0.14s"></div>
-
-          <div class="kinetic-stat-row reveal" style="--d: 0.2s">
-            <div class="k-stat">
-              <span class="k-val" data-count="19843">0</span>
-              <span class="k-lbl">mensajes entre risas y madrugadas</span>
-            </div>
-            <div class="k-stat right-tilt">
-              <span class="k-val">9–11 PM</span>
-              <span class="k-lbl">nuestra hora pico oficial</span>
-            </div>
-          </div>
-
-          <div class="push-celebrate-wrap reveal" style="--d: 0.28s">
-            <button class="tactile-push-btn" id="celebrate-numbers-btn">
-              <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        <div class="slide-inner origin-layout">
+          <div class="origin-copy reveal">
+            <span class="kicker-line">01 // EL COMIENZO</span>
+            <h2 class="bold-heading">
+              29 de agosto,<br /><em>7:00 PM</em>
+            </h2>
+            <p class="punch-line">
+              Todo empezó con un simple <strong>"Hola ;)"</strong> por Instagram.
+            </p>
+            <button class="tactile-mini-btn" id="origin-spark-btn">
+              <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
               </svg>
-              <span>Presiona para celebrar esos 98 días</span>
+              <span>Buena decisión saludarte</span>
             </button>
           </div>
+
+          <div class="origin-frame-wrap reveal" style="--d: 0.14s">
+            <div class="origin-shot" id="origin-shot">
+              <span class="origin-pin">IG // @sarigl.21</span>
+              <img src="img/primer-mensaje.jpeg" alt="Primer mensaje del 29 de agosto" />
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 3: EL PICO DE NOVIEMBRE (SCULPTURAL DATA POSTER)
+           SLIDE 3: COLLAGE — COSAS QUE APRENDÍ QUE TE GUSTAN
            ========================================================= -->
       <section class="slide" data-slide="2">
-        <div class="slide-inner poster-chart-layout">
-          <span class="kicker-line reveal">02 // MES RÉCORD</span>
-          <h2 class="bold-heading reveal" style="--d: 0.06s">
-            Noviembre <em>rompió la escala</em>
-          </h2>
-
-          <div class="sculptural-bars reveal" style="--d: 0.14s" aria-label="Mensajes por mes">
-            <div class="s-bar-col">
-              <span class="s-bar-val">2.9k</span>
-              <div class="s-bar-pillar" style="--h: 32%"></div>
-              <span class="s-bar-mo">SEP</span>
-            </div>
-            <div class="s-bar-col">
-              <span class="s-bar-val">5.6k</span>
-              <div class="s-bar-pillar" style="--h: 60%"></div>
-              <span class="s-bar-mo">OCT</span>
-            </div>
-            <div class="s-bar-col is-peak">
-              <span class="s-peak-tag">RÉCORD</span>
-              <span class="s-bar-val">9,370</span>
-              <div class="s-bar-pillar" style="--h: 100%"></div>
-              <span class="s-bar-mo">NOV</span>
-            </div>
-            <div class="s-bar-col">
-              <span class="s-bar-val">1.8k</span>
-              <div class="s-bar-pillar" style="--h: 22%"></div>
-              <span class="s-bar-mo">DIC</span>
-            </div>
+        <div class="slide-inner collage-layout">
+          <div class="collage-head reveal">
+            <span class="kicker-line">02 // TUS FAVORITOS</span>
+            <h2 class="bold-heading">
+              Cosas que aprendí <em>que te gustan</em>
+            </h2>
           </div>
 
-          <div class="editorial-ribbon reveal" style="--d: 0.22s">
-            <div class="ribbon-stat">2,929 msgs en 1 semana</div>
-            <p class="ribbon-copy">
-              Y un <strong>11 de noviembre</strong> que se quedó guardado como una de las mejores tardes del año.
-            </p>
+          <div class="scrapbook-collage reveal" id="scrapbook-collage" style="--d: 0.12s"></div>
+
+          <div class="collage-caption-bar reveal" id="collage-caption-bar" style="--d: 0.2s">
+            <span class="cc-title" id="cc-title">Toca cualquier foto</span>
+            <span class="cc-note" id="cc-note">Cada una tiene un detalle que guardé de ti.</span>
           </div>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 4: NUESTROS RITUALES — MAZO DE TARJETAS DESLIZABLES
+           SLIDE 4: NUESTROS PLANES — MAZO DE TARJETAS DESLIZABLES
            ========================================================= -->
       <section class="slide" data-slide="3">
         <div class="slide-inner deck-layout">
-          <span class="kicker-line reveal">03 // NUESTROS RITUALES</span>
+          <span class="kicker-line reveal">03 // LO QUE HACÍAMOS</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
-            Empuja o desliza <em>las tarjetas</em>
+            Nuestros planes <em>de noche</em>
           </h2>
 
           <div class="swipe-deck-area reveal" style="--d: 0.14s">
-            <div class="swipe-deck" id="ritual-deck" aria-label="Mazo de rituales interactivo"></div>
+            <div class="swipe-deck" id="ritual-deck" aria-label="Mazo de planes interactivo"></div>
           </div>
 
           <div class="deck-controls reveal" style="--d: 0.22s">
             <button class="deck-action-btn" id="ritual-prev-btn" aria-label="Tarjeta anterior">
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <span class="deck-counter" id="ritual-counter">01 / 04 · Arrastra la tarjeta</span>
+            <span class="deck-counter" id="ritual-counter">01 / 03 · Empuja la tarjeta</span>
             <button class="deck-action-btn" id="ritual-next-btn" aria-label="Siguiente tarjeta">
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
@@ -260,21 +226,19 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 5: PAQUETE DE TARJETAS COLECCIONABLES (BOOSTER PACK)
+           SLIDE 5: PAQUETE COLECCIONABLE — TOP 4 QUE ME ENCANTAN DE TI
            ========================================================= -->
       <section class="slide" data-slide="4">
         <div class="slide-inner pack-layout">
-          <span class="kicker-line reveal">04 // EDICIÓN COLECCIONABLE</span>
+          <span class="kicker-line reveal">04 // SOBRE COLECCIONABLE</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Top 4 cosas que <em>me encantan de ti</em>
           </h2>
 
-          <!-- Sealed Foil Pack Stage -->
           <div class="booster-stage reveal" id="booster-stage" style="--d: 0.14s">
             <div class="booster-pack" id="booster-pack">
               <div class="pack-crimp top"></div>
 
-              <!-- Draggable Rip Strip across top of pack -->
               <div class="pack-rip-track" id="pack-rip-track">
                 <div class="pack-rip-cut" id="pack-rip-cut"></div>
                 <button class="pack-rip-tab" id="pack-rip-tab" aria-label="Desliza para rasgar el paquete">
@@ -282,28 +246,26 @@
                     <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
                 </button>
-                <span class="pack-rip-label">Desliza para rasgar el sobre</span>
+                <span class="pack-rip-label">Desliza para rasgar</span>
               </div>
 
               <div class="pack-face">
                 <span class="pack-edition">SERIE LIMITADA · 04 CARTAS</span>
                 <div class="pack-crest">S</div>
                 <h3 class="pack-title">TOP FAVORITAS</h3>
-                <p class="pack-sub">Contiene 4 detalles que me marcan de ti</p>
                 <span class="pack-foil-shine" aria-hidden="true"></span>
               </div>
 
               <div class="pack-crimp bottom"></div>
             </div>
-            <button class="ghost-link-btn" id="pack-quick-open">O toca aquí para abrir el paquete</button>
+            <button class="ghost-link-btn" id="pack-quick-open">O toca aquí para abrir</button>
           </div>
 
-          <!-- Opened Collectible Cards Fan/Deck -->
           <div class="opened-pack-stage" id="opened-pack-stage" hidden>
             <div class="collectible-grid" id="collectible-grid"></div>
             <div class="pack-opened-bar">
-              <span class="micro-hint">Toca cualquier carta para voltearla</span>
-              <button class="ghost-link-btn" id="repack-btn">Volver a sellar paquete</button>
+              <span class="micro-hint">Toca cada carta para voltearla</span>
+              <button class="ghost-link-btn" id="repack-btn">Volver a sellar</button>
             </div>
           </div>
         </div>
@@ -314,7 +276,7 @@
            ========================================================= -->
       <section class="slide" data-slide="5">
         <div class="slide-inner polaroid-layout">
-          <span class="kicker-line reveal">05 // GALERÍA TÁCTIL</span>
+          <span class="kicker-line reveal">05 // GALERÍA</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Top 3 fotos que <em>más me gustan</em>
           </h2>
@@ -326,7 +288,7 @@
           <div class="polaroid-bar reveal" style="--d: 0.22s">
             <div class="polaroid-dots" id="polaroid-dots"></div>
             <button class="tactile-mini-btn" id="polaroid-next-btn">
-              <span>Siguiente foto</span>
+              <span>Siguiente</span>
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
           </div>
@@ -334,11 +296,11 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 7: SOUNDTRACK — TOCADISCOS Y PORTADAS INTERACTIVAS
+           SLIDE 7: SOUNDTRACK — 3 CANCIONES CON PORTADAS
            ========================================================= -->
       <section class="slide" data-slide="6">
         <div class="slide-inner soundtrack-stage">
-          <span class="kicker-line reveal">06 // SOUNDTRACK DE TUS BLOQUES</span>
+          <span class="kicker-line reveal">06 // SOUNDTRACK</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Tres canciones con <em>tu nombre</em>
           </h2>
@@ -392,17 +354,17 @@
 
           <div class="track-selector-list reveal" style="--d: 0.26s" id="track-selector-list"></div>
           <p class="yt-fallback-note" id="yt-fallback-note" hidden>
-            Abre esta página desde GitHub Pages o un servidor local (HTTP) para escuchar el audio directo de YouTube.
+            Abre esta página desde GitHub Pages o un servidor local (HTTP) para escuchar el audio de YouTube.
           </p>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 8: PUZZLE 1 — ROMPECABEZAS FOTOGRÁFICO (3x3)
+           SLIDE 8: PUZZLE VISUAL (3x3)
            ========================================================= -->
       <section class="slide" data-slide="7">
         <div class="slide-inner puzzle-layout">
-          <span class="kicker-line reveal">07 // PUZZLE VISUAL</span>
+          <span class="kicker-line reveal">07 // PUZZLE</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Intercambia piezas <em>hasta armarla</em>
           </h2>
@@ -422,46 +384,18 @@
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span><strong>Completado.</strong> Incluso en piezas sueltas, siempre terminas encajando perfecto.</span>
+              <span><strong>Lista.</strong> Siempre encajas perfecto.</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 9: PUZZLE 2 — MINI TRIVIA CON CONFETI
+           SLIDE 9: LA CARTA SECRETA ("TÓCAME" 12 TOQUES) + FUEGOS ARTIFICIALES
            ========================================================= -->
       <section class="slide" data-slide="8">
-        <div class="slide-inner trivia-layout">
-          <span class="kicker-line reveal">08 // PRUEBA DE MEMORIA</span>
-          <h2 class="bold-heading reveal" style="--d: 0.06s">
-            ¿Qué tanto recuerdas <em>de nosotros?</em>
-          </h2>
-
-          <div class="trivia-stage reveal" style="--d: 0.14s" id="trivia-card">
-            <div class="trivia-progress">
-              <span id="trivia-step">PREGUNTA 1 DE 3</span>
-              <span id="trivia-score-pill">ACIERTOS: 0</span>
-            </div>
-
-            <h3 class="trivia-question" id="trivia-question"></h3>
-            <div class="trivia-options" id="trivia-options"></div>
-            <p class="trivia-feedback" id="trivia-feedback"></p>
-
-            <div class="trivia-footer">
-              <button class="tactile-mini-btn" id="trivia-next-btn" hidden>Siguiente pregunta</button>
-              <button class="ghost-link-btn" id="trivia-retry-btn" hidden>Volver a intentar</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SLIDE 10: LA CARTA INTERACTIVA ("TÓCAME" + FUEGOS ARTIFICIALES)
-           ========================================================= -->
-      <section class="slide" data-slide="9">
         <div class="slide-inner letter-slide-inner">
-          <span class="kicker-line reveal">09 // SELLO INTERACTIVO</span>
+          <span class="kicker-line reveal">08 // PARA TI</span>
 
           <div class="envelope-stage reveal" id="envelope-stage" style="--d: 0.1s">
             <h2 class="bold-heading center-text">
@@ -494,108 +428,33 @@
             </div>
           </div>
 
-          <!-- Opened Editorial Letter -->
           <article class="letter-sheet" id="letter-paper" hidden>
             <div class="letter-header">
-              <span class="letter-date">DICIEMBRE 2026</span>
+              <span class="letter-date">29 AGO — DIC 2026</span>
               <span class="letter-salutation">Para Sarai,</span>
             </div>
 
             <div class="letter-body">
               <p>
-                Quise hacerte esto porque hay personas que pasan por el año y otras que directamente se quedan con él. Desde septiembre hasta hoy, cada conversación, cada noche de series, cada partida de Plato y cada una de tus videonotas terminaron convirtiéndose en mi momento favorito del día.
+                Quise dejarte este recuerdo porque desde aquel 29 de agosto te volviste lo mejor de mi año. Entre nuestras noches de series, películas, partidas de Plato y cada una de tus videonotas, sin darte cuenta me alegraste muchísimos días.
               </p>
               <p>
-                No exagero cuando te digo que cada vez que veo un cabello rojo por la calle volteo a ver si eres tú, o que ese color café de tus ojos y tu risa tienen algo que se queda dando vueltas mucho después de apagar el teléfono.
+                No exagero cuando te digo que cada vez que veo un cabello rojo por la calle volteo a ver si eres tú, o que tus ojos café y tu risa se me quedan dando vueltas mucho después de soltar el teléfono.
               </p>
               <p>
-                Gracias por la confianza, por haberme dejado conocer tu mundo, por tu manera tan auténtica de ser y por todos esos días en los que sin darte cuenta me alegraste la vida. Puse aquí las tres canciones que me llevan directo a ti cada vez que suenan, y las fotos en las que para mí te ves simplemente inolvidable.
-              </p>
-              <p>
-                Guarda esto como un recordatorio honesto de lo mucho que significaste en mi 2026 y de lo increíble que eres.
+                Gracias por haberme dejado conocer tu mundo, tus gustos, tus ocurrencias y tu forma tan auténtica de ser. Quédate con estas canciones, tus fotos favoritas y este detalle como un recordatorio honesto de lo increíble que eres.
               </p>
             </div>
 
             <div class="letter-footer">
               <span class="letter-signature">Con cariño, Hander</span>
-              <button class="ghost-link-btn" id="reseal-btn">Volver a sellar</button>
+              <div class="letter-actions">
+                <button class="tactile-mini-btn" id="fireworks-btn">Fuegos artificiales</button>
+                <button class="ghost-link-btn" id="reseal-btn">Sellar</button>
+                <button class="ghost-link-btn" id="restart-btn">Inicio</button>
+              </div>
             </div>
           </article>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SLIDE 11: COLLECTOR'S TICKET / RESUMEN FINAL + FUEGOS ARTIFICIALES
-           ========================================================= -->
-      <section class="slide" data-slide="10">
-        <div class="slide-inner pass-layout">
-          <div class="collector-ticket reveal">
-            <div class="ticket-notch left"></div>
-            <div class="ticket-notch right"></div>
-
-            <div class="ticket-top">
-              <img src="img/foto-1.jpeg" alt="Sarai" class="ticket-avatar" />
-              <div>
-                <span class="ticket-code">BACKSTAGE PASS // 2026</span>
-                <h2 class="ticket-title">SARAI WRAPPED</h2>
-                <p class="ticket-dates">07 SEP — 16 DIC 2026</p>
-              </div>
-            </div>
-
-            <div class="ticket-perf"></div>
-
-            <div class="ticket-metrics">
-              <div>
-                <span class="tm-val">98</span>
-                <span class="tm-lbl">DÍAS</span>
-              </div>
-              <div>
-                <span class="tm-val">19,843</span>
-                <span class="tm-lbl">MENSAJES</span>
-              </div>
-              <div>
-                <span class="tm-val">185</span>
-                <span class="tm-lbl">VIDEONOTAS</span>
-              </div>
-            </div>
-
-            <div class="ticket-perf"></div>
-
-            <div class="summary-tracks">
-              <span class="summary-subhead">SOUNDTRACK OFICIAL</span>
-              <ol class="summary-track-list">
-                <li>
-                  <img src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="Online" />
-                  <span>Online</span><em>Aribela</em>
-                </li>
-                <li>
-                  <img src="https://i.ytimg.com/vi/nONFnjR5VFI/hqdefault.jpg" alt="WO OH OH" />
-                  <span>WO OH OH</span><em>Omar Courtz &amp; Roa</em>
-                </li>
-                <li>
-                  <img src="https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg" alt="Hecha Pa' Mí" />
-                  <span>Hecha Pa' Mí</span><em>Grupo Frontera</em>
-                </li>
-              </ol>
-            </div>
-
-            <div class="ticket-quote">
-              "Un cabello rojo en la calle, unos ojos café que quitan el sueño y el mejor capítulo de mi 2026."
-            </div>
-          </div>
-
-          <div class="pass-actions reveal" style="--d: 0.16s">
-            <button class="tactile-push-btn" id="fireworks-btn">
-              <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
-              </svg>
-              <span>Lanzar fuegos artificiales</span>
-            </button>
-            <div class="pass-sub-actions">
-              <button class="ghost-link-btn" id="restart-btn">Volver al inicio</button>
-              <button class="ghost-link-btn" id="goto-letter-btn">Releer la carta</button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -626,6 +485,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

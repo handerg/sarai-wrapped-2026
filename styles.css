@@ -234,8 +234,8 @@ img {
 
 .progress-track {
   display: grid;
-  grid-template-columns: repeat(11, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
   margin-bottom: 10px;
 }
 
@@ -782,191 +782,184 @@ img {
 .unlock-knob:active { cursor: grabbing; }
 
 /* ==========================================================================
-   SLIDE 2: EDITORIAL NUMBERS (ZERO BOXES — GIANT KINETIC POSTER)
+   SLIDE 2: EL COMIENZO (29 DE AGOSTO · CAPTURA REAL)
    ========================================================================== */
-.editorial-numbers {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.giant-num-row {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.giant-num {
-  font-family: var(--font-display);
-  font-size: clamp(82px, 22vw, 134px);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  background: linear-gradient(180deg, var(--ivory) 25%, var(--crimson-bright) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.giant-unit-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.giant-unit {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(32px, 7vw, 48px);
-  color: var(--gold);
-  line-height: 1;
-}
-
-.giant-sub {
-  font-size: 14px;
-  color: var(--ivory-soft);
-  max-width: 220px;
-  margin-top: 4px;
-}
-
-.slash-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, var(--crimson-bright), var(--gold-muted), transparent);
-  transform: rotate(-1deg);
-}
-
-.kinetic-stat-row {
+.origin-layout {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
 }
 
-.k-stat {
+.origin-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-left: 14px;
-  border-left: 2px solid var(--crimson-bright);
+  align-items: flex-start;
+  gap: 10px;
 }
 
-.k-stat.right-tilt {
-  border-left-color: var(--gold);
-}
-
-.k-val {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 7.5vw, 46px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--ivory);
-}
-
-.k-lbl {
-  font-size: 13px;
-  line-height: 1.45;
+.punch-line {
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ivory-soft);
+  margin-bottom: 6px;
 }
 
-.push-celebrate-wrap {
-  padding-top: 6px;
+.punch-line strong {
+  color: var(--ivory);
+  font-weight: 700;
+}
+
+.origin-frame-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.origin-shot {
+  position: relative;
+  width: 224px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold-muted);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(158, 27, 50, 0.14);
+  transform: rotate(-2.4deg);
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.origin-shot:hover,
+.origin-shot.zoomed {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow: 0 32px 68px rgba(158, 27, 50, 0.42), 0 0 0 1px var(--gold);
+}
+
+.origin-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.origin-pin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(8, 5, 7, 0.85);
+  border: 1px solid var(--line-crimson);
+  color: var(--gold);
 }
 
 /* ==========================================================================
-   SLIDE 3: NOVIEMBRE SCULPTURAL BARS
+   SLIDE 3: SCRAPBOOK COLLAGE — COSAS QUE APRENDÍ QUE TE GUSTAN
    ========================================================================== */
-.sculptural-bars {
+.collage-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scrapbook-collage {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  height: 220px;
-  align-items: end;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 6px 2px;
 }
 
-.s-bar-col {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
+.collage-tile {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #140a0e;
+  border: 1px solid rgba(223, 193, 154, 0.2);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.35s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
 }
 
-.s-peak-tag {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  padding: 3px 8px;
-  border-radius: 99px;
-  background: var(--crimson);
-  color: var(--ivory);
+.collage-tile:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 4;
 }
 
-.s-bar-val {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
+.collage-tile.active {
+  transform: rotate(0deg) scale(1.08);
+  border-color: var(--gold);
+  box-shadow: 0 22px 44px rgba(158, 27, 50, 0.52);
+  z-index: 6;
 }
 
-.s-bar-col.is-peak .s-bar-val {
-  color: var(--ivory);
-  font-weight: 700;
-}
-
-.s-bar-pillar {
+.collage-tile img {
   width: 100%;
-  max-width: 68px;
-  height: 0%;
-  border-radius: 12px 12px 3px 3px;
-  background: linear-gradient(180deg, rgba(248, 242, 236, 0.22), rgba(248, 242, 236, 0.04));
-  transition: height 1.05s var(--ease-out) 0.2s;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
 }
 
-.slide.active .s-bar-pillar { height: var(--h); }
-
-.s-bar-col.is-peak .s-bar-pillar {
-  background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson-deep) 100%);
-  box-shadow: 0 -10px 30px rgba(207, 42, 73, 0.35);
+.collage-tile.active img {
+  transform: scale(1.06);
 }
 
-.s-bar-mo {
+.collage-tag {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(8, 5, 7, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(248, 242, 236, 0.12);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--ivory-soft);
+  color: var(--ivory);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.s-bar-col.is-peak .s-bar-mo { color: var(--gold); }
-
-.editorial-ribbon {
+.collage-caption-bar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 18px;
-  background: linear-gradient(90deg, rgba(158, 27, 50, 0.28), transparent 95%);
-  border-left: 3px solid var(--gold);
+  gap: 3px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--crimson-bright);
+  background: linear-gradient(90deg, rgba(158, 27, 50, 0.22), transparent 95%);
 }
 
-.ribbon-stat {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.cc-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
   color: var(--gold);
 }
 
-.ribbon-copy {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ivory-soft);
+.cc-note {
+  font-size: 13.5px;
+  color: var(--ivory);
 }
 
-.ribbon-copy strong { color: var(--ivory); }
+@media (min-width: 620px) {
+  .origin-layout {
+    grid-template-columns: 1fr 250px;
+    gap: 28px;
+  }
+
+  .origin-shot {
+    width: 248px;
+  }
+}
 
 /* ==========================================================================
    SLIDE 4: SWIPEABLE / DRAGGABLE RITUAL CARD DECK
@@ -1787,8 +1780,9 @@ img {
 .letter-date { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--gold); }
 .letter-salutation { font-family: var(--font-serif); font-style: italic; font-size: 34px; color: var(--ivory); line-height: 1; }
 .letter-body { display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.7; color: var(--ivory-soft); margin-bottom: 18px; }
-.letter-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); }
+.letter-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 .letter-signature { font-family: var(--font-serif); font-style: italic; font-size: 28px; color: var(--crimson-bright); }
+.letter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* ==========================================================================
    SLIDE 11: NOTCHED COLLECTOR'S TICKET
