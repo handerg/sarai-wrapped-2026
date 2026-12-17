@@ -899,7 +899,7 @@ img {
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  padding: 10px 10px 14px;
+  padding: 8px;
   background: #170d11;
   border: 1px solid rgba(223, 193, 154, 0.28);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72);
@@ -922,7 +922,6 @@ img {
   border-radius: 10px;
   overflow: hidden;
   background: #0c0609;
-  margin-bottom: 10px;
 }
 
 .patio-card-img img {

@@ -37,10 +37,10 @@
   const SLIDE_TO_BLOCK = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2];
 
   const PATIO_PHOTOS = [
-    { src: 'img/patio-fachada.jpeg', label: 'EL PATIO // 01', hint: 'DESLIZA' },
-    { src: 'img/patio-pollo.jpeg', label: '¿UN ANTOJITO? // 02', hint: 'DESLIZA' },
-    { src: 'img/patio-mesa.jpeg', label: 'NUESTRA MESA // 03', hint: 'DESLIZA' },
-    { src: 'img/patio-noches.jpeg', label: 'NOCHES // 04', hint: 'DESLIZA' }
+    'img/patio-fachada.jpeg',
+    'img/patio-pollo.jpeg',
+    'img/patio-mesa.jpeg',
+    'img/patio-noches.jpeg'
   ];
 
   const COLLAGE_ITEMS = [
@@ -838,11 +838,7 @@
 
       card.innerHTML = `
         <div class="patio-card-img">
-          <img src="${item.src}" alt="${item.label}" />
-        </div>
-        <div class="patio-card-foot">
-          <span>${item.label}</span>
-          <span>${item.hint}</span>
+          <img src="${item}" alt="El Patio" />
         </div>
       `;
 
