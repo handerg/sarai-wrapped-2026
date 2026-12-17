@@ -302,9 +302,12 @@
 
   const roseOverlay = document.getElementById('rose-overlay');
   const roseCanvas = document.getElementById('rose-canvas');
+  const roseTopBar = document.getElementById('rose-top-bar');
   const roseUi = document.getElementById('rose-ui');
   const roseReplayBtn = document.getElementById('rose-replay-btn');
   const roseCloseBtn = document.getElementById('rose-close-btn');
+  const fireworksBtnLabel = document.getElementById('fireworks-btn-label');
+  const fireworksHint = document.getElementById('fireworks-hint');
   let fireworksClickCount = 0;
 
   /* ========================================================================
@@ -707,12 +710,32 @@
     goToSlide(0);
   });
 
+  const FIREWORKS_HINTS = [
+    'Pista: dale varias veces seguidas...',
+    'Sigue dándole, hay algo más... (1/4)',
+    'Un poquito más, ya casi... (2/4)',
+    'Un último toque para la sorpresa... (3/4)'
+  ];
+
+  function updateFireworksHint() {
+    if (fireworksHint) {
+      fireworksHint.textContent = FIREWORKS_HINTS[Math.min(fireworksClickCount, FIREWORKS_HINTS.length - 1)];
+    }
+    if (fireworksBtnLabel) {
+      fireworksBtnLabel.textContent = fireworksClickCount === 3
+        ? 'Último toque...'
+        : 'Fuegos artificiales';
+    }
+  }
+
   fireworksBtn.addEventListener('click', () => {
     fireworksClickCount++;
     if (fireworksClickCount >= 4) {
       fireworksClickCount = 0;
+      updateFireworksHint();
       startBinaryRoseFinale();
     } else {
+      updateFireworksHint();
       launchFireworks(5);
       fireConfetti(fxW * 0.5, fxH * 0.65, 80);
     }
@@ -1667,6 +1690,7 @@
     roseActive = true;
     roseOverlay.hidden = false;
     roseUi.classList.remove('show');
+    if (roseTopBar) roseTopBar.classList.remove('show');
     requestAnimationFrame(() => roseOverlay.classList.add('visible'));
 
     const ctx = roseCanvas.getContext('2d');
@@ -2033,8 +2057,8 @@
         }
 
         const roseCenterX = W * 0.5;
-        const roseCenterY = H * 0.43;
-        const scale = Math.min(W, H) * 0.25;
+        const roseCenterY = H * 0.39;
+        const scale = Math.min(W, H) * 0.215;
         const fov = 4.6;
         const formProgress = Math.min(1, (elapsed - ROSE_START_MS) / ROSE_ASSEMBLE_DUR);
 
@@ -2196,6 +2220,7 @@
         if (!uiShown && elapsed >= ROSE_START_MS + 1500) {
           uiShown = true;
           roseUi.classList.add('show');
+          if (roseTopBar) roseTopBar.classList.add('show');
         }
       }
 
@@ -2210,6 +2235,7 @@
     roseActive = false;
     if (roseAnimId) cancelAnimationFrame(roseAnimId);
     roseUi.classList.remove('show');
+    if (roseTopBar) roseTopBar.classList.remove('show');
     roseOverlay.classList.remove('visible');
     setTimeout(() => {
       if (!roseActive) roseOverlay.hidden = true;

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <!-- Dynamic Multi-Theme Atmosphere + Shooting Stars -->
@@ -31,15 +31,13 @@
   <!-- Secret Easter Egg: Blackout Rocket -> 3D Binary Rose Overlay -->
   <div class="rose-overlay" id="rose-overlay" hidden>
     <canvas id="rose-canvas"></canvas>
+    <div class="rose-top-bar" id="rose-top-bar">
+      <button class="rose-btn" id="rose-replay-btn">Repetir</button>
+      <button class="rose-btn primary" id="rose-close-btn">Volver</button>
+    </div>
     <div class="rose-ui" id="rose-ui">
       <p class="rose-caption">Una rosa hecha a mi manera — para ti, Sarai.</p>
-      <div class="rose-controls">
-        <span class="rose-drag-hint">Arrastra para girar · Toca la rosa para pulsarla</span>
-        <div class="rose-btns">
-          <button class="rose-btn" id="rose-replay-btn">Repetir</button>
-          <button class="rose-btn primary" id="rose-close-btn">Volver</button>
-        </div>
-      </div>
+      <span class="rose-drag-hint">Arrastra para girar · Toca la rosa para pulsarla</span>
     </div>
   </div>
 
@@ -545,11 +543,21 @@
             </div>
 
             <div class="letter-footer">
-              <span class="letter-signature">Con cariño, Hander</span>
-              <div class="letter-actions">
-                <button class="tactile-mini-btn" id="fireworks-btn">Fuegos artificiales</button>
-                <button class="ghost-link-btn" id="reseal-btn">Sellar</button>
-                <button class="ghost-link-btn" id="restart-btn">Inicio</button>
+              <div class="letter-sign-row">
+                <span class="letter-signature">Con cariño, Hander</span>
+                <div class="letter-secondary-actions">
+                  <button class="ghost-link-btn" id="reseal-btn">Sellar</button>
+                  <button class="ghost-link-btn" id="restart-btn">Inicio</button>
+                </div>
+              </div>
+              <div class="fireworks-cta-box">
+                <button class="tactile-push-btn" id="fireworks-btn">
+                  <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+                  </svg>
+                  <span id="fireworks-btn-label">Fuegos artificiales</span>
+                </button>
+                <span class="fireworks-hint" id="fireworks-hint">Pista: dale varias veces seguidas...</span>
               </div>
             </div>
           </article>
@@ -583,6 +591,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

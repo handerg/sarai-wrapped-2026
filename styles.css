@@ -214,16 +214,35 @@ img {
   cursor: grabbing;
 }
 
+.rose-top-bar {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.rose-top-bar.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 .rose-ui {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 0 20px;
+  gap: 6px;
+  padding: 0 22px;
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
@@ -233,48 +252,37 @@ img {
 .rose-ui.show {
   opacity: 1;
   transform: translateY(0);
-  pointer-events: auto;
 }
 
 .rose-caption {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(20px, 5vw, 28px);
+  font-size: clamp(19px, 4.6vw, 26px);
   color: #f8f2ec;
   text-align: center;
   text-shadow: 0 2px 18px rgba(255, 30, 66, 0.35);
 }
 
-.rose-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
 .rose-drag-hint {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(248, 242, 236, 0.45);
 }
 
-.rose-btns {
-  display: flex;
-  gap: 10px;
-}
-
 .rose-btn {
-  padding: 9px 18px;
+  padding: 8px 15px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #f8f2ec;
   border: 1px solid rgba(248, 242, 236, 0.22);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(12, 6, 9, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -2120,7 +2128,8 @@ img {
 .letter-sheet {
   width: 100%;
   max-width: 560px;
-  padding: 24px 22px;
+  padding: 24px 22px 26px;
+  margin-bottom: 14px;
   border-left: 3px solid var(--crimson-bright);
   background: linear-gradient(155deg, rgba(28, 12, 18, 0.92), rgba(14, 7, 10, 0.96));
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
@@ -2136,9 +2145,51 @@ img {
 .letter-date { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--gold); }
 .letter-salutation { font-family: var(--font-serif); font-style: italic; font-size: 34px; color: var(--ivory); line-height: 1; }
 .letter-body { display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.7; color: var(--ivory-soft); margin-bottom: 18px; }
-.letter-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
-.letter-signature { font-family: var(--font-serif); font-style: italic; font-size: 28px; color: var(--crimson-bright); }
-.letter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.letter-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.letter-sign-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.letter-secondary-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--crimson-bright);
+}
+
+.fireworks-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.fireworks-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-align: center;
+  transition: opacity 0.2s ease;
+}
 
 /* ==========================================================================
    SLIDE 11: NOTCHED COLLECTOR'S TICKET
