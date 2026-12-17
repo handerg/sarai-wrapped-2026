@@ -33,8 +33,15 @@
     }
   ];
 
-  // 10 slides mapped cleanly to the 3 songs
-  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 1, 1, 1, 2, 2, 2];
+  // 11 slides mapped cleanly to the 3 songs
+  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2];
+
+  const PATIO_PHOTOS = [
+    { src: 'img/patio-fachada.jpeg', label: 'EL PATIO // 01', hint: 'DESLIZA' },
+    { src: 'img/patio-pollo.jpeg', label: '¿UN ANTOJITO? // 02', hint: 'DESLIZA' },
+    { src: 'img/patio-mesa.jpeg', label: 'NUESTRA MESA // 03', hint: 'DESLIZA' },
+    { src: 'img/patio-noches.jpeg', label: 'NOCHES // 04', hint: 'DESLIZA' }
+  ];
 
   const COLLAGE_ITEMS = [
     {
@@ -181,6 +188,7 @@
   let unlockedAudio = false;
 
   // Interactive sections state
+  let patioIndex = 0;
   let ritualIndex = 0;
   let polaroidIndex = 0;
   let packOpened = false;
@@ -211,11 +219,13 @@
   const unlockLabel = document.getElementById('unlock-label');
   const unlockKnob = document.getElementById('unlock-knob');
 
-  // Slide 2 origin & Slide 3 Hitos (El Patio)
+  // Slide 2 origin, Slide 3 El Patio swipe deck & Slide 4 Nov Te quiero
   const originShot = document.getElementById('origin-shot');
   const originSparkBtn = document.getElementById('origin-spark-btn');
-  const patioMainImg = document.getElementById('patio-main-img');
-  const patioThumbs = Array.from(document.querySelectorAll('.patio-thumb'));
+  const patioStack = document.getElementById('patio-stack');
+  const patioDots = document.getElementById('patio-dots');
+  const patioNextBtn = document.getElementById('patio-next-btn');
+  const teQuieroCard = document.getElementById('tequiero-milestone');
 
   // Slide 3 collage
   const scrapbookCollage = document.getElementById('scrapbook-collage');
@@ -622,6 +632,7 @@
      3. SLIDE NAVIGATION & BLOCK-SYNCED THEME/MUSIC
      ======================================================================== */
   function buildProgressSegments() {
+    if (!progressTrack) return;
     progressTrack.innerHTML = '';
     for (let i = 0; i < totalSlides; i++) {
       const seg = document.createElement('button');
@@ -641,11 +652,13 @@
       if (i === currentSlide) slide.scrollTop = 0;
     });
 
-    const segs = progressTrack.querySelectorAll('.progress-seg');
-    segs.forEach((seg, i) => {
-      seg.classList.toggle('done', i < currentSlide);
-      seg.classList.toggle('active', i === currentSlide);
-    });
+    if (progressTrack) {
+      const segs = progressTrack.querySelectorAll('.progress-seg');
+      segs.forEach((seg, i) => {
+        seg.classList.toggle('done', i < currentSlide);
+        seg.classList.toggle('active', i === currentSlide);
+      });
+    }
 
     const numStr = String(currentSlide + 1).padStart(2, '0');
     const totStr = String(totalSlides).padStart(2, '0');
@@ -704,7 +717,7 @@
 
   slidesViewport.addEventListener('touchstart', (e) => {
     ignoreSlideSwipe = Boolean(
-      e.target.closest('#slide-unlock, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
+      e.target.closest('#slide-unlock, #patio-stack, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
     );
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
@@ -805,21 +818,79 @@
     });
   }
 
-  /* Slide 3 — El Patio Photo Switcher */
-  if (patioMainImg && patioThumbs.length > 0) {
-    patioThumbs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const src = btn.getAttribute('data-src');
-        if (!src) return;
-        patioThumbs.forEach((b) => b.classList.toggle('active', b === btn));
-        patioMainImg.style.opacity = '0.25';
-        setTimeout(() => {
-          patioMainImg.src = src;
-          patioMainImg.style.opacity = '1';
-        }, 140);
-        const r = btn.getBoundingClientRect();
-        burstSparks(r.left + r.width / 2, r.top + r.height / 2, 12);
+  /* Slide 3 — El Patio Draggable / Swipeable 4-Photo Deck */
+  function renderPatioStack() {
+    if (!patioStack) return;
+    patioStack.innerHTML = '';
+    const total = PATIO_PHOTOS.length;
+
+    for (let offset = total - 1; offset >= 0; offset--) {
+      const idx = (patioIndex + offset) % total;
+      const item = PATIO_PHOTOS[idx];
+      const card = document.createElement('article');
+      card.className = 'patio-card';
+
+      const scale = 1 - offset * 0.048;
+      const ty = offset * 10;
+      const rot = offset === 0 ? -1.5 : (offset % 2 === 1 ? 3.2 : -3.6);
+      card.style.transform = `translateY(${ty}px) scale(${scale}) rotate(${rot}deg)`;
+      card.style.zIndex = String(total - offset);
+
+      card.innerHTML = `
+        <div class="patio-card-img">
+          <img src="${item.src}" alt="${item.label}" />
+        </div>
+        <div class="patio-card-foot">
+          <span>${item.label}</span>
+          <span>${item.hint}</span>
+        </div>
+      `;
+
+      if (offset === 0) {
+        attachSwipePhysics(card, (dir) => {
+          patioIndex = (patioIndex + (dir > 0 ? 1 : -1) + total) % total;
+          renderPatioStack();
+        });
+      }
+
+      patioStack.appendChild(card);
+    }
+
+    if (patioDots) {
+      patioDots.innerHTML = '';
+      PATIO_PHOTOS.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `p-dot${idx === patioIndex ? ' active' : ''}`;
+        dot.setAttribute('aria-label', `Ver foto de El Patio ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          patioIndex = idx;
+          renderPatioStack();
+        });
+        patioDots.appendChild(dot);
       });
+    }
+  }
+
+  if (patioNextBtn) {
+    patioNextBtn.addEventListener('click', () => {
+      patioIndex = (patioIndex + 1) % PATIO_PHOTOS.length;
+      renderPatioStack();
+    });
+  }
+
+  /* Slide 4 — Nov 12 "Te quiero" Milestone Spark Trigger */
+  if (teQuieroCard) {
+    const popTeQuiero = () => {
+      const r = teQuieroCard.getBoundingClientRect();
+      fireConfetti(r.left + r.width / 2, r.top + r.height / 2, 65);
+      burstSparks(r.left + r.width / 2, r.top + r.height / 2, 24);
+    };
+    teQuieroCard.addEventListener('click', popTeQuiero);
+    teQuieroCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        popTeQuiero();
+      }
     });
   }
 
@@ -1447,6 +1518,7 @@
   buildProgressSegments();
   goToSlide(0, true);
   syncMusicUI();
+  renderPatioStack();
   renderCollage();
   renderRitualDeck();
   renderCollectibleCards();

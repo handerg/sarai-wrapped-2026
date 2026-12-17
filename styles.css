@@ -855,193 +855,237 @@ img {
 }
 
 /* ==========================================================================
-   SLIDE 3: HITOS DEL 2026 (EL PATIO + NOVIEMBRE RÉCORD)
+   SLIDE 3: PRIMERA CITA — EL PATIO (MAZO ARRASTRABLE DE 4 FOTOS)
    ========================================================================== */
-.hitos-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.patio-feature {
+.patio-only-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 20px;
   align-items: center;
 }
 
-.patio-gallery-col {
+.patio-copy-side {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.patio-photo-frame {
-  position: relative;
-  width: 100%;
-  height: 190px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--gold-muted);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
-  background: #12090c;
-}
-
-.patio-photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.25s ease, transform 0.45s var(--ease-out);
-}
-
-.patio-date-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: rgba(8, 5, 7, 0.84);
-  border: 1px solid var(--line-crimson);
-  color: var(--gold);
-}
-
-.patio-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.patio-thumb {
-  height: 48px;
-  border-radius: 9px;
-  overflow: hidden;
-  border: 1.5px solid transparent;
-  opacity: 0.55;
-  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.patio-thumb:hover { opacity: 0.85; }
-
-.patio-thumb.active {
-  opacity: 1;
-  border-color: var(--gold);
-  transform: translateY(-1px);
-}
-
-.patio-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hito-label {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--crimson-bright);
-  margin-bottom: 4px;
-}
-
-.hito-title {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--ivory);
-  margin-bottom: 8px;
+  gap: 10px;
 }
 
 .hito-text {
-  font-size: 13.3px;
-  line-height: 1.55;
+  font-size: 13.8px;
+  line-height: 1.6;
   color: var(--ivory-soft);
 }
 
-.record-strip {
+.patio-deck-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px;
-  border-left: 3px solid var(--gold);
-  background: linear-gradient(90deg, rgba(158, 27, 50, 0.24), transparent 96%);
+  gap: 12px;
+  padding-top: 6px;
 }
 
-.record-month-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 3px;
-}
-
-.record-month {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--ivory);
-}
-
-.record-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--gold);
-}
-
-.record-sub {
-  font-size: 12.2px;
-  color: var(--ivory-soft);
-  line-height: 1.4;
-}
-
-.mini-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  height: 62px;
-  flex-shrink: 0;
-}
-
-.mini-bars span {
-  width: 18px;
-  height: var(--mh);
-  border-radius: 5px 5px 2px 2px;
-  background: rgba(248, 242, 236, 0.16);
-  position: relative;
+.patio-deck-side {
   display: flex;
   justify-content: center;
 }
 
-.mini-bars span.peak {
-  background: linear-gradient(180deg, var(--crimson-bright), var(--crimson-deep));
+.patio-stack {
+  position: relative;
+  width: 274px;
+  height: 316px;
 }
 
-.mini-bars span em {
+.patio-card {
   position: absolute;
-  bottom: -15px;
-  font-style: normal;
+  inset: 0;
+  border-radius: 16px;
+  padding: 10px 10px 14px;
+  background: #170d11;
+  border: 1px solid rgba(223, 193, 154, 0.28);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.45s var(--ease-out), opacity 0.4s ease;
+  will-change: transform;
+}
+
+.patio-card.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.patio-card-img {
+  position: relative;
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0c0609;
+  margin-bottom: 10px;
+}
+
+.patio-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.patio-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  padding: 0 4px;
+}
+
+.patio-card-foot span:last-child {
   color: var(--muted);
 }
 
-.mini-bars span.peak em {
+@media (min-width: 620px) {
+  .patio-only-layout {
+    grid-template-columns: 1fr 286px;
+    gap: 28px;
+  }
+
+  .patio-stack {
+    width: 286px;
+    height: 334px;
+  }
+}
+
+/* ==========================================================================
+   SLIDE 4: HITO — NOVIEMBRE RÉCORD + PRIMER "TE QUIERO"
+   ========================================================================== */
+.nov-milestone-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sculptural-bars-nov {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  height: 175px;
+  align-items: end;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.s-bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.s-peak-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--crimson);
+  color: var(--ivory);
+}
+
+.s-bar-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.s-bar-col.is-peak .s-bar-val {
+  color: var(--ivory);
+  font-weight: 700;
+}
+
+.s-bar-pillar {
+  width: 100%;
+  max-width: 64px;
+  height: 0%;
+  border-radius: 10px 10px 3px 3px;
+  background: linear-gradient(180deg, rgba(248, 242, 236, 0.22), rgba(248, 242, 236, 0.04));
+  transition: height 1s var(--ease-out) 0.2s;
+}
+
+.slide.active .s-bar-pillar { height: var(--h); }
+
+.s-bar-col.is-peak .s-bar-pillar {
+  background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson-deep) 100%);
+  box-shadow: 0 -8px 26px rgba(207, 42, 73, 0.35);
+}
+
+.s-bar-mo {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ivory-soft);
+}
+
+.s-bar-col.is-peak .s-bar-mo { color: var(--gold); }
+
+.tequiero-milestone {
+  padding: 18px 20px;
+  border-left: 3px solid var(--crimson-bright);
+  background: linear-gradient(95deg, rgba(158, 27, 50, 0.28), rgba(18, 9, 13, 0.65));
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+}
+
+.tequiero-milestone:hover {
+  transform: translateX(4px);
+  border-left-color: var(--gold);
+}
+
+.tq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.tq-date {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
   color: var(--gold);
 }
 
-@media (min-width: 620px) {
-  .patio-feature {
-    grid-template-columns: 260px 1fr;
-    gap: 22px;
-  }
+.tq-heart {
+  color: var(--crimson-bright);
+}
 
-  .patio-photo-frame {
-    height: 186px;
-  }
+.tq-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--ivory);
+  margin-bottom: 6px;
+}
+
+.tq-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--crimson-bright);
+  font-size: 1.18em;
+}
+
+.tq-sub {
+  font-size: 13px;
+  color: var(--ivory-soft);
+  line-height: 1.45;
 }
 
 /* ==========================================================================
