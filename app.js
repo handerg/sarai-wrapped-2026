@@ -1522,7 +1522,7 @@
   });
 
   /* ========================================================================
-     13. SECRET EASTER EGG: BLACKOUT ROCKET -> EXPLOSION -> 3D BINARY ROSE
+     13. SECRET EASTER EGG: CINEMATIC SUPERNOVA -> HIGH-RES 3D BINARY ROSE
      ======================================================================== */
   let roseAnimId = null;
   let roseActive = false;
@@ -1530,108 +1530,126 @@
   function build3DBinaryRosePoints() {
     const pts = [];
 
-    // 1. Layered 3D Parametric Rose Petals (Red/Crimson 1s & 0s)
-    const uSteps = 18;
-    const vSteps = 26;
+    // 1. High-Res Sculpted 3D Parametric Rose Bloom (Lush Layered Crimson Petals)
+    const uSteps = 22;
+    const vSteps = 44;
     for (let iv = 0; iv <= vSteps; iv++) {
       const v = iv / vSteps;
-      const theta = v * Math.PI * 12;
+      const theta = v * Math.PI * 14; // 7 rich spiral wraps
       const petalMod = 1 - 0.5 * Math.pow(1.25 * Math.pow(1 - ((3.6 * v) % 1), 2) - 0.25, 2);
-      const phi = (Math.PI / 2) * Math.exp(-theta / (8 * Math.PI));
+      const phi = (Math.PI / 2) * Math.exp(-theta / (8.5 * Math.PI));
 
       for (let iu = 1; iu <= uSteps; iu++) {
         const u = iu / uSteps;
-        // Keep dense on outer sculpting, sparser in inner core for crisp readability
-        if (iu % 2 === 0 && iv % 2 === 1 && u < 0.7) continue;
+        // Thin out only the very tight inner center so outer petals stay razor-crisp
+        if (u < 0.35 && (iu + iv) % 2 === 0) continue;
+        if (u < 0.72 && iu % 2 === 0 && iv % 2 === 1) continue;
 
         const yCurve = 1.95653 * u * u * Math.pow(1.27689 * u - 1, 2) * Math.sin(phi);
         const rPetal = petalMod * (u * Math.sin(phi) + yCurve * Math.cos(phi));
 
-        const x = rPetal * Math.cos(theta) * 1.12;
-        const z = rPetal * Math.sin(theta) * 1.12;
-        const y = -petalMod * (u * Math.cos(phi) - yCurve * Math.sin(phi)) * 1.12 - 0.55;
+        const x = rPetal * Math.cos(theta) * 1.18;
+        const z = rPetal * Math.sin(theta) * 1.18;
+        const y = -petalMod * (u * Math.cos(phi) - yCurve * Math.sin(phi)) * 1.18 - 0.52;
 
-        const shade = Math.min(1, 0.35 + u * 0.65);
+        const isRim = u >= 0.88;
+        const shade = Math.min(1, 0.28 + u * 0.72);
         pts.push({
           tx: x, ty: y, tz: z,
-          kind: 'petal',
+          kind: isRim ? 'rim' : 'petal',
           shade,
+          bit: Math.random() > 0.5 ? '1' : '0',
+          flipTimer: Math.floor(Math.random() * 80)
+        });
+      }
+    }
+
+    // 2. Five Sculpted Emerald Calyx Sepals cupping the flower base
+    for (let s = 0; s < 5; s++) {
+      const baseAngle = (s / 5) * Math.PI * 2 + 0.3;
+      for (let k = 0; k < 12; k++) {
+        const t = k / 11;
+        const r = 0.07 + t * 0.54;
+        const droop = Math.pow(t, 1.7) * 0.3;
+        pts.push({
+          tx: Math.cos(baseAngle) * r,
+          ty: -0.02 + droop,
+          tz: Math.sin(baseAngle) * r,
+          kind: 'green',
+          shade: 0.75 + t * 0.25,
           bit: Math.random() > 0.5 ? '1' : '0',
           flipTimer: Math.floor(Math.random() * 90)
         });
       }
     }
 
-    // 2. Five Green Calyx Sepals cupping the base of the bloom
-    for (let s = 0; s < 5; s++) {
-      const baseAngle = (s / 5) * Math.PI * 2 + 0.3;
-      for (let k = 0; k < 9; k++) {
-        const t = k / 8;
-        const r = 0.08 + t * 0.48;
-        const droop = Math.pow(t, 1.8) * 0.26;
-        pts.push({
-          tx: Math.cos(baseAngle) * r,
-          ty: -0.02 + droop,
-          tz: Math.sin(baseAngle) * r,
-          kind: 'green',
-          shade: 0.72 + t * 0.25,
-          bit: Math.random() > 0.5 ? '1' : '0',
-          flipTimer: Math.floor(Math.random() * 100)
-        });
-      }
-    }
-
-    // 3. Curved 3D Emerald-Green Stem
-    const stemSteps = 44;
+    // 3. Curved 3D Emerald Stem + Tiny Sculpted Thorns
+    const stemSteps = 56;
     for (let i = 0; i <= stemSteps; i++) {
       const t = i / stemSteps;
-      const sx = Math.sin(t * Math.PI * 1.15) * 0.16;
-      const sy = 0.04 + t * 1.72;
-      const sz = Math.cos(t * Math.PI * 0.85) * 0.09 - 0.09;
-      // Add slight thickness (2 parallel binary strands)
-      const offsets = i % 2 === 0 ? [-0.025, 0.025] : [0];
-      offsets.forEach((ox) => {
+      const sx = Math.sin(t * Math.PI * 1.15) * 0.17;
+      const sy = 0.04 + t * 1.82;
+      const sz = Math.cos(t * Math.PI * 0.85) * 0.1 - 0.1;
+
+      const strands = i % 2 === 0 ? [-0.032, 0, 0.032] : [-0.016, 0.016];
+      strands.forEach((ox) => {
         pts.push({
           tx: sx + ox, ty: sy, tz: sz,
           kind: 'green',
-          shade: 0.62 + (1 - t) * 0.32,
+          shade: 0.58 + (1 - t) * 0.38,
           bit: Math.random() > 0.5 ? '1' : '0',
-          flipTimer: Math.floor(Math.random() * 110)
+          flipTimer: Math.floor(Math.random() * 100)
         });
       });
+
+      // Add subtle thorns along the stem
+      if (i === 16 || i === 32 || i === 45) {
+        const thornDir = i === 32 ? -1 : 1;
+        for (let th = 1; th <= 3; th++) {
+          pts.push({
+            tx: sx + thornDir * (0.045 * th),
+            ty: sy - 0.02 * th,
+            tz: sz + 0.02,
+            kind: 'greenBright',
+            shade: 0.95,
+            bit: '1',
+            flipTimer: 999
+          });
+        }
+      }
     }
 
-    // 4. Two Sculpted 3D Emerald-Green Leaves (Right & Left)
+    // 4. Two Detailed 3D Veined Emerald Leaves (Right & Left)
     const leafConfigs = [
-      { attachY: 0.62, side: 1, tiltZ: -0.35, yaw: 0.32, scale: 0.76 },
-      { attachY: 1.05, side: -1, tiltZ: 0.32, yaw: -0.45, scale: 0.68 }
+      { attachY: 0.64, side: 1, yaw: 0.35, scale: 0.84 },
+      { attachY: 1.1, side: -1, yaw: -0.45, scale: 0.76 }
     ];
 
     leafConfigs.forEach((cfg) => {
-      const attachX = Math.sin(((cfg.attachY - 0.04) / 1.72) * Math.PI * 1.15) * 0.16;
-      const attachZ = Math.cos(((cfg.attachY - 0.04) / 1.72) * Math.PI * 0.85) * 0.09 - 0.09;
+      const attachX = Math.sin(((cfg.attachY - 0.04) / 1.82) * Math.PI * 1.15) * 0.17;
+      const attachZ = Math.cos(((cfg.attachY - 0.04) / 1.82) * Math.PI * 0.85) * 0.1 - 0.1;
 
-      for (let lu = 1; lu <= 10; lu++) {
-        const u = lu / 10; // length along leaf
-        const halfWidth = Math.sin(u * Math.PI) * 0.34 * cfg.scale;
-        const vCount = Math.max(1, Math.round(halfWidth * 18));
+      for (let lu = 1; lu <= 13; lu++) {
+        const u = lu / 13;
+        const halfWidth = Math.sin(u * Math.PI) * 0.38 * cfg.scale;
+        const vCount = Math.max(1, Math.round(halfWidth * 20));
 
         for (let lv = -vCount; lv <= vCount; lv++) {
           const vn = vCount === 0 ? 0 : lv / vCount;
           const localX = u * cfg.scale * cfg.side;
           const localZ = vn * halfWidth;
-          const localY = Math.sin(u * Math.PI) * -0.1 + Math.abs(vn) * 0.06 + u * 0.22;
+          const localY = Math.sin(u * Math.PI) * -0.12 + Math.abs(vn) * 0.07 + u * 0.24;
 
-          // Rotate leaf slightly around Y (yaw)
           const rx = localX * Math.cos(cfg.yaw) - localZ * Math.sin(cfg.yaw);
           const rz = localX * Math.sin(cfg.yaw) + localZ * Math.cos(cfg.yaw);
 
+          const isVein = lv === 0 || Math.abs(lv) === vCount;
           pts.push({
             tx: attachX + rx,
             ty: cfg.attachY + localY,
             tz: attachZ + rz,
-            kind: 'green',
-            shade: 0.58 + (1 - Math.abs(vn)) * 0.42,
+            kind: isVein ? 'greenBright' : 'green',
+            shade: isVein ? 1 : (0.52 + (1 - Math.abs(vn)) * 0.42),
             bit: Math.random() > 0.5 ? '1' : '0',
             flipTimer: Math.floor(Math.random() * 100)
           });
@@ -1667,40 +1685,70 @@
     window.addEventListener('resize', resizeRose);
 
     const startTime = performance.now();
-    const ROCKET_LAUNCH_MS = 650;
-    const EXPLODE_MS = 1850;
-    const ROSE_START_MS = 2250;
-    const ROSE_ASSEMBLE_DUR = 1650;
+    const ROCKET_LAUNCH_MS = 580;
+    const ESCORT_BURST_MS = 1480;
+    const APEX_MS = 1880;
+    const EXPLODE_MS = 2020; // Dramatic 140ms suspense hang at apex!
+    const ROSE_START_MS = 2420;
+    const ROSE_ASSEMBLE_DUR = 1850;
 
     const explodeX = W * 0.5;
-    const explodeY = H * 0.36;
+    const explodeY = H * 0.34;
 
-    // Trail & explosion particles
     const rocketTrail = [];
     const burstParticles = [];
     const shockwaves = [];
+    const crackleQueue = [];
+    let escortsBurst = false;
     let exploded = false;
     let uiShown = false;
+    let shakeAmt = 0;
 
-    // 3D Rose points + interactive rotation angles
+    // Subtle deep-space background binary dust
+    const voidDust = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      bit: Math.random() > 0.5 ? '1' : '0',
+      vy: 0.12 + Math.random() * 0.25,
+      alpha: 0.04 + Math.random() * 0.1,
+      green: Math.random() > 0.65
+    }));
+
+    // Floating 3D orbital binary embers around the rose
+    const orbitEmbers = Array.from({ length: 48 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      radius: 1.05 + Math.random() * 1.15,
+      y: -1.15 + Math.random() * 2.8,
+      speed: (Math.random() > 0.5 ? 1 : -1) * (0.004 + Math.random() * 0.008),
+      bobPhase: Math.random() * Math.PI * 2,
+      bit: Math.random() > 0.5 ? '1' : '0',
+      isRed: Math.random() > 0.35
+    }));
+
+    // Build high-res 3D rose points with vortex spiral starting coordinates
     const rosePoints = build3DBinaryRosePoints();
     rosePoints.forEach((p) => {
       const a = Math.random() * Math.PI * 2;
-      const dist = 20 + Math.random() * 140;
+      const dist = 40 + Math.random() * 220;
       p.sx = Math.cos(a) * dist;
       p.sy = Math.sin(a) * dist;
-      p.delay = Math.random() * 380;
+      p.swirl = (Math.random() > 0.5 ? 1 : -1) * (2.2 + Math.random() * 3.2);
+      p.delay = Math.random() * 440;
+      p.distFromCenter = Math.hypot(p.tx, p.ty + 0.4, p.tz);
     });
 
-    let rotY = 0.2;
-    let rotX = 0.24;
-    let velY = 0.009;
+    let rotY = 0.25;
+    let rotX = 0.22;
+    let velY = 0.0095;
     let draggingRose = false;
+    let dragDist = 0;
     let lastPX = 0;
     let lastPY = 0;
+    let pulseWaveTime = -9999;
 
     const onDown = (e) => {
       draggingRose = true;
+      dragDist = 0;
       lastPX = e.clientX;
       lastPY = e.clientY;
     };
@@ -1708,28 +1756,61 @@
       if (!draggingRose) return;
       const dx = e.clientX - lastPX;
       const dy = e.clientY - lastPY;
+      dragDist += Math.hypot(dx, dy);
       lastPX = e.clientX;
       lastPY = e.clientY;
-      rotY += dx * 0.01;
-      rotX = Math.max(-0.85, Math.min(0.95, rotX + dy * 0.008));
-      velY = dx * 0.0014;
+      rotY += dx * 0.011;
+      rotX = Math.max(-0.9, Math.min(0.95, rotX + dy * 0.0085));
+      velY = dx * 0.0016;
     };
-    const onUp = () => { draggingRose = false; };
+    const onUp = () => {
+      if (draggingRose && dragDist < 8 && exploded) {
+        // Tap on the rose fires a glowing ripple pulse through all 1s & 0s!
+        pulseWaveTime = performance.now();
+        shockwaves.push({ x: W * 0.5, y: H * 0.41, r: 10, maxR: Math.min(W, H) * 0.42, alpha: 0.65, color: '255, 42, 78' });
+        shockwaves.push({ x: W * 0.5, y: H * 0.41, r: 4, maxR: Math.min(W, H) * 0.3, alpha: 0.5, color: '74, 222, 128' });
+      }
+      draggingRose = false;
+    };
 
     roseCanvas.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
 
-    function triggerGrandExplosion() {
-      exploded = true;
-      shockwaves.push({ r: 8, maxR: Math.min(W, H) * 0.48, alpha: 0.9, color: '255, 42, 78' });
-      shockwaves.push({ r: 4, maxR: Math.min(W, H) * 0.34, alpha: 0.75, color: '52, 211, 153' });
+    function spawnMiniBurst(bx, by, count, palette) {
+      shockwaves.push({ x: bx, y: by, r: 4, maxR: 95, alpha: 0.65, color: '223, 193, 154' });
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.6 + Math.random() * 4.4;
+        burstParticles.push({
+          x: bx, y: by, prevX: bx, prevY: by,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isBit: Math.random() > 0.6,
+          bit: Math.random() > 0.5 ? '1' : '0',
+          size: 1.4 + Math.random() * 1.6,
+          life: 0,
+          maxLife: 42 + Math.random() * 26
+        });
+      }
+    }
 
-      const colors = ['#ff1e42', '#ff4d6d', '#ffffff', '#dfc19a', '#22c55e', '#4ade80'];
-      for (let i = 0; i < 210; i++) {
-        const ring = i < 90 ? 1 : (i < 160 ? 0.65 : 1.28);
-        const angle = Math.random() * Math.PI * 2;
-        const speed = (2.2 + Math.random() * 6.8) * ring;
+    function triggerSupernovaExplosion(now) {
+      exploded = true;
+      shakeAmt = 14;
+
+      // Triple concentric shockwave rings
+      shockwaves.push({ x: explodeX, y: explodeY, r: 10, maxR: Math.min(W, H) * 0.62, alpha: 0.95, color: '255, 32, 72' });
+      shockwaves.push({ x: explodeX, y: explodeY, r: 6, maxR: Math.min(W, H) * 0.46, alpha: 0.85, color: '223, 193, 154' });
+      shockwaves.push({ x: explodeX, y: explodeY, r: 2, maxR: Math.min(W, H) * 0.34, alpha: 0.8, color: '52, 211, 153' });
+
+      // 380 multi-ring chrysanthemum + willow + binary sparks
+      const colors = ['#ff1a40', '#ff4d6d', '#ff85a1', '#ffffff', '#dfc19a', '#22c55e', '#4ade80'];
+      for (let i = 0; i < 380; i++) {
+        const layer = i < 140 ? 1.05 : (i < 260 ? 0.62 : 1.45);
+        const angle = (i < 140 ? (i / 140) * Math.PI * 2 : Math.random() * Math.PI * 2) + (Math.random() - 0.5) * 0.14;
+        const speed = (2.4 + Math.random() * 7.8) * layer;
         burstParticles.push({
           x: explodeX,
           y: explodeY,
@@ -1738,11 +1819,23 @@
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           color: colors[Math.floor(Math.random() * colors.length)],
-          isBit: Math.random() > 0.62,
+          isBit: Math.random() > 0.58,
           bit: Math.random() > 0.5 ? '1' : '0',
-          size: 1.5 + Math.random() * 2,
+          size: 1.5 + Math.random() * 2.2,
           life: 0,
-          maxLife: 58 + Math.random() * 44
+          maxLife: 62 + Math.random() * 52
+        });
+      }
+
+      // Queue 4 secondary perimeter crackle bursts 350–650ms later
+      for (let c = 0; c < 4; c++) {
+        const ca = (c / 4) * Math.PI * 2 + 0.45;
+        const cr = Math.min(W, H) * (0.22 + Math.random() * 0.12);
+        crackleQueue.push({
+          at: now + 320 + c * 95,
+          x: explodeX + Math.cos(ca) * cr,
+          y: explodeY + Math.sin(ca) * cr * 0.72,
+          fired: false
         });
       }
     }
@@ -1757,42 +1850,94 @@
       }
 
       const elapsed = now - startTime;
-      // Pure pitch-black sky with gentle persistence trail during explosion
-      ctx.fillStyle = elapsed < ROSE_START_MS ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 0, 0, 0.92)';
-      ctx.fillRect(0, 0, W, H);
 
-      // Phase 2: Solo Grand Rocket Ascent
+      // Apply decaying camera recoil shake
+      ctx.save();
+      if (shakeAmt > 0.2) {
+        const sx = (Math.random() - 0.5) * shakeAmt;
+        const sy = (Math.random() - 0.5) * shakeAmt;
+        ctx.translate(sx, sy);
+        shakeAmt *= 0.87;
+      }
+
+      ctx.fillStyle = elapsed < ROSE_START_MS ? 'rgba(0, 0, 0, 0.22)' : 'rgba(0, 0, 0, 0.88)';
+      ctx.fillRect(-20, -20, W + 40, H + 40);
+
+      // Subtle falling binary starfield in the pitch-black void
+      ctx.font = '700 10px "Space Mono", monospace';
+      for (let i = 0; i < voidDust.length; i++) {
+        const d = voidDust[i];
+        d.y += d.vy;
+        if (d.y > H + 10) {
+          d.y = -10;
+          d.x = Math.random() * W;
+        }
+        ctx.fillStyle = d.green
+          ? `rgba(34, 197, 94, ${d.alpha})`
+          : `rgba(255, 42, 78, ${d.alpha})`;
+        ctx.fillText(d.bit, d.x, d.y);
+      }
+
+      // Phase 2: Main Spiraling Rocket + 2 Flanking Escort Rockets
       if (elapsed >= ROCKET_LAUNCH_MS && elapsed < EXPLODE_MS) {
-        const t = (elapsed - ROCKET_LAUNCH_MS) / (EXPLODE_MS - ROCKET_LAUNCH_MS);
-        const eased = 1 - Math.pow(1 - t, 2.2);
-        const rx = W * 0.5 + Math.sin(t * Math.PI * 3) * 4;
-        const ry = H + 12 - (H + 12 - explodeY) * eased;
+        const climbT = Math.min(1, (elapsed - ROCKET_LAUNCH_MS) / (APEX_MS - ROCKET_LAUNCH_MS));
+        const eased = 1 - Math.pow(1 - climbT, 2.3);
+        const rx = W * 0.5 + Math.sin(climbT * Math.PI * 5) * (1 - climbT) * 14;
+        const ry = H + 16 - (H + 16 - explodeY) * eased;
 
-        // Emit golden-crimson tail embers
-        for (let k = 0; k < 3; k++) {
-          rocketTrail.push({
-            x: rx + (Math.random() - 0.5) * 4,
-            y: ry + 4,
-            vx: (Math.random() - 0.5) * 1.1,
-            vy: 1.5 + Math.random() * 2.2,
-            life: 0,
-            maxLife: 24 + Math.random() * 16,
-            color: Math.random() > 0.4 ? '#ff3355' : '#dfc19a'
+        // Flanking escort rockets
+        if (elapsed < ESCORT_BURST_MS) {
+          const et = (elapsed - ROCKET_LAUNCH_MS) / (ESCORT_BURST_MS - ROCKET_LAUNCH_MS);
+          const ee = 1 - Math.pow(1 - et, 2);
+          [-1, 1].forEach((side) => {
+            const ex = W * 0.5 + side * (W * 0.19) * ee;
+            const ey = H + 10 - (H * 0.52) * ee;
+            rocketTrail.push({
+              x: ex, y: ey, vx: (Math.random() - 0.5) * 0.8, vy: 1.8,
+              life: 0, maxLife: 18, color: '#dfc19a'
+            });
+            ctx.beginPath();
+            ctx.arc(ex, ey, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff5ea';
+            ctx.fill();
           });
+        } else if (!escortsBurst) {
+          escortsBurst = true;
+          spawnMiniBurst(W * 0.31, H * 0.48, 36, ['#dfc19a', '#ff4d6d', '#ffffff']);
+          spawnMiniBurst(W * 0.69, H * 0.48, 36, ['#dfc19a', '#4ade80', '#ffffff']);
         }
 
-        // Draw bright rocket head
-        const glow = ctx.createRadialGradient(rx, ry, 1, rx, ry, 20);
+        // Double-helix ember trail behind main rocket
+        if (elapsed < APEX_MS) {
+          for (let k = 0; k < 5; k++) {
+            const helix = Math.sin(elapsed * 0.03 + k) * 5;
+            rocketTrail.push({
+              x: rx + helix,
+              y: ry + 4,
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: 1.6 + Math.random() * 2.8,
+              life: 0,
+              maxLife: 26 + Math.random() * 18,
+              color: k % 2 === 0 ? '#ff2448' : '#dfc19a'
+            });
+          }
+        }
+
+        // Rocket core glow (pulses right before detonation during suspense hang!)
+        const hangPulse = elapsed >= APEX_MS ? 1.45 + Math.sin(elapsed * 0.08) * 0.35 : 1;
+        const glowR = 26 * hangPulse;
+        const glow = ctx.createRadialGradient(rx, ry, 1, rx, ry, glowR);
         glow.addColorStop(0, 'rgba(255, 255, 255, 1)');
-        glow.addColorStop(0.35, 'rgba(255, 45, 85, 0.85)');
-        glow.addColorStop(1, 'rgba(255, 45, 85, 0)');
+        glow.addColorStop(0.3, 'rgba(255, 34, 72, 0.92)');
+        glow.addColorStop(0.65, 'rgba(223, 193, 154, 0.35)');
+        glow.addColorStop(1, 'rgba(255, 34, 72, 0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(rx, ry, 20, 0, Math.PI * 2);
+        ctx.arc(rx, ry, glowR, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Update rocket trail
+      // Rocket trails
       for (let i = rocketTrail.length - 1; i >= 0; i--) {
         const tr = rocketTrail[i];
         tr.x += tr.vx;
@@ -1802,25 +1947,34 @@
         ctx.fillStyle = tr.color;
         ctx.globalAlpha = a;
         ctx.beginPath();
-        ctx.arc(tr.x, tr.y, 1.8 * a + 0.4, 0, Math.PI * 2);
+        ctx.arc(tr.x, tr.y, 2 * a + 0.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
         if (tr.life >= tr.maxLife) rocketTrail.splice(i, 1);
       }
 
-      // Phase 3: Grand Explosion
+      // Phase 3: Supernova Detonation + Secondary Crackles
       if (elapsed >= EXPLODE_MS && !exploded) {
-        triggerGrandExplosion();
+        triggerSupernovaExplosion(now);
       }
 
-      // Explosion flash glow
-      if (exploded && elapsed < EXPLODE_MS + 520) {
-        const ft = (elapsed - EXPLODE_MS) / 520;
-        const flashAlpha = (1 - ft) * 0.55;
-        const flashR = Math.min(W, H) * (0.12 + ft * 0.42);
-        const fGrad = ctx.createRadialGradient(explodeX, explodeY, 2, explodeX, explodeY, flashR);
-        fGrad.addColorStop(0, `rgba(255, 240, 244, ${flashAlpha.toFixed(3)})`);
-        fGrad.addColorStop(0.4, `rgba(255, 30, 66, ${(flashAlpha * 0.6).toFixed(3)})`);
+      for (let i = 0; i < crackleQueue.length; i++) {
+        const cq = crackleQueue[i];
+        if (!cq.fired && now >= cq.at) {
+          cq.fired = true;
+          spawnMiniBurst(cq.x, cq.y, 44, ['#ff2448', '#4ade80', '#ffffff', '#dfc19a']);
+        }
+      }
+
+      // Supernova flash bloom
+      if (exploded && elapsed < EXPLODE_MS + 640) {
+        const ft = (elapsed - EXPLODE_MS) / 640;
+        const flashAlpha = Math.pow(1 - ft, 1.5) * 0.78;
+        const flashR = Math.min(W, H) * (0.14 + ft * 0.58);
+        const fGrad = ctx.createRadialGradient(explodeX, explodeY, 4, explodeX, explodeY, flashR);
+        fGrad.addColorStop(0, `rgba(255, 250, 252, ${flashAlpha.toFixed(3)})`);
+        fGrad.addColorStop(0.32, `rgba(255, 28, 68, ${(flashAlpha * 0.72).toFixed(3)})`);
+        fGrad.addColorStop(0.65, `rgba(34, 197, 94, ${(flashAlpha * 0.22).toFixed(3)})`);
         fGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = fGrad;
         ctx.beginPath();
@@ -1828,26 +1982,26 @@
         ctx.fill();
       }
 
-      // Shockwaves
+      // Concentric Shockwaves
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const sw = shockwaves[i];
-        sw.r += (sw.maxR - sw.r) * 0.08;
-        sw.alpha *= 0.93;
+        sw.r += (sw.maxR - sw.r) * 0.085;
+        sw.alpha *= 0.925;
         ctx.beginPath();
-        ctx.arc(explodeX, explodeY, sw.r, 0, Math.PI * 2);
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${sw.color}, ${sw.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2;
         ctx.stroke();
         if (sw.alpha < 0.02) shockwaves.splice(i, 1);
       }
 
-      // Explosion sparks & binary embers
+      // Burst sparks & binary embers
       for (let i = burstParticles.length - 1; i >= 0; i--) {
         const bp = burstParticles[i];
         bp.prevX = bp.x;
         bp.prevY = bp.y;
-        bp.vx *= 0.965;
-        bp.vy = bp.vy * 0.965 + 0.048;
+        bp.vx *= 0.964;
+        bp.vy = bp.vy * 0.964 + 0.046;
         bp.x += bp.vx;
         bp.y += bp.vy;
         bp.life++;
@@ -1855,7 +2009,7 @@
         const alpha = Math.max(0, 1 - bp.life / bp.maxLife);
         ctx.globalAlpha = alpha;
         if (bp.isBit) {
-          ctx.font = '700 11px "Space Mono", monospace';
+          ctx.font = '700 12px "Space Mono", monospace';
           ctx.fillStyle = bp.color;
           ctx.fillText(bp.bit, bp.x, bp.y);
         } else {
@@ -1871,51 +2025,109 @@
         if (bp.life >= bp.maxLife) burstParticles.splice(i, 1);
       }
 
-      // Phase 4: 3D Rotating Binary Rose (Red Petals + Green Stem & Leaves)
+      // Phase 4: Sculpted High-Res 3D Rotating Binary Rose (Red & Green 1s & 0s)
       if (elapsed >= ROSE_START_MS) {
         if (!draggingRose) {
           rotY += velY;
-          velY += (0.0085 - velY) * 0.04;
+          velY += (0.009 - velY) * 0.04;
         }
 
         const roseCenterX = W * 0.5;
-        const roseCenterY = H * 0.44;
-        const scale = Math.min(W, H) * 0.24;
+        const roseCenterY = H * 0.43;
+        const scale = Math.min(W, H) * 0.25;
         const fov = 4.6;
-
-        // Subtle ambient red/green aura behind the 3D rose
         const formProgress = Math.min(1, (elapsed - ROSE_START_MS) / ROSE_ASSEMBLE_DUR);
-        const aura = ctx.createRadialGradient(roseCenterX, roseCenterY - scale * 0.45, 6, roseCenterX, roseCenterY - scale * 0.3, scale * 1.45);
-        aura.addColorStop(0, `rgba(255, 24, 64, ${(0.18 * formProgress).toFixed(3)})`);
-        aura.addColorStop(0.6, `rgba(22, 163, 74, ${(0.06 * formProgress).toFixed(3)})`);
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
+
+        // Dual Crimson-Bloom + Emerald-Stem volumetric backdrop halo
+        const redHalo = ctx.createRadialGradient(
+          roseCenterX, roseCenterY - scale * 0.52, 8,
+          roseCenterX, roseCenterY - scale * 0.45, scale * 1.35
+        );
+        redHalo.addColorStop(0, `rgba(255, 22, 62, ${(0.28 * formProgress).toFixed(3)})`);
+        redHalo.addColorStop(0.55, `rgba(158, 18, 46, ${(0.1 * formProgress).toFixed(3)})`);
+        redHalo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = redHalo;
+        ctx.fillRect(0, 0, W, H);
+
+        const greenHalo = ctx.createRadialGradient(
+          roseCenterX, roseCenterY + scale * 0.72, 6,
+          roseCenterX, roseCenterY + scale * 0.72, scale * 1.05
+        );
+        greenHalo.addColorStop(0, `rgba(34, 197, 94, ${(0.18 * formProgress).toFixed(3)})`);
+        greenHalo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = greenHalo;
         ctx.fillRect(0, 0, W, H);
 
         const cosY = Math.cos(rotY);
         const sinY = Math.sin(rotY);
         const cosX = Math.cos(rotX);
         const sinX = Math.sin(rotX);
+        const pulseElapsed = (now - pulseWaveTime) / 1000;
 
         const projected = [];
+
+        // Project orbital 3D binary embers around the rose
+        for (let i = 0; i < orbitEmbers.length; i++) {
+          const oe = orbitEmbers[i];
+          oe.angle += oe.speed;
+          const ox = Math.cos(oe.angle) * oe.radius;
+          const oz = Math.sin(oe.angle) * oe.radius;
+          const oy = oe.y + Math.sin(now * 0.0018 + oe.bobPhase) * 0.08;
+
+          const x1 = ox * cosY - oz * sinY;
+          const z1 = ox * sinY + oz * cosY;
+          const y2 = oy * cosX - z1 * sinX;
+          const z2 = oy * sinX + z1 * cosX;
+          const persp = fov / (fov + z2 + 1.8);
+
+          projected.push({
+            x: roseCenterX + x1 * scale * persp,
+            y: roseCenterY + y2 * scale * persp,
+            z: z2,
+            persp,
+            e: formProgress * 0.55,
+            kind: oe.isRed ? 'orbitRed' : 'orbitGreen',
+            shade: 0.75,
+            bit: oe.bit,
+            pulseBoost: 0
+          });
+        }
+
+        // Project all 3D binary rose points with spiral vortex assembly & ripple pulse
         for (let i = 0; i < rosePoints.length; i++) {
           const p = rosePoints[i];
-          const localT = Math.max(0, Math.min(1, (elapsed - ROSE_START_MS - p.delay) / (ROSE_ASSEMBLE_DUR - 250)));
+          const localT = Math.max(0, Math.min(1, (elapsed - ROSE_START_MS - p.delay) / (ROSE_ASSEMBLE_DUR - 300)));
           if (localT <= 0) continue;
 
-          // Cubic ease out from explosion into 3D rose coordinates
           const e = 1 - Math.pow(1 - localT, 3);
 
-          // Live binary flicker
           p.flipTimer--;
           if (p.flipTimer <= 0) {
             p.bit = p.bit === '1' ? '0' : '1';
-            p.flipTimer = 55 + Math.floor(Math.random() * 140);
+            p.flipTimer = 45 + Math.floor(Math.random() * 130);
           }
 
-          // 3D Rotate Y then X
-          const x1 = p.tx * cosY - p.tz * sinY;
-          const z1 = p.tx * sinY + p.tz * cosY;
+          // Tap ripple wave expanding across the 3D rose
+          let pulseBoost = 0;
+          let radialPush = 1;
+          if (pulseElapsed >= 0 && pulseElapsed < 1.35) {
+            const waveR = pulseElapsed * 2.4;
+            const delta = Math.abs(p.distFromCenter - waveR);
+            if (delta < 0.36) {
+              pulseBoost = (1 - delta / 0.36) * (1 - pulseElapsed / 1.35);
+              radialPush = 1 + pulseBoost * 0.14;
+            }
+          }
+
+          // Spiral vortex rotation as points fly in from the explosion
+          const swirlAngle = (1 - e) * p.swirl;
+          const vx = p.tx * radialPush;
+          const vz = p.tz * radialPush;
+          const sx3 = vx * Math.cos(swirlAngle) - vz * Math.sin(swirlAngle);
+          const sz3 = vx * Math.sin(swirlAngle) + vz * Math.cos(swirlAngle);
+
+          const x1 = sx3 * cosY - sz3 * sinY;
+          const z1 = sx3 * sinY + sz3 * cosY;
           const y2 = p.ty * cosX - z1 * sinX;
           const z2 = p.ty * sinX + z1 * cosX;
 
@@ -1926,22 +2138,19 @@
           const startSX = explodeX + p.sx * (1 - e);
           const startSY = explodeY + p.sy * (1 - e);
 
-          const drawX = startSX + (targetSX - startSX) * e;
-          const drawY = startSY + (targetSY - startSY) * e;
-
           projected.push({
-            x: drawX,
-            y: drawY,
+            x: startSX + (targetSX - startSX) * e,
+            y: startSY + (targetSY - startSY) * e,
             z: z2,
             persp,
             e,
             kind: p.kind,
             shade: p.shade,
-            bit: p.bit
+            bit: p.bit,
+            pulseBoost
           });
         }
 
-        // Depth sort back-to-front (painter's algorithm)
         projected.sort((a, b) => b.z - a.z);
 
         ctx.textAlign = 'center';
@@ -1949,32 +2158,48 @@
 
         for (let i = 0; i < projected.length; i++) {
           const q = projected[i];
-          const depthLight = Math.max(0.28, Math.min(1.1, 0.72 - q.z * 0.28));
-          const intensity = Math.min(1, q.shade * depthLight);
-          const fontSize = Math.max(9, Math.round(11.5 * q.persp * (0.85 + q.e * 0.25)));
+          const depthLight = Math.max(0.24, Math.min(1.18, 0.76 - q.z * 0.32));
+          const intensity = Math.min(1, q.shade * depthLight + q.pulseBoost * 0.55);
+          const fontSize = Math.max(8, Math.round((q.kind.startsWith('orbit') ? 9.5 : 11.4) * q.persp * (0.85 + q.e * 0.25 + q.pulseBoost * 0.22)));
           ctx.font = `700 ${fontSize}px "Space Mono", monospace`;
 
-          if (q.kind === 'petal') {
-            const r = Math.round(165 + intensity * 90);
-            const g = Math.round(14 + intensity * 68);
-            const b = Math.round(38 + intensity * 72);
-            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.25 + intensity * 0.75) * q.e})`;
+          if (q.kind === 'rim') {
+            // Bright luminous ruby-pink outer petal highlight
+            const r = 255;
+            const g = Math.round(52 + intensity * 105 + q.pulseBoost * 80);
+            const b = Math.round(88 + intensity * 85 + q.pulseBoost * 80);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.45 + intensity * 0.55) * q.e})`;
+          } else if (q.kind === 'petal') {
+            const r = Math.round(168 + intensity * 87);
+            const g = Math.round(10 + intensity * 58 + q.pulseBoost * 75);
+            const b = Math.round(34 + intensity * 62 + q.pulseBoost * 75);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.24 + intensity * 0.76) * q.e})`;
+          } else if (q.kind === 'greenBright') {
+            const r = Math.round(70 + intensity * 85);
+            const g = Math.round(205 + intensity * 50);
+            const b = Math.round(115 + intensity * 75);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.42 + intensity * 0.58) * q.e})`;
+          } else if (q.kind === 'green') {
+            const r = Math.round(14 + intensity * 54);
+            const g = Math.round(122 + intensity * 124);
+            const b = Math.round(48 + intensity * 64);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.28 + intensity * 0.72) * q.e})`;
+          } else if (q.kind === 'orbitRed') {
+            ctx.fillStyle = `rgba(255, 58, 92, ${(0.18 + depthLight * 0.42) * q.e})`;
           } else {
-            const r = Math.round(18 + intensity * 56);
-            const g = Math.round(125 + intensity * 118);
-            const b = Math.round(48 + intensity * 68);
-            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.3 + intensity * 0.7) * q.e})`;
+            ctx.fillStyle = `rgba(74, 222, 128, ${(0.16 + depthLight * 0.38) * q.e})`;
           }
 
           ctx.fillText(q.bit, q.x, q.y);
         }
 
-        if (!uiShown && elapsed >= ROSE_START_MS + 1450) {
+        if (!uiShown && elapsed >= ROSE_START_MS + 1500) {
           uiShown = true;
           roseUi.classList.add('show');
         }
       }
 
+      ctx.restore();
       roseAnimId = requestAnimationFrame(renderFrame);
     }
 
