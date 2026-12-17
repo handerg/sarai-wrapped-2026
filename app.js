@@ -33,8 +33,8 @@
     }
   ];
 
-  // 9 slides mapped cleanly to the 3 musical blocks (3 slides per block)
-  const SLIDE_TO_BLOCK = [0, 0, 0, 1, 1, 1, 2, 2, 2];
+  // 10 slides mapped cleanly to the 3 songs
+  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 1, 1, 1, 2, 2, 2];
 
   const COLLAGE_ITEMS = [
     {
@@ -128,25 +128,25 @@
 
   const PHOTOS = [
     {
-      src: 'img/foto-3.jpeg',
+      src: 'img/foto-1-nueva.jpeg',
       stamp: 'TOP 01 // 03',
-      pos: 'center 18%',
-      title: 'Porte sin esfuerzo',
-      caption: 'Negro, cabello rojo y esa seguridad tuya. Simplemente espectacular.'
+      pos: 'center 24%',
+      title: 'Inolvidable',
+      caption: 'PD: A pesar de lo que pasó esa noche y lo molesto que estaba yo, no te voy a mentir… cuando vi esta foto me derretí por vos.'
     },
     {
       src: 'img/foto-1.jpeg',
       stamp: 'TOP 02 // 03',
       pos: 'center 32%',
-      title: 'Ojos, lentes y la S',
-      caption: 'Todo lo que me gusta de tu mirada en una sola foto.'
+      title: 'Todas mis debilidades en una sola foto',
+      caption: 'Tus ojitos bellos, tu carita y tú completamente.'
     },
     {
       src: 'img/foto-2.jpeg',
       stamp: 'TOP 03 // 03',
       pos: 'center 22%',
-      title: 'Al natural',
-      caption: 'Esa sonrisa sutil con la que te ves increíble cualquier día.'
+      title: 'Siendo tú',
+      caption: 'Me gusta cuando andas de ejecutiva, pero en esta foto me gusta mucho más que destaques siendo tú.'
     }
   ];
 
@@ -211,9 +211,11 @@
   const unlockLabel = document.getElementById('unlock-label');
   const unlockKnob = document.getElementById('unlock-knob');
 
-  // Slide 2 origin
+  // Slide 2 origin & Slide 3 Hitos (El Patio)
   const originShot = document.getElementById('origin-shot');
   const originSparkBtn = document.getElementById('origin-spark-btn');
+  const patioMainImg = document.getElementById('patio-main-img');
+  const patioThumbs = Array.from(document.querySelectorAll('.patio-thumb'));
 
   // Slide 3 collage
   const scrapbookCollage = document.getElementById('scrapbook-collage');
@@ -803,6 +805,24 @@
     });
   }
 
+  /* Slide 3 — El Patio Photo Switcher */
+  if (patioMainImg && patioThumbs.length > 0) {
+    patioThumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-src');
+        if (!src) return;
+        patioThumbs.forEach((b) => b.classList.toggle('active', b === btn));
+        patioMainImg.style.opacity = '0.25';
+        setTimeout(() => {
+          patioMainImg.src = src;
+          patioMainImg.style.opacity = '1';
+        }, 140);
+        const r = btn.getBoundingClientRect();
+        burstSparks(r.left + r.width / 2, r.top + r.height / 2, 12);
+      });
+    });
+  }
+
   /* ========================================================================
      6. SLIDE 3 — INTERACTIVE SCRAPBOOK COLLAGE
      ======================================================================== */
@@ -1136,7 +1156,6 @@
           <div>
             <span class="track-row-name">${track.title}</span>
             <span class="track-row-artist">${track.artist}</span>
-            <span class="track-row-block">${track.blockLabel}</span>
           </div>
         </div>
         <span class="track-row-status">${isCurrent ? (isPlaying ? 'SONANDO' : 'PAUSADA') : 'ESCUCHAR'}</span>
