@@ -2543,9 +2543,11 @@
 
       const track = TRACKS[currentTrackIndex];
       const lines = track.lyrics || [];
+      // Slight lead offset (+1.1s) so lyrics hit right on the main vocal attack instead of trailing echoes
+      const lyricClock = cur + 1.1;
       let found = 0;
       for (let i = 0; i < lines.length; i++) {
-        if (cur >= lines[i].t) found = i;
+        if (lyricClock >= lines[i].t) found = i;
         else break;
       }
 
@@ -3117,7 +3119,6 @@
         return;
       }
 
-      syncSnowmanLyrics(now);
       const t = now * 0.001;
       treeRotY += treeVelY;
       treeVelY += (0.009 - treeVelY) * 0.04;
