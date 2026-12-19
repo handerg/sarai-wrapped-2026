@@ -2409,16 +2409,40 @@
   const LOCO_VIDEO_ID = 'fgXDHQm5eq4';
   const LOCO_START_SEC = 67.5;
   const SNOWMAN_VIDEO_ID = 'gset79KMmt0';
-  const SNOWMAN_START_SEC = 34.8;
+  const SNOWMAN_START_SEC = 35;
   const SNOWMAN_LYRICS = [
-    { t: 35.0, l1: "I want you to know that I'm never leaving", l2: 'Sia · Snowman' },
+    { t: 0, l1: 'Snowman', l2: 'Sia · Navidad 2026' },
+    { t: 7.4, l1: "Don't cry, snowman, not in front of me", l2: 'Sia · Snowman' },
+    { t: 11.6, l1: "Who'll catch your tears if you can't catch me, darling", l2: 'Sia · Snowman' },
+    { t: 16.4, l1: "If you can't catch me, darling", l2: 'Navidad contigo' },
+    { t: 20.8, l1: "Don't cry, snowman, don't leave me this way", l2: 'Sia · Snowman' },
+    { t: 25.2, l1: "A puddle of water can't hold me close, baby", l2: 'Sia · Snowman' },
+    { t: 30.0, l1: "Can't hold me close, baby", l2: 'Navidad contigo' },
+    { t: 35.2, l1: "I want you to know that I'm never leaving", l2: 'Sia · Snowman' },
     { t: 38.8, l1: "Cause I'm Mrs. Snow, 'til death we'll be freezing", l2: 'Navidad contigo' },
     { t: 42.2, l1: 'Yeah, you are my home, my home for all seasons', l2: 'Mi lugar favorito' },
     { t: 45.6, l1: "So come on, let's go…", l2: 'Feliz Navidad, Sarai' },
     { t: 49.2, l1: "Let's go below zero and hide from the sun", l2: 'Sia · Snowman' },
     { t: 52.6, l1: "I love you forever where we'll have some fun", l2: 'Para ti' },
-    { t: 56.0, l1: "Let's hit the North Pole and live happily", l2: 'Navidad 2026' },
-    { t: 59.3, l1: "Please don't cry no tears now, it's Christmas, baby", l2: 'My snowman and me' }
+    { t: 56.0, l1: "Yes, let's hit the North Pole and live happily", l2: 'Navidad 2026' },
+    { t: 59.3, l1: "Please don't cry no tears now", l2: "It's Christmas, baby" },
+    { t: 61.0, l1: "It's Christmas, baby", l2: 'My snowman and me' },
+    { t: 62.8, l1: 'My snowman and me', l2: 'Feliz Navidad, Sarai' },
+    { t: 69.4, l1: 'My snowman and me', l2: 'Baby' },
+    { t: 82.7, l1: "Don't cry, snowman, don't you fear the sun", l2: 'Sia · Snowman' },
+    { t: 86.8, l1: "Who'll carry me without legs to run, honey", l2: 'Sia · Snowman' },
+    { t: 91.8, l1: 'Without legs to run, honey', l2: 'Navidad contigo' },
+    { t: 96.3, l1: "Don't cry, snowman, don't you shed a tear", l2: 'Sia · Snowman' },
+    { t: 100.7, l1: "Who'll hear my secrets if you don't have ears, baby", l2: 'Sia · Snowman' },
+    { t: 110.5, l1: "I want you to know that I'm never leaving", l2: 'Sia · Snowman' },
+    { t: 114.2, l1: "Cause I'm Mrs. Snow, 'til death we'll be freezing", l2: 'Navidad contigo' },
+    { t: 117.6, l1: 'Yeah, you are my home, my home for all seasons', l2: 'Mi lugar favorito' },
+    { t: 121.0, l1: "So come on, let's go…", l2: 'Feliz Navidad, Sarai' },
+    { t: 124.6, l1: "Let's go below zero and hide from the sun", l2: 'Sia · Snowman' },
+    { t: 128.0, l1: "I love you forever where we'll have some fun", l2: 'Para ti' },
+    { t: 131.4, l1: "Yes, let's hit the North Pole and live happily", l2: 'Navidad 2026' },
+    { t: 134.8, l1: "Please don't cry no tears now, it's Christmas, baby", l2: 'My snowman and me' },
+    { t: 138.3, l1: 'My snowman and me', l2: 'Feliz Navidad, Sarai' }
   ];
   let playingSpecialId = null;
 
@@ -3055,14 +3079,25 @@
 
     function syncSnowmanLyrics(now) {
       if (!smLine1 || !smLine2) return;
-      let curT = SNOWMAN_START_SEC + (now - treeEnterTs) / 1000;
-      if (ytReady && ytPlayer && playingSpecialId === SNOWMAN_VIDEO_ID && typeof ytPlayer.getCurrentTime === 'function' && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
-        const ytT = ytPlayer.getCurrentTime();
-        if (ytT >= 30 && ytT <= 90) curT = ytT;
+      let curT = null;
+      if (
+        ytReady &&
+        ytPlayer &&
+        loadedVideoId === SNOWMAN_VIDEO_ID &&
+        typeof ytPlayer.getCurrentTime === 'function' &&
+        typeof ytPlayer.getPlayerState === 'function' &&
+        ytPlayer.getPlayerState() === YT.PlayerState.PLAYING
+      ) {
+        curT = ytPlayer.getCurrentTime();
+      } else if (userPaused || !ytReady) {
+        curT = SNOWMAN_START_SEC + (now - treeEnterTs) / 1000;
       }
+      if (curT === null) return;
+
       let active = SNOWMAN_LYRICS[0];
       for (let i = 0; i < SNOWMAN_LYRICS.length; i++) {
         if (curT >= SNOWMAN_LYRICS[i].t) active = SNOWMAN_LYRICS[i];
+        else break;
       }
       if (smLine1.textContent !== active.l1) {
         smLine1.classList.remove('show');
