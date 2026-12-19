@@ -562,7 +562,7 @@
   }
 
   /* ========================================================================
-     0. CINEMATIC PRESENTATION INTRO CURTAIN
+     0. CINEMATIC PRESENTATION INTRO CURTAIN (UNLOCKS AUDIO ON TAP!)
      ======================================================================== */
   function initIntroCurtain() {
     if (!introCurtain) return;
@@ -572,6 +572,22 @@
       if (opened) return;
       opened = true;
       haptic(18);
+      // Synchronously start music inside the user click/tap gesture!
+      userPaused = false;
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(100);
+          ytPlayer.playVideo();
+          isPlaying = true;
+          syncMusicUI();
+        } catch (_) {
+          pendingPlay = true;
+        }
+      } else {
+        pendingPlay = true;
+      }
+
       introCurtain.classList.add('opening');
       document.body.classList.remove('intro-locked');
       burstSparks(window.innerWidth * 0.5, window.innerHeight * 0.5, 34);
@@ -580,20 +596,14 @@
       }, 1050);
     }
 
-    const autoTimer = setTimeout(openCurtain, 3250);
-
     if (introSkipBtn) {
       introSkipBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        clearTimeout(autoTimer);
         openCurtain();
       });
     }
 
-    introCurtain.addEventListener('click', () => {
-      clearTimeout(autoTimer);
-      openCurtain();
-    });
+    introCurtain.addEventListener('click', openCurtain);
   }
 
   /* ========================================================================
@@ -2553,9 +2563,13 @@
   stPrevBtn.addEventListener('click', () => { manualTrackSelected = true; userPaused = false; playTrack(currentTrackIndex - 1, true); });
   stNextBtn.addEventListener('click', () => { manualTrackSelected = true; userPaused = false; playTrack(currentTrackIndex + 1, true); });
 
-  window.onYouTubeIframeAPIReady = () => {
+  let ytPlayerCreated = false;
+
+  function createYouTubePlayer() {
+    if (ytPlayerCreated || !window.YT || !window.YT.Player) return;
+    ytPlayerCreated = true;
     const pVars = {
-      autoplay: 1,
+      autoplay: 0,
       controls: 0,
       playsinline: 1,
       rel: 0,
@@ -2566,8 +2580,8 @@
       pVars.origin = window.location.origin;
     }
     ytPlayer = new YT.Player('yt-player', {
-      height: '240',
-      width: '240',
+      height: '200',
+      width: '200',
       videoId: TRACKS[currentTrackIndex].id,
       playerVars: pVars,
       events: {
@@ -2604,12 +2618,21 @@
         },
         onError: () => {
           isPlaying = false;
-          ytFallbackNote.hidden = false;
+          if (!playingSpecialId && currentTrackIndex === DEFAULT_TRACK_INDEX) {
+            // Fallback to Online if default video ever fails to embed
+            playTrack(0, true);
+            return;
+          }
           syncMusicUI();
         }
       }
     });
-  };
+  }
+
+  window.onYouTubeIframeAPIReady = createYouTubePlayer;
+  if (window.YT && window.YT.Player) {
+    createYouTubePlayer();
+  }
 
   /* ========================================================================
      11. NUEVO PUZZLE — MEMORIA DE CRISTAL (12 CARTAS 3D · 6 PARES REALES)
