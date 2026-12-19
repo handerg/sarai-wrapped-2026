@@ -42,7 +42,7 @@
     'El Patio · 29 Oct',
     'Noviembre y Te quiero',
     'Un Café Contigo',
-    'Tus Favoritos',
+    'Nuestra Constelación',
     'Nuestros Planes',
     'Top 4 que me encantan',
     'Top 3 Fotos',
@@ -93,64 +93,33 @@
       stamp: '04 / 04',
       tag: 'EN EL CARRO',
       title: 'Contigo',
-      text: 'No sabes las ganas que tenía de verte y compartir ese rato contigo; ese café y el camino en el carro fueron lo mejor de mi día.',
+      text: 'Ir a tu lado en ese carro después del café fue de esos ratos sencillos que uno quisiera repetir mil veces.',
       isChat: false,
       pos: 'center 42%'
     }
   ];
 
-  const COLLAGE_ITEMS = [
-    {
-      img: 'img/collage-sushi.jpg',
-      title: 'Sushi',
-      note: 'Siempre de camarones. Nunca falla.',
-      rot: -3.2
-    },
-    {
-      img: 'img/collage-flips.jpg',
-      title: 'Flips',
-      note: 'De cualquier sabor, todos te gustan.',
-      rot: 2.6
-    },
-    {
-      img: 'img/collage-empanadas.jpg',
-      title: 'Empanadas',
-      note: 'De carne o mariscos. Y si es con malta, mejor.',
-      rot: -2.1
-    },
-    {
-      img: 'img/collage-gatorade.jpg',
-      title: 'Gatorade',
-      note: 'Literalmente: amor eterno al Gatorade.',
-      rot: 3.1
-    },
-    {
-      img: 'img/collage-acai.jpg',
-      title: 'Açai y fresa',
-      note: 'Con kiwi y chocolate. Cero mantecado.',
-      rot: -2.7
-    },
-    {
-      img: 'img/collage-mani.jpg',
-      title: 'Maní',
-      note: 'Otro amor eterno tuyo.',
-      rot: 2.2
-    }
+  const CONSTELLATION_STARS = [
+    { x: 0.72, y: 0.22, date: '29 DE AGOSTO', text: 'El día en que un simple "Hola ;)" cambió por completo mi año.' },
+    { x: 0.28, y: 0.30, date: '29 DE OCTUBRE · EL PATIO', text: 'Los nervios más bonitos que he sentido antes de una salida.' },
+    { x: 0.50, y: 0.50, date: '12 DE NOVIEMBRE · 10:28 PM', text: 'La noche en que ya no me pude guardar el primer "Te quiero".' },
+    { x: 0.73, y: 0.70, date: 'UN CAFÉ CONTIGO', text: 'El día que tomaste la iniciativa y me dejaste sin palabras.' },
+    { x: 0.27, y: 0.80, date: 'NAVIDAD 2026', text: 'Cinco puntos en el año. Todos terminan llevando tu nombre.' }
   ];
 
   const PLANS = [
     {
       num: '01 / 03',
       tag: 'PLAN NOCTURNO',
-      title: 'Series juntos',
-      text: 'El clásico "¿seguimos viendo la serie hoy?" cuando ya casi todo el mundo dormía.',
+      title: 'Series hasta tarde',
+      text: 'Ese "¿vemos otro capítulo?" cuando ya era madrugada y ninguno quería despedirse.',
       icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>'
     },
     {
       num: '02 / 03',
-      tag: 'CINE IMPROVISADO',
+      tag: 'CINE A DISTANCIA',
       title: 'Películas',
-      text: 'Elegir una peli a última hora como excusa perfecta para quedarnos conectados.',
+      text: 'Elegir cualquier película a última hora como excusa perfecta para quedarnos conectados.',
       icon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
     },
     {
@@ -167,25 +136,25 @@
       code: 'CARTA 01',
       rarity: 'ICÓNICA',
       title: 'Tu pelo rojo',
-      text: 'Cada vez que me cruzo con uno en la calle, volteo a ver si eres tú.'
+      text: 'Cada vez que veo un cabello rojo por la calle, volteo enseguida a ver si eres tú.'
     },
     {
       code: 'CARTA 02',
       rarity: 'INOLVIDABLE',
       title: 'Tu risa',
-      text: 'Imposible escucharla sin que me cambie el ánimo al segundo.'
+      text: 'Tiene ese efecto inmediato de arreglarme el día sin siquiera intentarlo.'
     },
     {
       code: 'CARTA 03',
       rarity: 'HIPNÓTICA',
       title: 'Tus ojos café',
-      text: 'Ese tono café que honestamente me quita el sueño.'
+      text: 'Ese tono café que, te lo digo en serio, me quita el sueño.'
     },
     {
       code: 'CARTA 04',
       rarity: 'FAVORITA',
       title: 'Tus videonotas',
-      text: 'Son icónicas. Cuando mandas varias seguidas me alegras el día entero.'
+      text: 'Son icónicas. Cuando llegan varias seguidas contándome algo, me alegran el día entero.'
     }
   ];
 
@@ -306,10 +275,14 @@
   const wLine3 = document.getElementById('w-line-3');
   const wLine4 = document.getElementById('w-line-4');
 
-  // Slide 3 collage
-  const scrapbookCollage = document.getElementById('scrapbook-collage');
-  const ccTitle = document.getElementById('cc-title');
-  const ccNote = document.getElementById('cc-note');
+  // Slide 6 Constellation DOM
+  const constellationCanvas = document.getElementById('constellation-canvas');
+  const constCounter = document.getElementById('const-counter');
+  const constDateEl = document.getElementById('const-date');
+  const constNoteEl = document.getElementById('const-note');
+  const constTraceBtn = document.getElementById('const-trace-btn');
+  const constTraceLabel = document.getElementById('const-trace-label');
+  const constResetBtn = document.getElementById('const-reset-btn');
 
   // Slide 4 Plans Deck
   const ritualDeck = document.getElementById('ritual-deck');
@@ -414,14 +387,23 @@
     }
   }
 
-  /* Interactive Ambient Spotlight + 3D Foil Tilt */
+  /* Interactive Ambient Spotlight + 3D Foil Tilt + Snow Wind */
+  let snowWindTarget = 0;
+  let snowWindCurr = 0;
+
   function initPointerAtmosphere() {
     let lastTrailTs = 0;
+    let prevPtrX = null;
     window.addEventListener('pointermove', (e) => {
       if (cursorSpotlight) {
         cursorSpotlight.style.setProperty('--mx', `${e.clientX}px`);
         cursorSpotlight.style.setProperty('--my', `${e.clientY}px`);
       }
+      if (prevPtrX !== null) {
+        const dx = e.clientX - prevPtrX;
+        snowWindTarget = Math.max(-2.2, Math.min(2.2, dx * 0.06));
+      }
+      prevPtrX = e.clientX;
       if (e.buttons > 0 && performance.now() - lastTrailTs > 45) {
         lastTrailTs = performance.now();
         burstSparks(e.clientX, e.clientY, 3);
@@ -828,11 +810,13 @@
         ctx.fill();
       }
 
-      // Soft Winter Snowfall & Golden Bokeh Flakes
+      // Soft Winter Snowfall & Golden Bokeh Flakes (Interactive Wind)
+      snowWindCurr += (snowWindTarget - snowWindCurr) * 0.05;
+      snowWindTarget *= 0.94;
       for (let i = 0; i < snow.length; i++) {
         const fl = snow[i];
         fl.sway += fl.swaySpeed;
-        fl.x += fl.vx + Math.sin(fl.sway) * 0.32;
+        fl.x += fl.vx + snowWindCurr * (fl.r * 0.45) + Math.sin(fl.sway) * 0.32;
         fl.y += fl.vy;
         if (fl.y > height + 8) {
           fl.y = -8;
@@ -953,13 +937,10 @@
       animateNovCount();
     }
 
-    if (currentSlide === 5 && scrapbookCollage && !scrapbookCollage.querySelector('.collage-tile.active')) {
-      const firstTile = scrapbookCollage.querySelector('.collage-tile');
-      if (firstTile) {
-        firstTile.classList.add('active');
-        ccTitle.textContent = COLLAGE_ITEMS[0].title;
-        ccNote.textContent = COLLAGE_ITEMS[0].note;
-      }
+    if (currentSlide === 5) {
+      startConstellationLoop();
+    } else {
+      stopConstellationLoop();
     }
 
     const blockIdx = SLIDE_TO_BLOCK[currentSlide];
@@ -1045,7 +1026,7 @@
 
   slidesViewport.addEventListener('touchstart', (e) => {
     ignoreSlideSwipe = Boolean(
-      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #ritual-deck, #pack-rip-track, #polaroid-stack, #memory-board, #tree-canvas')
+      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #constellation-canvas, #ritual-deck, #pack-rip-track, #polaroid-stack, #memory-board, #tree-canvas')
     );
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
@@ -1541,28 +1522,247 @@
   }
 
   /* ========================================================================
-     6. SLIDE 3 — INTERACTIVE SCRAPBOOK COLLAGE
+     6. SLIDE 6 — NUESTRA CONSTELACIÓN (CIELO INTERACTIVO DE 5 ESTRELLAS)
      ======================================================================== */
-  function renderCollage() {
-    scrapbookCollage.innerHTML = '';
-    COLLAGE_ITEMS.forEach((item, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'collage-tile';
-      btn.style.setProperty('--rot', `${item.rot}deg`);
-      btn.innerHTML = `
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
-        <span class="collage-tag">${item.title}</span>
-      `;
-      btn.addEventListener('click', () => {
-        const all = scrapbookCollage.querySelectorAll('.collage-tile');
-        all.forEach((t, i) => t.classList.toggle('active', i === idx));
-        ccTitle.textContent = item.title;
-        ccNote.textContent = item.note;
-        const r = btn.getBoundingClientRect();
-        burstSparks(r.left + r.width / 2, r.top + r.height / 2, 18);
+  let constConnected = 0;
+  let constRafId = null;
+  let constBgStars = [];
+  let constAutoTimer = null;
+  let constW = 500;
+  let constH = 290;
+
+  function updateConstellationUI() {
+    const total = CONSTELLATION_STARS.length;
+    if (constCounter) {
+      constCounter.textContent = constConnected === total
+        ? 'CONSTELACIÓN COMPLETA · S'
+        : `${constConnected} / ${total} CONECTADAS`;
+    }
+    if (constConnected === 0) {
+      if (constDateEl) constDateEl.textContent = 'TOCA LA ESTRELLA DORADA';
+      if (constNoteEl) constNoteEl.textContent = 'Conecta las cinco estrellas del año para trazar tu constelación.';
+    } else {
+      const item = CONSTELLATION_STARS[constConnected - 1];
+      if (constDateEl) constDateEl.textContent = item.date;
+      if (constNoteEl) constNoteEl.textContent = item.text;
+    }
+    if (constTraceLabel) {
+      constTraceLabel.textContent = constConnected >= total ? 'Brillar' : 'Conectar';
+    }
+  }
+
+  function connectNextStar() {
+    const total = CONSTELLATION_STARS.length;
+    if (constConnected < total) {
+      constConnected++;
+      haptic(constConnected === total ? [22, 30, 36] : 12);
+      updateConstellationUI();
+
+      if (constellationCanvas) {
+        const r = constellationCanvas.getBoundingClientRect();
+        const st = CONSTELLATION_STARS[constConnected - 1];
+        burstSparks(r.left + st.x * r.width, r.top + st.y * r.height, constConnected === total ? 34 : 18);
+        if (constConnected === total) {
+          fireConfetti(r.left + r.width * 0.5, r.top + r.height * 0.45, 72);
+          if (typeof spawnShootingStar === 'function') {
+            spawnShootingStar();
+            setTimeout(spawnShootingStar, 260);
+          }
+        }
+      }
+    } else if (constellationCanvas) {
+      const r = constellationCanvas.getBoundingClientRect();
+      burstSparks(r.left + r.width * 0.5, r.top + r.height * 0.5, 28);
+      haptic(16);
+    }
+  }
+
+  function startConstellationLoop() {
+    if (!constellationCanvas || constRafId) return;
+    const ctx = constellationCanvas.getContext('2d');
+    if (!ctx) return;
+
+    function resizeConst() {
+      const rect = constellationCanvas.getBoundingClientRect();
+      constW = Math.max(260, rect.width || 500);
+      constH = Math.max(220, rect.height || 290);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      constellationCanvas.width = Math.floor(constW * dpr);
+      constellationCanvas.height = Math.floor(constH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (constBgStars.length === 0) {
+        for (let i = 0; i < 65; i++) {
+          constBgStars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.5 + Math.random() * 1.15,
+            p: Math.random() * Math.PI * 2,
+            sp: 0.015 + Math.random() * 0.025
+          });
+        }
+      }
+    }
+    resizeConst();
+
+    function drawConst(now) {
+      if (currentSlide !== 5) {
+        constRafId = null;
+        return;
+      }
+
+      const t = now * 0.001;
+      ctx.clearRect(0, 0, constW, constH);
+
+      // Subtle astrolabe rings
+      ctx.strokeStyle = 'rgba(236, 208, 149, 0.07)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.42, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.25, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Background dust stars
+      for (let i = 0; i < constBgStars.length; i++) {
+        const b = constBgStars[i];
+        b.p += b.sp;
+        const a = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(b.p));
+        ctx.beginPath();
+        ctx.arc(b.x * constW, b.y * constH, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(250, 246, 239, ${a.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Faint guide path connecting all 5 stars in an S
+      ctx.save();
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = 'rgba(236, 208, 149, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      CONSTELLATION_STARS.forEach((st, i) => {
+        const px = st.x * constW;
+        const py = st.y * constH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       });
-      scrapbookCollage.appendChild(btn);
-    });
+      ctx.stroke();
+      ctx.restore();
+
+      // Luminous connected filaments
+      if (constConnected >= 2) {
+        const grad = ctx.createLinearGradient(0, 0, constW, constH);
+        grad.addColorStop(0, '#f8e9c6');
+        grad.addColorStop(0.5, '#ecd095');
+        grad.addColorStop(1, '#df3050');
+
+        ctx.save();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.shadowColor = 'rgba(236, 208, 149, 0.65)';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        for (let i = 0; i < constConnected; i++) {
+          const px = CONSTELLATION_STARS[i].x * constW;
+          const py = CONSTELLATION_STARS[i].y * constH;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw the 5 stars
+      CONSTELLATION_STARS.forEach((st, idx) => {
+        const px = st.x * constW;
+        const py = st.y * constH;
+        const isLit = idx < constConnected;
+        const isNext = idx === constConnected;
+
+        if (isNext) {
+          const pulseR = 12 + ((t * 18) % 20);
+          const pulseA = Math.max(0, 0.68 - ((t * 18) % 20) / 30);
+          ctx.beginPath();
+          ctx.arc(px, py, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(236, 208, 149, ${pulseA.toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        const glowR = isLit ? 22 : (isNext ? 18 : 10);
+        const g = ctx.createRadialGradient(px, py, 1, px, py, glowR);
+        g.addColorStop(0, isLit ? 'rgba(255, 245, 214, 0.92)' : (isNext ? 'rgba(236, 208, 149, 0.72)' : 'rgba(250, 246, 239, 0.28)'));
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4-point diamond star
+        ctx.save();
+        ctx.translate(px, py);
+        drawStarShape(ctx, 0, 0, 4, isLit ? 8.5 : (isNext ? 7 : 4.5), isLit ? 2.8 : 2);
+        ctx.fillStyle = isLit ? '#fff7e0' : (isNext ? '#ecd095' : 'rgba(250, 246, 239, 0.55)');
+        ctx.fill();
+        ctx.restore();
+
+        // Crisp subtle index label
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = isLit ? '#ecd095' : 'rgba(250, 246, 239, 0.45)';
+        ctx.textAlign = 'center';
+        ctx.fillText(`0${idx + 1}`, px, py - 14);
+      });
+
+      constRafId = requestAnimationFrame(drawConst);
+    }
+
+    constRafId = requestAnimationFrame(drawConst);
+  }
+
+  function stopConstellationLoop() {
+    if (constRafId) {
+      cancelAnimationFrame(constRafId);
+      constRafId = null;
+    }
+    if (constAutoTimer) {
+      clearInterval(constAutoTimer);
+      constAutoTimer = null;
+    }
+  }
+
+  function initConstellation() {
+    updateConstellationUI();
+    if (constellationCanvas) {
+      constellationCanvas.addEventListener('click', () => {
+        connectNextStar();
+      });
+    }
+    if (constTraceBtn) {
+      constTraceBtn.addEventListener('click', () => {
+        if (constConnected >= CONSTELLATION_STARS.length) {
+          connectNextStar();
+          return;
+        }
+        if (constAutoTimer) clearInterval(constAutoTimer);
+        connectNextStar();
+        constAutoTimer = setInterval(() => {
+          if (constConnected >= CONSTELLATION_STARS.length || currentSlide !== 5) {
+            clearInterval(constAutoTimer);
+            constAutoTimer = null;
+            return;
+          }
+          connectNextStar();
+        }, 680);
+      });
+    }
+    if (constResetBtn) {
+      constResetBtn.addEventListener('click', () => {
+        if (constAutoTimer) { clearInterval(constAutoTimer); constAutoTimer = null; }
+        constConnected = 0;
+        updateConstellationUI();
+      });
+    }
   }
 
   /* ========================================================================
@@ -2168,7 +2368,7 @@
      ======================================================================== */
   const TREE_WISHES = [
     'Deseo 01 — Que nunca pierdas esa risa capaz de arreglarme cualquier día.',
-    'Deseo 02 — Que nunca falte el sushi de camarones, los Flips ni el próximo café juntos.',
+    'Deseo 02 — Que nunca falte el próximo café juntos (aunque nos vuelvan a dibujar un cilantro).',
     'Deseo 03 — Que este diciembre te regale toda la paz, luz y alegría que mereces.',
     'Deseo 04 — Más noches de series, películas y revanchas de Plato sin mirar el reloj.',
     'Deseo 05 — Seguir recibiendo tus videonotas icónicas que me alegran la jornada.',
@@ -3289,7 +3489,7 @@
   syncMusicUI();
   renderPatioStack();
   renderCafeStack();
-  renderCollage();
+  initConstellation();
   renderRitualDeck();
   renderCollectibleCards();
   renderPolaroidStack();

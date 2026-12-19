@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body class="intro-locked">
   <!-- Cinematic Presentation Intro Curtain -->
@@ -64,7 +64,7 @@
       <button class="rose-btn primary" id="rose-close-btn">Volver</button>
     </div>
     <div class="rose-ui" id="rose-ui">
-      <p class="rose-caption">Una rosa hecha a mi manera — para ti, Sarai.</p>
+      <p class="rose-caption">Una rosa hecha de unos y ceros — programada para ti, Sarai.</p>
       <span class="rose-drag-hint">Arrastra para girar · Toca la rosa para pulsarla</span>
     </div>
   </div>
@@ -170,20 +170,31 @@
           </div>
 
           <div class="cover-hero reveal">
+            <svg class="north-star-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 2L26.8 18.4L44 24L26.8 29.6L24 46L21.2 29.6L4 24L21.2 18.4L24 2Z" fill="url(#starGold)" />
+              <circle cx="24" cy="24" r="3" fill="#fff8e8" />
+              <defs>
+                <linearGradient id="starGold" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f8e9c6" />
+                  <stop offset="0.5" stop-color="#ecd095" />
+                  <stop offset="1" stop-color="#b88940" />
+                </linearGradient>
+              </defs>
+            </svg>
             <span class="stamp-tag">EDICIÓN DE NAVIDAD · 29 AGO — DIC 2026</span>
             <h1 class="mega-title">
               <span class="mt-top">SARAI</span>
               <span class="mt-accent">Wrapped <em>'26</em></span>
             </h1>
             <p class="cover-lead">
-              Una recapitulación invernal de lo que vivimos este año.
+              Los momentos, las canciones y las razones por las que este año valió la pena.
             </p>
           </div>
 
           <div class="unlock-zone reveal" style="--d: 0.2s">
             <div class="slide-unlock" id="slide-unlock" role="slider" aria-label="Desliza para abrir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="unlock-fill" id="unlock-fill"></div>
-              <span class="unlock-label" id="unlock-label">Desliza para abrir</span>
+              <span class="unlock-label" id="unlock-label">Desliza para abrir tu año</span>
               <div class="unlock-chevrons" aria-hidden="true">
                 <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -228,13 +239,13 @@
               29 de agosto,<br /><em>7:00 PM</em>
             </h2>
             <p class="punch-line">
-              Todo empezó con un simple <strong>"Hola ;)"</strong> por Instagram.
+              Las mejores historias nunca avisan. La nuestra empezó con un simple <strong>"Hola ;)"</strong> por Instagram… y desde ese minuto no volví a mirar el teléfono igual.
             </p>
             <button class="tactile-mini-btn" id="origin-spark-btn">
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
               </svg>
-              <span>Buena decisión saludarte</span>
+              <span>La mejor decisión del año</span>
             </button>
           </div>
 
@@ -258,7 +269,7 @@
               29 de octubre,<br /><em>El Patio</em>
             </h2>
             <p class="hito-text">
-              No te imaginas lo nervioso que estaba; me ponía súper nervioso la idea de salir con una chica tan linda como tú. Pero la amé completamente: el feeling, el ambiente, tú, yo, las risas, la comida… es de las mejores cosas que experimenté este año.
+              No te imaginas lo nervioso que estaba; me imponía demasiado la idea de salir con una chica tan linda como tú. Pero amé cada segundo: el feeling, el ambiente, tú, yo, las risas, la comida… sin duda, una de las mejores noches que viví este año.
             </p>
             <div class="patio-deck-bar">
               <div class="polaroid-dots" id="patio-dots"></div>
@@ -283,7 +294,7 @@
           <div class="reveal">
             <span class="kicker-line">03 // HITO DEL AÑO</span>
             <h2 class="bold-heading">
-              Noviembre, el mes que <em>más hablamos</em>
+              Noviembre, el mes <em>sin pausas</em>
             </h2>
           </div>
 
@@ -327,7 +338,7 @@
               </svg>
             </div>
             <h3 class="tq-title">La primera vez que te dije <em>"Te quiero"</em></h3>
-            <p class="tq-sub">Y nació justo en el mes en que no paramos de hablar ni un solo día.</p>
+            <p class="tq-sub">Salió sin planearlo, justo en el mes en que hablar contigo se volvió mi parte favorita del día.</p>
           </div>
         </div>
       </section>
@@ -370,22 +381,36 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 6: COLLAGE — COSAS QUE APRENDÍ QUE TE GUSTAN
+           SLIDE 6: NUESTRA CONSTELACIÓN — CIELO INTERACTIVO (5 ESTRELLAS)
            ========================================================= -->
       <section class="slide" data-slide="5">
-        <div class="slide-inner collage-layout">
-          <div class="collage-head reveal">
-            <span class="kicker-line">05 // TUS FAVORITOS</span>
+        <div class="slide-inner constellation-layout">
+          <div class="const-head reveal">
+            <span class="kicker-line">05 // NUESTRA CONSTELACIÓN</span>
             <h2 class="bold-heading">
-              Cosas que aprendí <em>que te gustan</em>
+              Cinco estrellas con <em>tu nombre</em>
             </h2>
           </div>
 
-          <div class="scrapbook-collage reveal" id="scrapbook-collage" style="--d: 0.12s"></div>
+          <div class="const-sky-frame reveal" style="--d: 0.12s">
+            <canvas id="constellation-canvas" aria-label="Constelación interactiva de 5 estrellas"></canvas>
+            <span class="const-counter" id="const-counter">0 / 5 CONECTADAS</span>
+          </div>
 
-          <div class="collage-caption-bar reveal" id="collage-caption-bar" style="--d: 0.2s">
-            <span class="cc-title" id="cc-title">Toca cualquier foto</span>
-            <span class="cc-note" id="cc-note">Cada una tiene un detalle que guardé de ti.</span>
+          <div class="const-readout reveal" style="--d: 0.2s">
+            <div class="const-readout-copy">
+              <span class="const-date" id="const-date">TOCA LA ESTRELLA DORADA</span>
+              <p class="const-note" id="const-note">Conecta las cinco estrellas del año para trazar tu constelación.</p>
+            </div>
+            <div class="const-actions">
+              <button class="tactile-mini-btn" id="const-trace-btn">
+                <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+                </svg>
+                <span id="const-trace-label">Trazar</span>
+              </button>
+              <button class="ghost-link-btn" id="const-reset-btn">Reiniciar</button>
+            </div>
           </div>
         </div>
       </section>
@@ -733,25 +758,25 @@
 
           <article class="letter-sheet" id="letter-paper" hidden>
             <div class="letter-header">
-              <span class="letter-date">29 AGO — DIC 2026</span>
+              <span class="letter-date">NAVIDAD 2026 · 29 AGO — DIC</span>
               <span class="letter-salutation">Para Sarai,</span>
             </div>
 
             <div class="letter-body">
               <p>
-                Quise dejarte este recuerdo porque desde aquel 29 de agosto te volviste lo mejor de mi año. Entre nuestras noches de series, películas, partidas de Plato y cada una de tus videonotas, sin darte cuenta me alegraste muchísimos días.
+                Quise construirte este pequeño universo porque, desde aquel "Hola ;)" del 29 de agosto, te volviste lo mejor que me pasó en el año. Entre nuestras noches de series, películas, partidas de Plato, ese café donde tomaste la iniciativa y cada una de tus videonotas, sin darte cuenta iluminaste muchísimos de mis días.
               </p>
               <p>
-                No exagero cuando te digo que cada vez que veo un cabello rojo por la calle volteo a ver si eres tú, o que tus ojos café y tu risa se me quedan dando vueltas mucho después de soltar el teléfono.
+                No exagero ni un poco cuando digo que cada vez que veo un cabello rojo por la calle volteo enseguida a ver si eres tú, o que tus ojos café y tu risa se me quedan dando vueltas mucho después de despedirnos.
               </p>
               <p>
-                Gracias por haberme dejado conocer tu mundo, tus gustos, tus ocurrencias y tu forma tan auténtica de ser. Quédate con estas canciones, tus fotos favoritas y este detalle como un recordatorio honesto de lo increíble que eres.
+                Gracias por haberme dejado conocer tu forma tan auténtica de ser y por regalarme recuerdos que voy a guardar con demasiado cariño. Que esta Navidad te regale toda la paz y la felicidad que mereces. Quédate con estas canciones, tus fotos y este detalle como un recordatorio sincero de lo increíble que eres.
               </p>
             </div>
 
             <div class="letter-footer">
               <div class="letter-sign-row">
-                <span class="letter-signature">Con cariño, Hander</span>
+                <span class="letter-signature">Con todo mi cariño, Hander</span>
                 <div class="letter-secondary-actions">
                   <button class="ghost-link-btn" id="reseal-btn">Sellar</button>
                   <button class="ghost-link-btn" id="restart-btn">Inicio</button>
@@ -801,6 +826,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
