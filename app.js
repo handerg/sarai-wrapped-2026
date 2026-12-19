@@ -276,7 +276,9 @@
   let ytPlayer = null;
   let ytReady = false;
   let currentTrackIndex = DEFAULT_TRACK_INDEX;
+  let loadedVideoId = TRACKS[DEFAULT_TRACK_INDEX].id;
   let savedMainTrackTime = 0;
+  let pendingSeekAfterLoad = null;
   let manualTrackSelected = false;
   let renderedLyricsTrackIdx = -1;
   let activeLyricIdx = -1;
@@ -2365,7 +2367,7 @@
   let playingSpecialId = null;
 
   function saveMainTrackPosition() {
-    if (!playingSpecialId && currentTrackIndex === DEFAULT_TRACK_INDEX && ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+    if (loadedVideoId === TRACKS[DEFAULT_TRACK_INDEX].id && ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
       const t = ytPlayer.getCurrentTime();
       if (isFinite(t) && t > 1) {
         savedMainTrackTime = t;
@@ -2375,21 +2377,25 @@
 
   function resumeMainTrack() {
     playingSpecialId = null;
-    playTrack(DEFAULT_TRACK_INDEX, true, savedMainTrackTime > 1 ? savedMainTrackTime : 0);
+    const resumeAt = savedMainTrackTime > 1 ? Math.floor(savedMainTrackTime) : 0;
+    playTrack(DEFAULT_TRACK_INDEX, true, resumeAt);
   }
 
   function playSpecialVideo(videoId, startSeconds = 0) {
     saveMainTrackPosition();
     playingSpecialId = videoId;
+    const startInt = Math.max(0, Math.floor(startSeconds));
     if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+      loadedVideoId = videoId;
+      pendingSeekAfterLoad = startInt > 0 ? startInt : null;
       ytPlayer.unMute();
-      ytPlayer.loadVideoById({ videoId, startSeconds });
+      ytPlayer.loadVideoById({ videoId, startSeconds: startInt });
       ytPlayer.playVideo();
       isPlaying = true;
       syncMusicUI();
     } else {
       pendingPlay = true;
-      pendingStartSeconds = startSeconds;
+      pendingStartSeconds = startInt;
     }
   }
 
@@ -2537,30 +2543,36 @@
   function playTrack(idx, autoPlay = true, startSeconds = null) {
     playingSpecialId = null;
     const targetIdx = (idx + TRACKS.length) % TRACKS.length;
-    const wasSameTrack = targetIdx === currentTrackIndex;
     currentTrackIndex = targetIdx;
     const track = TRACKS[currentTrackIndex];
+    const wasSameVideo = loadedVideoId === track.id;
+    const startInt = startSeconds !== null ? Math.max(0, Math.floor(startSeconds)) : null;
 
     if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
       if (autoPlay) {
         ytPlayer.unMute();
-        if (wasSameTrack && startSeconds !== null && typeof ytPlayer.seekTo === 'function') {
-          ytPlayer.seekTo(startSeconds, true);
-        } else if (startSeconds !== null) {
-          ytPlayer.loadVideoById({ videoId: track.id, startSeconds });
+        if (wasSameVideo && startInt !== null && typeof ytPlayer.seekTo === 'function') {
+          pendingSeekAfterLoad = null;
+          ytPlayer.seekTo(startInt, true);
+        } else if (wasSameVideo) {
+          pendingSeekAfterLoad = null;
         } else {
-          ytPlayer.loadVideoById(track.id);
+          loadedVideoId = track.id;
+          pendingSeekAfterLoad = (startInt !== null && startInt > 0) ? startInt : null;
+          ytPlayer.loadVideoById({ videoId: track.id, startSeconds: startInt || 0 });
         }
         ytPlayer.playVideo();
         isPlaying = true;
       } else {
+        loadedVideoId = track.id;
+        pendingSeekAfterLoad = null;
         ytPlayer.cueVideoById(track.id);
         isPlaying = false;
       }
       pendingStartSeconds = null;
     } else if (autoPlay) {
       pendingPlay = true;
-      pendingStartSeconds = startSeconds;
+      pendingStartSeconds = startInt;
     }
 
     syncMusicUI();
@@ -2669,6 +2681,14 @@
         onStateChange: (event) => {
           if (event.data === YT.PlayerState.PLAYING) {
             isPlaying = true;
+            if (pendingSeekAfterLoad !== null && typeof ytPlayer.getCurrentTime === 'function' && typeof ytPlayer.seekTo === 'function') {
+              const targetSec = pendingSeekAfterLoad;
+              pendingSeekAfterLoad = null;
+              const curSec = ytPlayer.getCurrentTime() || 0;
+              if (Math.abs(curSec - targetSec) > 2.5) {
+                ytPlayer.seekTo(targetSec, true);
+              }
+            }
             syncMusicUI();
           } else if (event.data === YT.PlayerState.PAUSED) {
             isPlaying = false;
