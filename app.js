@@ -95,9 +95,9 @@
 
   const PATIO_PHOTOS = [
     'img/patio-fachada.jpeg',
-    'img/patio-pollo.jpeg',
+    'img/patio-noches.jpeg',
     'img/patio-mesa.jpeg',
-    'img/patio-noches.jpeg'
+    'img/patio-pollo.jpeg'
   ];
 
   const CAFE_MEMORIES = [
@@ -115,7 +115,7 @@
       stamp: '02 / 04',
       tag: 'CUANDO TE VI',
       title: 'Me derretí',
-      text: 'No sabes las ganas que tenía de verte. Cuando te busqué con la mirada y te vi me derretí en serio… no sé qué causas en mí que me tienes tragado de usted.',
+      text: 'No sabes las ganas que tenía de verte. Cuando te busqué con la mirada y te vi me derretí en serio… no sé qué causas en mí que me tienes tragado de usted. Esos abrazos tuyos son los que me llenan la batería <3',
       isChat: false,
       pos: 'center 20%'
     },
@@ -123,8 +123,8 @@
       src: 'img/cafe-tazas.jpeg',
       stamp: '03 / 04',
       tag: 'LOS CAFÉS',
-      title: 'El famoso cilantro',
-      text: 'A mí me hicieron un dibujo de un cilantro, ¿qué les pasa vale? pipipi jsjsjsj.',
+      title: 'El cafecito',
+      text: 'Por fin se dio el cafecito, recuperamos el hogar.',
       isChat: false,
       pos: 'center 56%'
     },
@@ -133,7 +133,7 @@
       stamp: '04 / 04',
       tag: 'EN EL CARRO',
       title: 'Contigo',
-      text: 'Ir a tu lado en ese carro después del café fue de esos ratos sencillos que uno quisiera repetir mil veces.',
+      text: 'Ir a tu lado en ese carro después del café fue de esos ratos sencillos que uno quisiera repetir mil veces. Es en esos momentos donde me gustaría que el carro no tuviera un acelerador y poder disfrutar un poco más el momento.',
       isChat: false,
       pos: 'center 42%'
     }
@@ -220,9 +220,10 @@
     },
     {
       code: 'CARTA 04',
-      rarity: 'FAVORITA',
-      title: 'Tus videonotas',
-      text: 'Son icónicas. Cuando llegan varias seguidas contándome algo, me alegran el día entero.'
+      rarity: 'ÚNICA',
+      title: 'Completamente tú',
+      text: 'Y a mí me volvió loco tu forma de ser… — Los Auténticos Decadentes',
+      playLoco: true
     }
   ];
 
@@ -350,11 +351,14 @@
   // Slide 6 Constellation DOM
   const constellationCanvas = document.getElementById('constellation-canvas');
   const constCounter = document.getElementById('const-counter');
-  const constDateEl = document.getElementById('const-date');
-  const constNoteEl = document.getElementById('const-note');
-  const constTraceBtn = document.getElementById('const-trace-btn');
-  const constTraceLabel = document.getElementById('const-trace-label');
-  const constResetBtn = document.getElementById('const-reset-btn');
+  const constFullOverlay = document.getElementById('const-full-overlay');
+  const constFullCanvas = document.getElementById('const-full-canvas');
+  const top3Burst = document.getElementById('top3-burst');
+  const hkPrev = document.getElementById('hk-prev');
+  const hkCurr = document.getElementById('hk-curr');
+  const hkNext = document.getElementById('hk-next');
+  const smLine1 = document.getElementById('sm-line-1');
+  const smLine2 = document.getElementById('sm-line-2');
 
   // Slide 4 Plans Deck
   const ritualDeck = document.getElementById('ritual-deck');
@@ -595,7 +599,7 @@
   /* ========================================================================
      1. CONFETTI & FIREWORKS FX ENGINE
      ======================================================================== */
-  const FX_PALETTE = ['#ecd095', '#f8e9c6', '#df3050', '#287562', '#faf6ef', '#c99b4e'];
+  const FX_PALETTE = ['#e02b4d', '#a81834', '#ecd095', '#f9ebc8', '#faf5ef', '#c99b4e'];
   const confettiParticles = [];
   const fireworkRockets = [];
   const fireworkSparks = [];
@@ -1026,14 +1030,6 @@
       enterWoohohSlide(false);
     } else {
       leaveWoohohSlide();
-      // Return seamlessly to Hecha Pa' Mí when leaving WO OH OH (or leaving Soundtrack if no manual pick)
-      if (!isInitial && !userPaused) {
-        if (prevSlide === 9 && currentSlide !== 10 && !manualTrackSelected && currentTrackIndex !== DEFAULT_TRACK_INDEX) {
-          playTrack(DEFAULT_TRACK_INDEX, true);
-        } else if (prevSlide === 10 && currentSlide !== 9 && !manualTrackSelected && currentTrackIndex !== DEFAULT_TRACK_INDEX) {
-          playTrack(DEFAULT_TRACK_INDEX, true);
-        }
-      }
     }
 
     if (currentSlide === 10) {
@@ -1044,8 +1040,23 @@
 
     if (currentSlide === 12) {
       startTreeLoop();
+      if (!isInitial && !userPaused) {
+        playSpecialVideo(SNOWMAN_VIDEO_ID, SNOWMAN_START_SEC);
+      }
     } else {
       stopTreeLoop();
+    }
+
+    // Restore Hecha Pa' Mí when leaving special audio slides (Loco card, WO OH OH, Soundtrack without manual pick, or Snowman Tree)
+    if (!isInitial && !userPaused && currentSlide !== 9 && currentSlide !== 12) {
+      const leavingSpecial = (prevSlide === 7 && playingSpecialId) ||
+        (prevSlide === 9 && currentSlide !== 10) ||
+        (prevSlide === 10 && !manualTrackSelected) ||
+        (prevSlide === 12);
+      if (leavingSpecial && (!manualTrackSelected || playingSpecialId)) {
+        playingSpecialId = null;
+        playTrack(DEFAULT_TRACK_INDEX, true);
+      }
     }
 
     closeMusicDrawer();
@@ -1205,7 +1216,7 @@
     });
   }
 
-  /* Slide 3 — El Patio Draggable / Swipeable 4-Photo Deck */
+  /* Slide 3 — El Patio Draggable & Tap-to-Zoom 4-Photo Deck (No Next Button) */
   function renderPatioStack() {
     if (!patioStack) return;
     patioStack.innerHTML = '';
@@ -1219,7 +1230,7 @@
 
       const scale = 1 - offset * 0.048;
       const ty = offset * 10;
-      const rot = offset === 0 ? -1.5 : (offset % 2 === 1 ? 3.2 : -3.6);
+      const rot = offset === 0 ? -1.4 : (offset % 2 === 1 ? 3.2 : -3.4);
       card.style.transform = `translateY(${ty}px) scale(${scale}) rotate(${rot}deg)`;
       card.style.zIndex = String(total - offset);
 
@@ -1230,10 +1241,22 @@
       `;
 
       if (offset === 0) {
-        attachSwipePhysics(card, (dir) => {
-          patioIndex = (patioIndex + (dir > 0 ? 1 : -1) + total) % total;
-          renderPatioStack();
-        });
+        attachSwipeOrFlipPhysics(
+          card,
+          () => {
+            const willZoom = !card.classList.contains('zoomed');
+            card.classList.toggle('zoomed', willZoom);
+            card.style.transform = willZoom
+              ? 'translateY(-6px) scale(1.12) rotate(0deg)'
+              : 'translateY(0px) scale(1) rotate(-1.4deg)';
+            const r = card.getBoundingClientRect();
+            burstSparks(r.left + r.width / 2, r.top + r.height / 2, 16);
+          },
+          (dir) => {
+            patioIndex = (patioIndex + (dir > 0 ? 1 : -1) + total) % total;
+            renderPatioStack();
+          }
+        );
       }
 
       patioStack.appendChild(card);
@@ -1252,13 +1275,6 @@
         patioDots.appendChild(dot);
       });
     }
-  }
-
-  if (patioNextBtn) {
-    patioNextBtn.addEventListener('click', () => {
-      patioIndex = (patioIndex + 1) % PATIO_PHOTOS.length;
-      renderPatioStack();
-    });
   }
 
   /* Slide 4 — Nov 12 "Te quiero" Milestone Spark Trigger */
@@ -1599,73 +1615,168 @@
   }
 
   /* ========================================================================
-     6. SLIDE 6 — NUESTRA CONSTELACIÓN (CURVA CALIGRÁFICA "S" INTERACTIVA)
+     6. SLIDE 6 — CONSTELACIÓN DIBUJABLE (SIEMPRE FORMA UNA "S" + 5s BLACKOUT)
      ======================================================================== */
   let constConnected = 0;
   let constDrawFrac = 0;
   let constRafId = null;
   let constBgStars = [];
-  let constAutoTimer = null;
+  let constUserTrail = [];
+  let constDrawing = false;
+  let constShowcaseRunning = false;
   let constW = 500;
-  let constH = 290;
+  let constH = 368;
 
-  function getConstPoint(normPt) {
-    const size = Math.min(constW * 0.78, constH * 0.84);
+  function getConstPoint(normPt, w = constW, h = constH) {
+    const size = Math.min(w * 0.78, h * 0.84);
     return {
-      x: constW * 0.5 + normPt.x * size,
-      y: constH * 0.5 + normPt.y * size
+      x: w * 0.5 + normPt.x * size,
+      y: h * 0.5 + normPt.y * size
     };
   }
 
-  function getStarCurvePos(frac) {
+  function getStarCurvePos(frac, w = constW, h = constH) {
     const idx = Math.min(S_CURVE_PTS.length - 1, Math.max(0, Math.round(frac * (S_CURVE_PTS.length - 1))));
-    return getConstPoint(S_CURVE_PTS[idx]);
+    return getConstPoint(S_CURVE_PTS[idx], w, h);
   }
 
   function updateConstellationUI() {
     const total = CONSTELLATION_STARS.length;
     if (constCounter) {
-      constCounter.textContent = constConnected === total
-        ? 'CONSTELACIÓN COMPLETA · S'
-        : `${constConnected} / ${total} CONECTADAS`;
+      constCounter.textContent = `${constConnected} / ${total}`;
     }
-    if (constConnected === 0) {
-      if (constDateEl) constDateEl.textContent = 'TOCA LA ESTRELLA DORADA';
-      if (constNoteEl) constNoteEl.textContent = 'Conecta las cinco estrellas del año para trazar tu inicial.';
-    } else {
-      const item = CONSTELLATION_STARS[constConnected - 1];
-      if (constDateEl) constDateEl.textContent = item.date;
-      if (constNoteEl) constNoteEl.textContent = item.text;
+  }
+
+  function launchFullscreenSConstellation() {
+    if (!constFullOverlay || !constFullCanvas || constShowcaseRunning) return;
+    constShowcaseRunning = true;
+    constFullOverlay.hidden = false;
+    requestAnimationFrame(() => constFullOverlay.classList.add('visible'));
+
+    const ctx = constFullCanvas.getContext('2d');
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    constFullCanvas.width = Math.floor(W * dpr);
+    constFullCanvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const skyStars = Array.from({ length: 130 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.5 + Math.random() * 1.4,
+      p: Math.random() * Math.PI * 2,
+      sp: 0.015 + Math.random() * 0.03
+    }));
+
+    const startTs = performance.now();
+    const SHOW_MS = 5000;
+    let fullRaf = null;
+
+    function frameFull(now) {
+      const elapsed = now - startTs;
+      const t = now * 0.001;
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, W, H);
+
+      // Twinkling pure night sky stars
+      for (let i = 0; i < skyStars.length; i++) {
+        const b = skyStars[i];
+        b.p += b.sp;
+        const a = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(b.p));
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(250, 245, 239, ${a.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Giant radiant S constellation centered on pure black screen
+      const drawP = Math.min(1, elapsed / 1100);
+      const maxI = Math.floor(drawP * (S_CURVE_PTS.length - 1));
+      const grad = ctx.createLinearGradient(W * 0.3, H * 0.15, W * 0.7, H * 0.85);
+      grad.addColorStop(0, '#fff7dc');
+      grad.addColorStop(0.5, '#ecd095');
+      grad.addColorStop(1, '#e02b4d');
+
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(236, 208, 149, 0.85)';
+      ctx.shadowBlur = 22;
+      ctx.beginPath();
+      for (let i = 0; i <= maxI; i++) {
+        const pt = getConstPoint(S_CURVE_PTS[i], W * 0.72, H * 0.72);
+        const px = W * 0.5 + (pt.x - W * 0.36);
+        const py = H * 0.5 + (pt.y - H * 0.36);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Glowing 5 stars on the giant S
+      CONSTELLATION_STARS.forEach((st, idx) => {
+        const pt = getStarCurvePos(st.frac, W * 0.72, H * 0.72);
+        const px = W * 0.5 + (pt.x - W * 0.36);
+        const py = H * 0.5 + (pt.y - H * 0.36);
+        const pulse = 0.85 + 0.25 * Math.sin(t * 3 + idx);
+        const g = ctx.createRadialGradient(px, py, 1, px, py, 28 * pulse);
+        g.addColorStop(0, 'rgba(255, 248, 224, 0.96)');
+        g.addColorStop(0.5, 'rgba(236, 208, 149, 0.38)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, 28 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(px, py);
+        drawStarShape(ctx, 0, 0, 4, 10 * pulse, 3.2);
+        ctx.fillStyle = '#fff9e6';
+        ctx.fill();
+        ctx.restore();
+      });
+
+      if (elapsed < SHOW_MS) {
+        fullRaf = requestAnimationFrame(frameFull);
+      } else {
+        constFullOverlay.classList.remove('visible');
+        setTimeout(() => {
+          constFullOverlay.hidden = true;
+          constShowcaseRunning = false;
+          constConnected = 0;
+          constDrawFrac = 0;
+          constUserTrail = [];
+          updateConstellationUI();
+          if (currentSlide === 5) goToSlide(6);
+        }, 620);
+      }
     }
-    if (constTraceLabel) {
-      constTraceLabel.textContent = constConnected >= total ? 'Brillar' : 'Conectar';
-    }
+
+    fullRaf = requestAnimationFrame(frameFull);
   }
 
   function connectNextStar() {
     const total = CONSTELLATION_STARS.length;
-    if (constConnected < total) {
-      constConnected++;
-      haptic(constConnected === total ? [22, 30, 36] : 12);
-      updateConstellationUI();
+    if (constConnected >= total || constShowcaseRunning) return;
+    constConnected++;
+    haptic(constConnected === total ? [24, 30, 40] : 12);
+    updateConstellationUI();
 
-      if (constellationCanvas) {
-        const r = constellationCanvas.getBoundingClientRect();
-        const st = CONSTELLATION_STARS[constConnected - 1];
-        const pt = getStarCurvePos(st.frac);
-        burstSparks(r.left + (pt.x / constW) * r.width, r.top + (pt.y / constH) * r.height, constConnected === total ? 34 : 18);
-        if (constConnected === total) {
-          fireConfetti(r.left + r.width * 0.5, r.top + r.height * 0.45, 72);
-          if (typeof spawnShootingStar === 'function') {
-            spawnShootingStar();
-            setTimeout(spawnShootingStar, 260);
-          }
-        }
-      }
-    } else if (constellationCanvas) {
+    if (constellationCanvas) {
       const r = constellationCanvas.getBoundingClientRect();
-      burstSparks(r.left + r.width * 0.5, r.top + r.height * 0.5, 28);
-      haptic(16);
+      const st = CONSTELLATION_STARS[constConnected - 1];
+      const pt = getStarCurvePos(st.frac);
+      burstSparks(r.left + (pt.x / constW) * r.width, r.top + (pt.y / constH) * r.height, constConnected === total ? 34 : 18);
+    }
+
+    if (constConnected === total) {
+      setTimeout(() => {
+        if (currentSlide === 5) launchFullscreenSConstellation();
+      }, 420);
     }
   }
 
@@ -1677,14 +1788,14 @@
     function resizeConst() {
       const rect = constellationCanvas.getBoundingClientRect();
       constW = Math.max(260, rect.width || 500);
-      constH = Math.max(220, rect.height || 290);
+      constH = Math.max(260, rect.height || 368);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       constellationCanvas.width = Math.floor(constW * dpr);
       constellationCanvas.height = Math.floor(constH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       if (constBgStars.length === 0) {
-        for (let i = 0; i < 65; i++) {
+        for (let i = 0; i < 72; i++) {
           constBgStars.push({
             x: Math.random(),
             y: Math.random(),
@@ -1705,60 +1816,51 @@
 
       const t = now * 0.001;
       const targetFrac = constConnected <= 0 ? 0 : CONSTELLATION_STARS[constConnected - 1].frac;
-      constDrawFrac += (targetFrac - constDrawFrac) * 0.09;
+      constDrawFrac += (targetFrac - constDrawFrac) * 0.1;
 
       ctx.clearRect(0, 0, constW, constH);
 
-      // Subtle astrolabe rings
-      ctx.strokeStyle = 'rgba(236, 208, 149, 0.07)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.44, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.27, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Background dust stars
       for (let i = 0; i < constBgStars.length; i++) {
         const b = constBgStars[i];
         b.p += b.sp;
-        const a = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(b.p));
+        const a = 0.16 + 0.36 * (0.5 + 0.5 * Math.sin(b.p));
         ctx.beginPath();
         ctx.arc(b.x * constW, b.y * constH, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(250, 246, 239, ${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(250, 245, 239, ${a.toFixed(3)})`;
         ctx.fill();
       }
 
-      // Faint dotted calligraphic S guide across the sky
-      ctx.save();
-      ctx.setLineDash([3, 6]);
-      ctx.strokeStyle = 'rgba(236, 208, 149, 0.18)';
-      ctx.lineWidth = 1.15;
-      ctx.beginPath();
-      S_CURVE_PTS.forEach((normPt, i) => {
-        const p = getConstPoint(normPt);
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      });
-      ctx.stroke();
-      ctx.restore();
+      // Faint user finger trace (fades smoothly while snapping into the S)
+      if (constUserTrail.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(236, 208, 149, 0.34)';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        constUserTrail.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+        ctx.restore();
+        if (!constDrawing && constUserTrail.length > 0) constUserTrail.shift();
+      }
 
-      // Smoothly flowing golden S filament up to constDrawFrac
+      // Smoothly flowing golden S filament (always snaps to clean S!)
       const maxIdx = Math.floor(constDrawFrac * (S_CURVE_PTS.length - 1));
       if (constConnected >= 2 && maxIdx >= 2) {
         const grad = ctx.createLinearGradient(constW * 0.3, constH * 0.1, constW * 0.7, constH * 0.9);
         grad.addColorStop(0, '#fff4d2');
         grad.addColorStop(0.55, '#ecd095');
-        grad.addColorStop(1, '#df3050');
+        grad.addColorStop(1, '#e02b4d');
 
         ctx.save();
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.8;
+        ctx.lineWidth = 3;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.shadowColor = 'rgba(236, 208, 149, 0.72)';
-        ctx.shadowBlur = 14;
+        ctx.shadowColor = 'rgba(236, 208, 149, 0.78)';
+        ctx.shadowBlur = 16;
         ctx.beginPath();
         for (let i = 0; i <= maxIdx; i++) {
           const p = getConstPoint(S_CURVE_PTS[i]);
@@ -1769,7 +1871,7 @@
         ctx.restore();
       }
 
-      // Draw the 5 milestone stars directly along the calligraphic S
+      // 5 stars on the S
       CONSTELLATION_STARS.forEach((st, idx) => {
         const pt = getStarCurvePos(st.frac);
         const px = pt.x;
@@ -1778,37 +1880,30 @@
         const isNext = idx === constConnected;
 
         if (isNext) {
-          const pulseR = 12 + ((t * 18) % 20);
-          const pulseA = Math.max(0, 0.7 - ((t * 18) % 20) / 30);
+          const pulseR = 12 + ((t * 18) % 22);
+          const pulseA = Math.max(0, 0.75 - ((t * 18) % 22) / 30);
           ctx.beginPath();
           ctx.arc(px, py, pulseR, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(236, 208, 149, ${pulseA.toFixed(3)})`;
-          ctx.lineWidth = 1.4;
+          ctx.lineWidth = 1.5;
           ctx.stroke();
         }
 
-        const glowR = isLit ? 22 : (isNext ? 18 : 10);
+        const glowR = isLit ? 22 : (isNext ? 19 : 11);
         const g = ctx.createRadialGradient(px, py, 1, px, py, glowR);
-        g.addColorStop(0, isLit ? 'rgba(255, 245, 214, 0.94)' : (isNext ? 'rgba(236, 208, 149, 0.74)' : 'rgba(250, 246, 239, 0.28)'));
+        g.addColorStop(0, isLit ? 'rgba(255, 245, 214, 0.96)' : (isNext ? 'rgba(236, 208, 149, 0.8)' : 'rgba(250, 246, 239, 0.32)'));
         g.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(px, py, glowR, 0, Math.PI * 2);
         ctx.fill();
 
-        // 4-point diamond star
         ctx.save();
         ctx.translate(px, py);
-        drawStarShape(ctx, 0, 0, 4, isLit ? 8.5 : (isNext ? 7 : 4.5), isLit ? 2.8 : 2);
-        ctx.fillStyle = isLit ? '#fff7e0' : (isNext ? '#ecd095' : 'rgba(250, 246, 239, 0.55)');
+        drawStarShape(ctx, 0, 0, 4, isLit ? 9 : (isNext ? 7.5 : 5), isLit ? 3 : 2.2);
+        ctx.fillStyle = isLit ? '#fff7e0' : (isNext ? '#ecd095' : 'rgba(250, 246, 239, 0.6)');
         ctx.fill();
         ctx.restore();
-
-        // Crisp subtle index label
-        ctx.font = '600 9.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = isLit ? '#ecd095' : 'rgba(250, 246, 239, 0.45)';
-        ctx.textAlign = 'center';
-        ctx.fillText(`0${idx + 1}`, px, py - 14);
       });
 
       constRafId = requestAnimationFrame(drawConst);
@@ -1822,45 +1917,49 @@
       cancelAnimationFrame(constRafId);
       constRafId = null;
     }
-    if (constAutoTimer) {
-      clearInterval(constAutoTimer);
-      constAutoTimer = null;
+  }
+
+  function checkStarProximity(clientX, clientY) {
+    if (!constellationCanvas || constConnected >= CONSTELLATION_STARS.length || constShowcaseRunning) return;
+    const rect = constellationCanvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    constUserTrail.push({ x, y });
+    if (constUserTrail.length > 48) constUserTrail.shift();
+
+    const targetStar = getStarCurvePos(CONSTELLATION_STARS[constConnected].frac);
+    if (Math.hypot(x - targetStar.x, y - targetStar.y) < 48) {
+      connectNextStar();
     }
   }
 
   function initConstellation() {
     updateConstellationUI();
-    if (constellationCanvas) {
-      constellationCanvas.addEventListener('click', () => {
-        connectNextStar();
-      });
-    }
-    if (constTraceBtn) {
-      constTraceBtn.addEventListener('click', () => {
-        if (constConnected >= CONSTELLATION_STARS.length) {
-          connectNextStar();
-          return;
-        }
-        if (constAutoTimer) clearInterval(constAutoTimer);
-        connectNextStar();
-        constAutoTimer = setInterval(() => {
-          if (constConnected >= CONSTELLATION_STARS.length || currentSlide !== 5) {
-            clearInterval(constAutoTimer);
-            constAutoTimer = null;
-            return;
-          }
-          connectNextStar();
-        }, 680);
-      });
-    }
-    if (constResetBtn) {
-      constResetBtn.addEventListener('click', () => {
-        if (constAutoTimer) { clearInterval(constAutoTimer); constAutoTimer = null; }
-        constConnected = 0;
-        constDrawFrac = 0;
-        updateConstellationUI();
-      });
-    }
+    if (!constellationCanvas) return;
+
+    let tapMoved = false;
+    constellationCanvas.addEventListener('pointerdown', (e) => {
+      constDrawing = true;
+      tapMoved = false;
+      constUserTrail = [];
+      constellationCanvas.setPointerCapture(e.pointerId);
+      checkStarProximity(e.clientX, e.clientY);
+    });
+
+    constellationCanvas.addEventListener('pointermove', (e) => {
+      if (!constDrawing) return;
+      tapMoved = true;
+      checkStarProximity(e.clientX, e.clientY);
+    });
+
+    const endDraw = () => {
+      if (!constDrawing) return;
+      constDrawing = false;
+      if (!tapMoved) connectNextStar();
+    };
+
+    constellationCanvas.addEventListener('pointerup', endDraw);
+    constellationCanvas.addEventListener('pointercancel', endDraw);
   }
 
   /* ========================================================================
@@ -2010,9 +2109,16 @@
       const toggleFlip = () => {
         const nowFlipped = !card.classList.contains('flipped');
         card.classList.toggle('flipped', nowFlipped);
+        haptic(14);
         if (nowFlipped) {
           const r = card.getBoundingClientRect();
-          burstSparks(r.left + r.width / 2, r.top + r.height / 2, 18);
+          burstSparks(r.left + r.width / 2, r.top + r.height / 2, 20);
+          if (item.playLoco && !userPaused) {
+            playSpecialVideo(LOCO_VIDEO_ID, LOCO_START_SEC);
+          }
+        } else if (item.playLoco && playingSpecialId === LOCO_VIDEO_ID && !userPaused) {
+          playingSpecialId = null;
+          playTrack(DEFAULT_TRACK_INDEX, true);
         }
       };
 
@@ -2059,8 +2165,18 @@
 
       if (offset === 0) {
         attachSwipePhysics(card, (dir) => {
+          const wasFirst = polaroidIndex === 0;
           polaroidIndex = (polaroidIndex + (dir > 0 ? 1 : -1) + total) % total;
           renderPolaroidStack();
+          if (wasFirst && top3Burst) {
+            top3Burst.classList.remove('active');
+            void top3Burst.offsetWidth;
+            top3Burst.classList.add('active');
+            haptic([16, 24, 24]);
+            const r = polaroidStack.getBoundingClientRect();
+            fireConfetti(r.left + r.width / 2, r.top + r.height * 0.45, 58);
+            setTimeout(() => top3Burst.classList.remove('active'), 2100);
+          }
         });
       }
 
@@ -2080,10 +2196,12 @@
     });
   }
 
-  polaroidNextBtn.addEventListener('click', () => {
-    polaroidIndex = (polaroidIndex + 1) % PHOTOS.length;
-    renderPolaroidStack();
-  });
+  if (polaroidNextBtn) {
+    polaroidNextBtn.addEventListener('click', () => {
+      polaroidIndex = (polaroidIndex + 1) % PHOTOS.length;
+      renderPolaroidStack();
+    });
+  }
 
   function attachSwipePhysics(el, onDismiss) {
     let dragging = false;
@@ -2190,31 +2308,46 @@
     });
   }
 
+  // Special snippet tracks (Loco on Card 4 & Snowman on Christmas Tree)
+  const LOCO_VIDEO_ID = 'fgXDHQm5eq4';
+  const LOCO_START_SEC = 67.5;
+  const SNOWMAN_VIDEO_ID = 'gset79KMmt0';
+  const SNOWMAN_START_SEC = 34.8;
+  const SNOWMAN_LYRICS = [
+    { t: 35.0, l1: "I want you to know that I'm never leaving", l2: 'Sia · Snowman' },
+    { t: 38.8, l1: "Cause I'm Mrs. Snow, 'til death we'll be freezing", l2: 'Navidad contigo' },
+    { t: 42.2, l1: 'Yeah, you are my home, my home for all seasons', l2: 'Mi lugar favorito' },
+    { t: 45.6, l1: "So come on, let's go…", l2: 'Feliz Navidad, Sarai' },
+    { t: 49.2, l1: "Let's go below zero and hide from the sun", l2: 'Sia · Snowman' },
+    { t: 52.6, l1: "I love you forever where we'll have some fun", l2: 'Para ti' },
+    { t: 56.0, l1: "Let's hit the North Pole and live happily", l2: 'Navidad 2026' },
+    { t: 59.3, l1: "Please don't cry no tears now, it's Christmas, baby", l2: 'My snowman and me' }
+  ];
+  let playingSpecialId = null;
+
+  function playSpecialVideo(videoId, startSeconds = 0) {
+    playingSpecialId = videoId;
+    if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+      ytPlayer.unMute();
+      ytPlayer.loadVideoById({ videoId, startSeconds });
+      ytPlayer.playVideo();
+      isPlaying = true;
+      syncMusicUI();
+    } else {
+      pendingPlay = true;
+      pendingStartSeconds = startSeconds;
+    }
+  }
+
   function renderHiFiLyrics(force = false) {
-    if (!hifiLyricsList) return;
     if (!force && renderedLyricsTrackIdx === currentTrackIndex) return;
     renderedLyricsTrackIdx = currentTrackIndex;
     activeLyricIdx = -1;
 
-    const track = TRACKS[currentTrackIndex];
-    const lines = track.lyrics || [];
-    hifiLyricsList.innerHTML = '';
-
-    lines.forEach((item, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'lyric-line';
-      btn.dataset.idx = String(idx);
-      btn.textContent = item.text;
-      btn.addEventListener('click', () => {
-        manualTrackSelected = true;
-        userPaused = false;
-        haptic(10);
-        playTrack(currentTrackIndex, true, item.t);
-      });
-      hifiLyricsList.appendChild(btn);
-    });
-    hifiLyricsList.scrollTop = 0;
+    const lines = TRACKS[currentTrackIndex].lyrics || [];
+    if (hkPrev) hkPrev.textContent = '';
+    if (hkCurr) hkCurr.textContent = lines[0] ? lines[0].text : '';
+    if (hkNext) hkNext.textContent = lines[1] ? lines[1].text : '';
   }
 
   function formatShortTime(sec) {
@@ -2242,23 +2375,22 @@
       }
 
       const lines = TRACKS[currentTrackIndex].lyrics || [];
-      let found = -1;
+      let found = 0;
       for (let i = 0; i < lines.length; i++) {
         if (cur >= lines[i].t) found = i;
         else break;
       }
 
-      if (found !== activeLyricIdx && hifiLyricsList) {
+      if (found !== activeLyricIdx && lines.length > 0) {
         activeLyricIdx = found;
-        const els = hifiLyricsList.querySelectorAll('.lyric-line');
-        els.forEach((el, i) => {
-          const isAct = i === activeLyricIdx;
-          el.classList.toggle('active', isAct);
-          if (isAct) {
-            const targetTop = el.offsetTop - hifiLyricsList.clientHeight * 0.38;
-            hifiLyricsList.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-          }
-        });
+        if (hkPrev) hkPrev.textContent = lines[found - 1] ? lines[found - 1].text : '';
+        if (hkCurr) {
+          hkCurr.textContent = lines[found].text;
+          hkCurr.classList.remove('pop');
+          void hkCurr.offsetWidth;
+          hkCurr.classList.add('pop');
+        }
+        if (hkNext) hkNext.textContent = lines[found + 1] ? lines[found + 1].text : '';
       }
     }
 
@@ -2328,6 +2460,7 @@
   }
 
   function playTrack(idx, autoPlay = true, startSeconds = null) {
+    playingSpecialId = null;
     const targetIdx = (idx + TRACKS.length) % TRACKS.length;
     const wasSameTrack = targetIdx === currentTrackIndex;
     currentTrackIndex = targetIdx;
@@ -2377,18 +2510,26 @@
   }
 
   function unlockAudioOnGesture() {
-    if (unlockedAudio) return;
-    unlockedAudio = true;
-    if (!userPaused && ytReady && ytPlayer) {
-      ytPlayer.unMute();
-      if (!isPlaying) ytPlayer.playVideo();
+    if (userPaused || !ytReady || !ytPlayer) return;
+    if (isPlaying) {
+      unlockedAudio = true;
+      document.removeEventListener('pointerdown', unlockAudioOnGesture);
+      document.removeEventListener('touchstart', unlockAudioOnGesture);
+      document.removeEventListener('click', unlockAudioOnGesture);
+      document.removeEventListener('keydown', unlockAudioOnGesture);
+      return;
     }
-    document.removeEventListener('pointerdown', unlockAudioOnGesture);
-    document.removeEventListener('touchstart', unlockAudioOnGesture);
-    document.removeEventListener('keydown', unlockAudioOnGesture);
+    try {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(100);
+      ytPlayer.playVideo();
+    } catch (_) {
+      /* retry on next gesture */
+    }
   }
   document.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
   document.addEventListener('touchstart', unlockAudioOnGesture, { passive: true });
+  document.addEventListener('click', unlockAudioOnGesture, { passive: true });
   document.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
 
   function closeMusicDrawer() {
@@ -2413,17 +2554,22 @@
   stNextBtn.addEventListener('click', () => { manualTrackSelected = true; userPaused = false; playTrack(currentTrackIndex + 1, true); });
 
   window.onYouTubeIframeAPIReady = () => {
+    const pVars = {
+      autoplay: 1,
+      controls: 0,
+      playsinline: 1,
+      rel: 0,
+      modestbranding: 1,
+      enablejsapi: 1
+    };
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      pVars.origin = window.location.origin;
+    }
     ytPlayer = new YT.Player('yt-player', {
-      height: '1',
-      width: '1',
+      height: '240',
+      width: '240',
       videoId: TRACKS[currentTrackIndex].id,
-      playerVars: {
-        autoplay: 1,
-        controls: 0,
-        playsinline: 1,
-        rel: 0,
-        modestbranding: 1
-      },
+      playerVars: pVars,
       events: {
         onReady: () => {
           ytReady = true;
@@ -2432,7 +2578,10 @@
             const startAt = pendingStartSeconds;
             pendingStartSeconds = null;
             ytPlayer.unMute();
-            if (startAt !== null) {
+            ytPlayer.setVolume(100);
+            if (playingSpecialId) {
+              ytPlayer.loadVideoById({ videoId: playingSpecialId, startSeconds: startAt || 0 });
+            } else if (startAt !== null) {
               ytPlayer.loadVideoById({ videoId: TRACKS[currentTrackIndex].id, startSeconds: startAt });
             }
             ytPlayer.playVideo();
@@ -2546,7 +2695,6 @@
       memSecond.el.classList.add('matched');
       memMatched++;
       if (memoryPairsEl) memoryPairsEl.textContent = `${memMatched} / ${MEMORY_PAIRS.length}`;
-      if (memoryWhisperEl) memoryWhisperEl.textContent = cardData.whisper;
       const r = cardEl.getBoundingClientRect();
       burstSparks(r.left + r.width / 2, r.top + r.height / 2, 22);
       haptic(18);
@@ -2585,7 +2733,7 @@
      ======================================================================== */
   const TREE_WISHES = [
     'Deseo 01 — Que nunca pierdas esa risa capaz de arreglarme cualquier día.',
-    'Deseo 02 — Que nunca falte el próximo café juntos (aunque nos vuelvan a dibujar un cilantro).',
+    'Deseo 02 — Que nunca falte el próximo café juntos para seguir recuperando el hogar.',
     'Deseo 03 — Que este diciembre te regale toda la paz, luz y alegría que mereces.',
     'Deseo 04 — Más noches de series, películas y revanchas de Plato sin mirar el reloj.',
     'Deseo 05 — Seguir recibiendo tus videonotas icónicas que me alegran la jornada.',
@@ -2597,6 +2745,8 @@
   let treeRotY = 0;
   let treeVelY = 0.008;
   let treePulse = 0;
+  let treeWaveY = 2.0; // Sweeps from bottom (1.3) up to summit (-1.3) on every illuminate!
+  let treeEnterTs = 0;
   let treeNeedles = [];
   let treeGarland = [];
   let treeOrnaments = [];
@@ -2608,34 +2758,34 @@
     treeOrnaments = [];
     treeSnow = [];
 
-    // 7 layered pine boughs in 3D cone silhouette
-    for (let i = 0; i < 480; i++) {
-      const h = Math.random(); // 0 = top, 1 = bottom
-      const tierMod = 0.78 + 0.26 * Math.sin(h * Math.PI * 12);
-      const radius = (0.06 + h * 1.05) * tierMod * (0.55 + Math.random() * 0.45);
+    // 720 rich layered pine needles in fuller tiered Christmas tree silhouette
+    for (let i = 0; i < 720; i++) {
+      const h = Math.pow(Math.random(), 0.72); // fuller lower tiers
+      const tierMod = 0.76 + 0.28 * Math.sin(h * Math.PI * 14);
+      const radius = (0.05 + h * 1.12) * tierMod * (0.48 + Math.random() * 0.52);
       const ang = Math.random() * Math.PI * 2;
       treeNeedles.push({
         x: Math.cos(ang) * radius,
-        y: (h - 0.48) * 2.35,
+        y: (h - 0.50) * 2.38,
         z: Math.sin(ang) * radius,
-        size: 1.5 + Math.random() * 2.1,
-        frost: Math.random() > 0.74,
+        size: 1.5 + Math.random() * 2.2,
+        frost: Math.random() > 0.72,
         twinkle: Math.random() * Math.PI * 2
       });
     }
 
-    // Spiraling champagne-gold & ruby light garland
-    const gSteps = 135;
+    // Lush spiraling champagne-gold & ruby fairy-light garland (200 bulbs)
+    const gSteps = 200;
     for (let i = 0; i < gSteps; i++) {
       const t = i / gSteps;
-      const ang = t * Math.PI * 11;
-      const r = 0.08 + t * 1.08;
+      const ang = t * Math.PI * 13;
+      const r = 0.07 + t * 1.14;
       treeGarland.push({
         x: Math.cos(ang) * r,
-        y: (t - 0.48) * 2.32,
+        y: (t - 0.50) * 2.36,
         z: Math.sin(ang) * r,
-        ruby: i % 5 === 0,
-        phase: i * 0.35
+        ruby: i % 4 === 0,
+        phase: i * 0.32
       });
     }
 
@@ -2690,17 +2840,18 @@
     if (treeLitCount < total) {
       treeLitCount++;
     }
-    treePulse = 1.0;
-    treeVelY = 0.032;
-    haptic(treeLitCount === total ? [24, 30, 42] : 14);
+    treePulse = 1.25;
+    treeWaveY = 1.3;
+    treeVelY = 0.055;
+    haptic(treeLitCount === total ? [24, 30, 42] : 16);
     updateTreeUI();
 
     if (treeCanvas) {
       const r = treeCanvas.getBoundingClientRect();
-      burstSparks(r.left + r.width / 2, r.top + r.height * 0.42, treeLitCount === total ? 36 : 20);
+      burstSparks(r.left + r.width / 2, r.top + r.height * 0.42, treeLitCount === total ? 42 : 24);
       if (treeLitCount === total) {
-        fireConfetti(r.left + r.width / 2, r.top + r.height * 0.3, 95);
-        launchFireworks(4);
+        fireConfetti(r.left + r.width / 2, r.top + r.height * 0.3, 100);
+        launchFireworks(5);
       }
     }
   }
@@ -2736,6 +2887,30 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeTree();
+    treeEnterTs = performance.now();
+
+    function syncSnowmanLyrics(now) {
+      if (!smLine1 || !smLine2) return;
+      let curT = SNOWMAN_START_SEC + (now - treeEnterTs) / 1000;
+      if (ytReady && ytPlayer && playingSpecialId === SNOWMAN_VIDEO_ID && typeof ytPlayer.getCurrentTime === 'function' && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+        const ytT = ytPlayer.getCurrentTime();
+        if (ytT >= 30 && ytT <= 90) curT = ytT;
+      }
+      let active = SNOWMAN_LYRICS[0];
+      for (let i = 0; i < SNOWMAN_LYRICS.length; i++) {
+        if (curT >= SNOWMAN_LYRICS[i].t) active = SNOWMAN_LYRICS[i];
+      }
+      if (smLine1.textContent !== active.l1) {
+        smLine1.classList.remove('show');
+        smLine2.classList.remove('show');
+        smLine1.textContent = active.l1;
+        smLine2.textContent = active.l2;
+        requestAnimationFrame(() => {
+          smLine1.classList.add('show');
+          smLine2.classList.add('show');
+        });
+      }
+    }
 
     function renderTree(now) {
       if (currentSlide !== 12) {
@@ -2743,10 +2918,12 @@
         return;
       }
 
+      syncSnowmanLyrics(now);
       const t = now * 0.001;
       treeRotY += treeVelY;
-      treeVelY += (0.008 - treeVelY) * 0.04;
+      treeVelY += (0.009 - treeVelY) * 0.04;
       treePulse *= 0.94;
+      if (treeWaveY > -1.8) treeWaveY -= 0.042;
 
       ctx.clearRect(0, 0, w, h);
 
@@ -2832,13 +3009,14 @@
           ctx.fill();
         } else if (d.type === 'garland') {
           const pulse = 0.55 + 0.45 * Math.sin(t * 3.8 + d.phase);
-          const alpha = (0.18 + galaRatio * 0.68 + treePulse * 0.25) * pulse * depth;
-          const r = (1.6 + galaRatio * 1.4) * d.persp;
+          const waveBoost = Math.max(0, 1 - Math.abs((d.y - cy) / scale - treeWaveY) * 2.6);
+          const alpha = (0.24 + galaRatio * 0.68 + treePulse * 0.25 + waveBoost * 0.65) * pulse * depth;
+          const r = (1.7 + galaRatio * 1.4 + waveBoost * 2.2) * d.persp;
           ctx.beginPath();
           ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
           ctx.fillStyle = d.ruby
-            ? `rgba(235, 58, 88, ${Math.min(1, alpha).toFixed(3)})`
-            : `rgba(248, 224, 166, ${Math.min(1, alpha).toFixed(3)})`;
+            ? `rgba(245, 58, 92, ${Math.min(1, alpha).toFixed(3)})`
+            : `rgba(255, 232, 174, ${Math.min(1, alpha).toFixed(3)})`;
           ctx.fill();
         } else if (d.type === 'ornament') {
           const rad = (d.lit ? 7.8 + treePulse * 2.4 : 4.8) * d.persp;
@@ -3159,12 +3337,25 @@
     window.addEventListener('resize', resizeRose);
 
     const startTime = performance.now();
-    const ROCKET_LAUNCH_MS = 580;
-    const ESCORT_BURST_MS = 1480;
-    const APEX_MS = 1880;
-    const EXPLODE_MS = 2020; // Dramatic 140ms suspense hang at apex!
-    const ROSE_START_MS = 2420;
+    // 4 full seconds of multi-wave celebratory fireworks BEFORE the central Rose rocket launches!
+    const ROCKET_LAUNCH_MS = 4000;
+    const ESCORT_BURST_MS = 4900;
+    const APEX_MS = 5300;
+    const EXPLODE_MS = 5440; // Dramatic 140ms suspense hang at apex!
+    const ROSE_START_MS = 5840;
     const ROSE_ASSEMBLE_DUR = 1850;
+
+    // Pre-rose 4-second firework barrage schedule
+    const preFireworks = [
+      { at: 280, x: 0.24, y: 0.32, fired: false, palette: ['#ff2a55', '#ecd095', '#ffffff'] },
+      { at: 720, x: 0.76, y: 0.28, fired: false, palette: ['#ecd095', '#ff5c7c', '#ffffff'] },
+      { at: 1220, x: 0.50, y: 0.24, fired: false, palette: ['#ff1e4a', '#4ade80', '#ecd095'] },
+      { at: 1700, x: 0.30, y: 0.42, fired: false, palette: ['#f8e9c6', '#ff2a55', '#ffffff'] },
+      { at: 2150, x: 0.72, y: 0.40, fired: false, palette: ['#ff3b63', '#ecd095', '#4ade80'] },
+      { at: 2680, x: 0.42, y: 0.26, fired: false, palette: ['#ff1e4a', '#ffffff', '#ecd095'] },
+      { at: 3150, x: 0.62, y: 0.30, fired: false, palette: ['#ecd095', '#ff4d6d', '#ffffff'] },
+      { at: 3560, x: 0.50, y: 0.22, fired: false, palette: ['#ff1a40', '#ecd095', '#4ade80', '#ffffff'] }
+    ];
 
     const explodeX = W * 0.5;
     const explodeY = H * 0.34;
@@ -3350,6 +3541,16 @@
           ? `rgba(34, 197, 94, ${d.alpha})`
           : `rgba(255, 42, 78, ${d.alpha})`;
         ctx.fillText(d.bit, d.x, d.y);
+      }
+
+      // Phase 1 (0–4s): Celebratory multi-wave fireworks across the black sky before the Rose rocket!
+      for (let i = 0; i < preFireworks.length; i++) {
+        const fw = preFireworks[i];
+        if (!fw.fired && elapsed >= fw.at) {
+          fw.fired = true;
+          spawnMiniBurst(W * fw.x, H * fw.y, 76, fw.palette);
+          shakeAmt = Math.max(shakeAmt, 4.5);
+        }
       }
 
       // Phase 2: Main Spiraling Rocket + 2 Flanking Escort Rockets

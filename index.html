@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sarai · Wrapped 2026</title>
   <meta name="description" content="Una recapitulación de lo que vivimos este año." />
-  <meta name="theme-color" content="#050b0d" />
+  <meta name="theme-color" content="#080406" />
 
-  <!-- Luxury Winter Gala Editorial Typography -->
+  <!-- Luxury Crimson Velvet Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body class="intro-locked">
   <!-- Cinematic Presentation Intro Curtain -->
@@ -66,7 +66,7 @@
   <!-- Confetti & Fireworks FX Canvas -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Secret Easter Egg: Blackout Rocket -> 3D Binary Rose Overlay -->
+  <!-- Secret Easter Egg: 4s Fireworks -> 3D Binary Rose Overlay -->
   <div class="rose-overlay" id="rose-overlay" hidden>
     <canvas id="rose-canvas"></canvas>
     <div class="rose-top-bar" id="rose-top-bar">
@@ -77,6 +77,11 @@
       <p class="rose-caption">Una rosa hecha de unos y ceros — programada para ti, Sarai.</p>
       <span class="rose-drag-hint">Arrastra para girar · Toca la rosa para pulsarla</span>
     </div>
+  </div>
+
+  <!-- Fullscreen 5-Second Blackout S Constellation Showcase -->
+  <div class="const-full-overlay" id="const-full-overlay" hidden>
+    <canvas id="const-full-canvas"></canvas>
   </div>
 
   <!-- Hidden YouTube Player Host -->
@@ -255,13 +260,12 @@
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
               </svg>
-              <span>La mejor decisión del año</span>
+              <span>Y ahí empezó todo</span>
             </button>
           </div>
 
           <div class="origin-frame-wrap reveal" style="--d: 0.14s">
             <div class="origin-shot" id="origin-shot">
-              <span class="origin-pin">IG // @sarigl.21</span>
               <img src="img/primer-mensaje.jpeg" alt="Primer mensaje del 29 de agosto" />
             </div>
           </div>
@@ -269,12 +273,12 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 3: PRIMERA CITA — EL PATIO (29 DE OCTUBRE · MAZO 4 FOTOS)
+           SLIDE 3: PRIMERA SALIDA — EL PATIO (29 DE OCTUBRE · MAZO 4 FOTOS)
            ========================================================= -->
       <section class="slide" data-slide="2">
         <div class="slide-inner patio-only-layout">
           <div class="patio-copy-side reveal">
-            <span class="kicker-line">02 // LA CITA FAVORITA</span>
+            <span class="kicker-line">02 // NUESTRA SALIDA FAVORITA</span>
             <h2 class="bold-heading">
               29 de octubre,<br /><em>El Patio</em>
             </h2>
@@ -283,15 +287,12 @@
             </p>
             <div class="patio-deck-bar">
               <div class="polaroid-dots" id="patio-dots"></div>
-              <button class="tactile-mini-btn" id="patio-next-btn">
-                <span>Siguiente foto</span>
-                <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </button>
+              <span class="patio-legend">Toca una foto para acercarla · Desliza para pasar</span>
             </div>
           </div>
 
           <div class="patio-deck-side reveal" style="--d: 0.14s">
-            <div class="patio-stack" id="patio-stack" aria-label="Fotos de El Patio arrastrables"></div>
+            <div class="patio-stack" id="patio-stack" aria-label="Fotos de El Patio arrastrables y ampliables"></div>
           </div>
         </div>
       </section>
@@ -306,18 +307,19 @@
             <h2 class="bold-heading">
               Noviembre, el mes <em>sin pausas</em>
             </h2>
+            <p class="nov-explain">Cantidad total de mensajes que nos enviamos cada mes en WhatsApp.</p>
           </div>
 
-          <div class="sculptural-bars-nov reveal" style="--d: 0.12s" aria-label="Mensajes por mes">
+          <div class="sculptural-bars-nov reveal" style="--d: 0.12s" aria-label="Cantidad de mensajes por mes">
             <div class="s-bar-col">
-              <span class="s-bar-val">2.9k</span>
+              <span class="s-bar-val">2.9k msgs</span>
               <div class="s-bar-track">
                 <div class="s-bar-pillar" style="--h: 32%"></div>
               </div>
               <span class="s-bar-mo">SEP</span>
             </div>
             <div class="s-bar-col">
-              <span class="s-bar-val">5.6k</span>
+              <span class="s-bar-val">5.6k msgs</span>
               <div class="s-bar-track">
                 <div class="s-bar-pillar" style="--h: 60%"></div>
               </div>
@@ -325,14 +327,14 @@
             </div>
             <div class="s-bar-col is-peak">
               <span class="s-peak-tag">RÉCORD</span>
-              <span class="s-bar-val" id="nov-count-val">9,370</span>
+              <span class="s-bar-val"><span id="nov-count-val">9,370</span> msgs</span>
               <div class="s-bar-track">
                 <div class="s-bar-pillar" style="--h: 100%"></div>
               </div>
               <span class="s-bar-mo">NOV</span>
             </div>
             <div class="s-bar-col">
-              <span class="s-bar-val">1.8k</span>
+              <span class="s-bar-val">1.8k msgs</span>
               <div class="s-bar-track">
                 <div class="s-bar-pillar" style="--h: 20%"></div>
               </div>
@@ -391,36 +393,21 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 6: NUESTRA CONSTELACIÓN — CIELO INTERACTIVO (5 ESTRELLAS)
+           SLIDE 6: NUESTRA CONSTELACIÓN — DIBUJA Y CONECTA LAS 5 ESTRELLAS
            ========================================================= -->
       <section class="slide" data-slide="5">
         <div class="slide-inner constellation-layout">
           <div class="const-head reveal">
-            <span class="kicker-line">05 // NUESTRA CONSTELACIÓN</span>
+            <span class="kicker-line">05 // CONSTELACIÓN</span>
             <h2 class="bold-heading">
-              Cinco estrellas con <em>tu nombre</em>
+              Une las <em>estrellas</em>
             </h2>
           </div>
 
-          <div class="const-sky-frame reveal" style="--d: 0.12s">
-            <canvas id="constellation-canvas" aria-label="Constelación interactiva de 5 estrellas"></canvas>
-            <span class="const-counter" id="const-counter">0 / 5 CONECTADAS</span>
-          </div>
-
-          <div class="const-readout reveal" style="--d: 0.2s">
-            <div class="const-readout-copy">
-              <span class="const-date" id="const-date">TOCA LA ESTRELLA DORADA</span>
-              <p class="const-note" id="const-note">Conecta las cinco estrellas del año para trazar tu constelación.</p>
-            </div>
-            <div class="const-actions">
-              <button class="tactile-mini-btn" id="const-trace-btn">
-                <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
-                </svg>
-                <span id="const-trace-label">Trazar</span>
-              </button>
-              <button class="ghost-link-btn" id="const-reset-btn">Reiniciar</button>
-            </div>
+          <div class="const-sky-frame const-sky-tall reveal" style="--d: 0.12s">
+            <canvas id="constellation-canvas" aria-label="Dibuja para conectar las 5 estrellas"></canvas>
+            <span class="const-counter" id="const-counter">0 / 5</span>
+            <span class="const-draw-hint">Dibuja con tu dedo pasando por las estrellas</span>
           </div>
         </div>
       </section>
@@ -509,14 +496,21 @@
 
           <div class="polaroid-stage reveal" style="--d: 0.14s">
             <div class="polaroid-stack" id="polaroid-stack" aria-label="Pila de fotos arrastrables"></div>
+            <!-- Kinetic Superimposed Burst on First Photo Pull -->
+            <div class="top3-burst" id="top3-burst" aria-hidden="true">
+              <span class="tb-line tb-1">PRECIOSA</span>
+              <span class="tb-line tb-2">hermosa</span>
+              <span class="tb-line tb-3">muak</span>
+            </div>
           </div>
 
-          <div class="polaroid-bar reveal" style="--d: 0.22s">
+          <div class="polaroid-bar polaroid-bar-clean reveal" style="--d: 0.22s">
             <div class="polaroid-dots" id="polaroid-dots"></div>
-            <button class="tactile-mini-btn" id="polaroid-next-btn">
-              <span>Siguiente</span>
-              <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </button>
+            <div class="pull-gesture-cue">
+              <svg class="icon-svg sm cue-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <span>Jala la foto hacia un lado</span>
+              <svg class="icon-svg sm cue-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
           </div>
         </div>
       </section>
@@ -660,13 +654,17 @@
                 </div>
               </div>
 
-              <!-- Live Frosted Lyrics Panel -->
+              <!-- Kinetic Beat-Synced Lyrics Stage (Like WO OH OH) -->
               <div class="hifi-lyrics-shell">
                 <div class="hifi-lyrics-header">
-                  <span>LETRA EN VIVO</span>
-                  <span class="hl-hint">Toca una línea para ir a esa parte</span>
+                  <span>LETRA SINCRONIZADA</span>
+                  <span class="hl-hint">En vivo con la canción</span>
                 </div>
-                <div class="hifi-lyrics-scroll" id="hifi-lyrics-list" aria-label="Letra de la canción"></div>
+                <div class="hifi-kinetic-stage" id="hifi-kinetic-stage" aria-live="polite">
+                  <span class="hk-line hk-prev" id="hk-prev"></span>
+                  <span class="hk-line hk-curr" id="hk-curr">Dale Play para ver la letra en vivo…</span>
+                  <span class="hk-line hk-next" id="hk-next"></span>
+                </div>
               </div>
 
               <!-- 3-Track Selector Dock -->
@@ -703,15 +701,11 @@
 
             <div class="memory-board" id="memory-board" aria-label="Juego de memoria de 12 cartas"></div>
 
-            <div class="memory-whisper" id="memory-whisper">
-              Voltea dos cartas doradas para conectar cada momento.
-            </div>
-
             <div class="puzzle-reward" id="memory-reward" hidden>
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span><strong>Memoria perfecta.</strong> Cada recuerdo contigo vale oro.</span>
+              <span><strong>Cada vez que te vi en este año pensé que eras hermosa.</strong></span>
             </div>
           </div>
         </div>
@@ -755,6 +749,11 @@
           <div class="tree-stage-side reveal" style="--d: 0.14s">
             <div class="tree-canvas-frame">
               <canvas id="tree-canvas" aria-label="Árbol de Navidad 3D interactivo"></canvas>
+              <!-- Superimposed Synced Snowman Lyrics -->
+              <div class="snowman-lyrics-overlay" id="snowman-lyrics" aria-hidden="true">
+                <span class="sm-line sm-1" id="sm-line-1"></span>
+                <span class="sm-line sm-2" id="sm-line-2"></span>
+              </div>
               <span class="tree-drag-badge">Toca para encender · Arrastra para girar</span>
             </div>
           </div>
@@ -807,13 +806,16 @@
 
             <div class="letter-body">
               <p>
-                Quise construirte este pequeño universo porque, desde aquel "Hola ;)" del 29 de agosto, te volviste lo mejor que me pasó en el año. Entre nuestras noches de series, películas, partidas de Plato, ese café donde tomaste la iniciativa y cada una de tus videonotas, sin darte cuenta iluminaste muchísimos de mis días.
+                Espero que este detalle sea significativo para ti tanto como lo ha sido para mí el hacerlo. Aquí tienes una parte de mí, mi carrera y mis sentimientos, plasmados de una de las formas que sé hacerlo.
               </p>
               <p>
-                No exagero ni un poco cuando digo que cada vez que veo un cabello rojo por la calle volteo enseguida a ver si eres tú, o que tus ojos café y tu risa se me quedan dando vueltas mucho después de despedirnos.
+                Quiero decirte que el que llegaras a mi vida este año fue algo que yo no contemplaba, pero hay quien dice que las mejores cosas no se planean y sinceramente creo que es así. Significas bastante para mí, muchachita, no sabes lo mucho que te quiero. Espero que tengas una feliz Navidad y que te haya gustado este detalle junto a los otros; lo único que me pone triste es que no tenemos una foto juntos, porque me hubiera encantado usarla.
               </p>
               <p>
-                Gracias por haberme dejado conocer tu forma tan auténtica de ser y por regalarme recuerdos que voy a guardar con demasiado cariño. Que esta Navidad te regale toda la paz y la felicidad que mereces. Quédate con estas canciones, tus fotos y este detalle como un recordatorio sincero de lo increíble que eres.
+                Un besote preciosa, pelirroja odiosa, malhumorada, malcriada… ¿se me olvida algo?
+              </p>
+              <p class="letter-closing-ps">
+                Mentira, mentira… te quiero Sarai, feliz Navidad.
               </p>
             </div>
 
@@ -869,6 +871,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=27"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>
