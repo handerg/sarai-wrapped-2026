@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body class="intro-locked">
   <!-- Cinematic Presentation Intro Curtain -->
@@ -112,13 +112,13 @@
             </button>
 
             <button class="pill-track-trigger" id="pill-drawer-btn" aria-label="Cambiar canción">
-              <img class="pill-cover" id="pill-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="Portada" />
+              <img class="pill-cover" id="pill-cover" src="https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg" alt="Portada" />
               <span class="eq-bars" id="eq-bars" aria-hidden="true">
                 <span></span><span></span><span></span>
               </span>
               <span class="pill-track-meta">
-                <span class="pill-track-title" id="pill-track-title">Online</span>
-                <span class="pill-track-artist" id="pill-track-artist">Aribela</span>
+                <span class="pill-track-title" id="pill-track-title">Hecha Pa' Mí</span>
+                <span class="pill-track-artist" id="pill-track-artist">Grupo Frontera</span>
               </span>
               <svg class="icon-svg icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -566,71 +566,104 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 11: SOUNDTRACK — 3 CANCIONES CON PORTADAS
+           SLIDE 11: SOUNDTRACK — CONSOLA HI-FI CON VINILO Y LETRA EN VIVO
            ========================================================= -->
       <section class="slide" data-slide="10">
         <div class="slide-inner soundtrack-stage">
-          <span class="kicker-line reveal">10 // SOUNDTRACK</span>
-          <h2 class="bold-heading reveal" style="--d: 0.06s">
-            Tres canciones con <em>tu nombre</em>
-          </h2>
+          <div class="soundtrack-head reveal">
+            <span class="kicker-line">10 // SOUNDTRACK</span>
+            <h2 class="bold-heading">
+              Tres canciones con <em>tu nombre</em>
+            </h2>
+          </div>
 
-          <div class="turntable-hero reveal" style="--d: 0.14s">
-            <div class="cover-vinyl-stack">
-              <div class="album-cover-frame">
-                <img id="np-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="Portada de canción" />
-              </div>
-              <div class="vinyl-disc" id="vinyl-disc">
-                <div class="vinyl-grooves"></div>
-                <div class="vinyl-label">
-                  <img id="vinyl-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="" />
+          <div class="hifi-console reveal" style="--d: 0.1s">
+            <div class="hifi-backdrop" id="hifi-backdrop" aria-hidden="true"></div>
+
+            <div class="hifi-content">
+              <!-- Top Deck: Vinyl + Tonearm + Song Meta -->
+              <div class="turntable-hero">
+                <div class="cover-vinyl-stack">
+                  <div class="album-cover-frame">
+                    <img id="np-cover" src="https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg" alt="Portada de canción" />
+                  </div>
+                  <div class="vinyl-disc" id="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-label">
+                      <img id="vinyl-cover" src="https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg" alt="" />
+                    </div>
+                  </div>
+                  <div class="vinyl-tonearm" id="vinyl-tonearm" aria-hidden="true">
+                    <span class="tonearm-pivot"></span>
+                    <span class="tonearm-rod"></span>
+                    <span class="tonearm-head"></span>
+                  </div>
+                </div>
+
+                <div class="np-meta">
+                  <span class="np-badge" id="np-status">EN REPRODUCCIÓN</span>
+                  <h3 class="np-title" id="np-title">Hecha Pa' Mí</h3>
+                  <p class="np-artist" id="np-artist">Grupo Frontera</p>
+                  <p class="np-note" id="np-note"></p>
+                  <div class="sound-wave" id="sound-wave" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
                 </div>
               </div>
-              <div class="vinyl-tonearm" id="vinyl-tonearm" aria-hidden="true">
-                <span class="tonearm-pivot"></span>
-                <span class="tonearm-rod"></span>
-                <span class="tonearm-head"></span>
-              </div>
-            </div>
 
-            <div class="np-meta">
-              <span class="np-badge" id="np-status">EN REPRODUCCIÓN</span>
-              <h3 class="np-title" id="np-title">Online</h3>
-              <p class="np-artist" id="np-artist">Aribela</p>
-              <p class="np-note" id="np-note"></p>
-              <div class="sound-wave" id="sound-wave" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <!-- Live Interactive Scrubber + Transport -->
+              <div class="hifi-transport-row">
+                <div class="hifi-scrubber-wrap">
+                  <span class="hifi-time" id="hifi-cur-time">0:00</span>
+                  <button class="hifi-scrubber" id="hifi-scrubber" type="button" aria-label="Mover progreso de canción">
+                    <span class="hifi-scrubber-track">
+                      <span class="hifi-scrubber-fill" id="hifi-progress-fill"></span>
+                    </span>
+                  </button>
+                  <span class="hifi-time" id="hifi-dur-time">0:00</span>
+                </div>
+
+                <div class="player-controls">
+                  <button class="ctrl-btn" id="st-prev-btn" aria-label="Canción anterior">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="19 20 9 12 19 4 19 20" fill="currentColor"></polygon>
+                      <line x1="5" y1="19" x2="5" y2="5"></line>
+                    </svg>
+                  </button>
+
+                  <button class="ctrl-btn main-play" id="st-play-btn" aria-label="Reproducir o pausar">
+                    <svg class="icon-svg icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                      <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                    </svg>
+                    <svg class="icon-svg icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                    </svg>
+                  </button>
+
+                  <button class="ctrl-btn" id="st-next-btn" aria-label="Siguiente canción">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"></polygon>
+                      <line x1="19" y1="5" x2="19" y2="19"></line>
+                    </svg>
+                  </button>
+                </div>
               </div>
+
+              <!-- Live Frosted Lyrics Panel -->
+              <div class="hifi-lyrics-shell">
+                <div class="hifi-lyrics-header">
+                  <span>LETRA EN VIVO</span>
+                  <span class="hl-hint">Toca una línea para ir a esa parte</span>
+                </div>
+                <div class="hifi-lyrics-scroll" id="hifi-lyrics-list" aria-label="Letra de la canción"></div>
+              </div>
+
+              <!-- 3-Track Selector Dock -->
+              <div class="track-selector-list" id="track-selector-list"></div>
             </div>
           </div>
 
-          <div class="player-controls reveal" style="--d: 0.2s">
-            <button class="ctrl-btn" id="st-prev-btn" aria-label="Canción anterior">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="19 20 9 12 19 4 19 20" fill="currentColor"></polygon>
-                <line x1="5" y1="19" x2="5" y2="5"></line>
-              </svg>
-            </button>
-
-            <button class="ctrl-btn main-play" id="st-play-btn" aria-label="Reproducir o pausar">
-              <svg class="icon-svg icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                <polygon points="7 4 20 12 7 20 7 4"></polygon>
-              </svg>
-              <svg class="icon-svg icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-              </svg>
-            </button>
-
-            <button class="ctrl-btn" id="st-next-btn" aria-label="Siguiente canción">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"></polygon>
-                <line x1="19" y1="5" x2="19" y2="19"></line>
-              </svg>
-            </button>
-          </div>
-
-          <div class="track-selector-list reveal" style="--d: 0.26s" id="track-selector-list"></div>
           <p class="yt-fallback-note" id="yt-fallback-note" hidden>
             Abre esta página desde GitHub Pages o un servidor local (HTTP) para escuchar el audio de YouTube.
           </p>
@@ -810,9 +843,9 @@
         <span>Anterior</span>
       </button>
 
-      <div class="block-song-chip" id="block-song-chip" title="Canción de este bloque">
-        <img id="block-chip-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="" />
-        <span id="block-chip-text">Online · Aribela</span>
+      <div class="block-song-chip" id="block-song-chip" title="Sonando ahora">
+        <img id="block-chip-cover" src="https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg" alt="" />
+        <span id="block-chip-text">Hecha Pa' Mí · Grupo Frontera</span>
       </div>
 
       <button class="nav-btn next" id="next-slide-btn" aria-label="Siguiente">
@@ -826,6 +859,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
 </body>
 </html>

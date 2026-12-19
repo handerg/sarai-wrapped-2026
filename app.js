@@ -12,24 +12,64 @@
       title: 'Online',
       artist: 'Aribela',
       cover: 'https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg',
-      blockLabel: 'Bloque I · Inicio y Tus Favoritos',
-      note: 'Presente en mi día incluso a través de una pantalla.'
+      note: 'Presente en mi día incluso a través de una pantalla.',
+      lyrics: [
+        { t: 10, text: 'No quiero otra, otra noche sola' },
+        { t: 16, text: 'Y en repeat la rola que me recuerda a ti' },
+        { t: 22, text: 'A 60 mil millas ahora' },
+        { t: 27, text: 'Online 24 horas, en Discord me amanecí' },
+        { t: 33, text: "24/7 online para ti (pa' ti, pa' ti)" },
+        { t: 40, text: '24/7 online para ti (para ti)' },
+        { t: 54, text: 'Que tú eres mi vato, tú y yo parecemos arte' },
+        { t: 74, text: 'Por ti me voy sin escala hasta Japón' },
+        { t: 92, text: 'No quiero otra, otra noche sola' },
+        { t: 98, text: 'Y en repeat la rola que me recuerda a ti' },
+        { t: 106, text: 'Online 24 horas… 24/7 online para ti' }
+      ]
     },
     {
       id: 'nONFnjR5VFI',
       title: 'WO OH OH',
       artist: 'Omar Courtz & Roa',
       cover: 'https://i.ytimg.com/vi/nONFnjR5VFI/hqdefault.jpg',
-      blockLabel: 'Bloque II · Planes, Cartas y Fotos',
-      note: 'Vibra nocturna directo a nuestras conversaciones.'
+      note: 'Vibra nocturna directo a nuestras conversaciones.',
+      lyrics: [
+        { t: 36, text: 'Si es por mí, no te suelto jamás' },
+        { t: 48, text: 'Te como de almuerzo y de cena, tú eres mi nena' },
+        { t: 56, text: 'El mundo atrás se queda, y nosotros' },
+        { t: 66, text: 'Nadie está mirando, y mientras el mundo está girando, tú y yo' },
+        { t: 96, text: 'Siento que abro el portal cuando de frente te miro a los ojos' },
+        { t: 102, text: "Escribiéndote canciones, siento los podere', Almighty con el pelo rojo" },
+        { t: 109, text: 'Baby, tú me tienes envuelto, oh-oh…' },
+        { t: 113.7, text: 'Una carita de diosa, un ángel mujer' },
+        { t: 118.1, text: "Tú ere' mi nena, mi nena, mi nena" },
+        { t: 123, text: 'Como en el 2000, Baby Rasta — yo Bieber y tú Selena' },
+        { t: 130, text: 'Tú y yo solos, y el mundo no está girando' }
+      ]
     },
     {
       id: 'IbE7peGTpmc',
       title: "Hecha Pa' Mí",
       artist: 'Grupo Frontera',
       cover: 'https://i.ytimg.com/vi/IbE7peGTpmc/hqdefault.jpg',
-      blockLabel: 'Bloque III · Soundtrack, Puzzle y Carta',
-      note: 'Suena y no hay forma de no pensar en ti.'
+      note: 'Suena y no hay forma de no pensar en ti.',
+      lyrics: [
+        { t: 12, text: 'Quiero darle las gracias a tu mamá y a tu papá' },
+        { t: 19, text: 'Por darle la vida al amor de mi vida' },
+        { t: 25, text: 'Obvio que hablo de ti, la que me hace feliz' },
+        { t: 31, text: 'Puede que yo no sea perfecto, pero por ti lo intento' },
+        { t: 38, text: 'De esos ojitos bellos quiero ser el dueño' },
+        { t: 45, text: "Hasta que mi tiempo se acabe, mija voy a cuidarte pa' que nada te pase" },
+        { t: 54, text: "Porque has de saber que yo estoy hecho pa' ti" },
+        { t: 61, text: "Has de saber que tú estás hecha pa' mí, pa' mí, pa' mí" },
+        { t: 68, text: 'Así a la medida, ¿dónde andabas perdida?' },
+        { t: 74, text: 'Al amor y a ti los conocí el mismo día' },
+        { t: 88, text: 'Le doy gracias a Dios porque me mandó lo que tanto pedía' },
+        { t: 104, text: 'Todo de mí te pertenece, al año soy tuyo no más 12 meses' },
+        { t: 112, text: 'Y es que tú me enloqueces' },
+        { t: 130, text: "Porque has de saber que yo estoy hecho pa' ti" },
+        { t: 137, text: "Has de saber que tú estás hecha pa' mí, pa' mí, pa' mí" }
+      ]
     }
   ];
 
@@ -202,11 +242,15 @@
   const totalSlides = slides.length;
   let currentSlide = 0;
 
-  // Music State — random song on entry
+  // Music State — Hecha Pa' Mí plays throughout; WO OH OH triggers on Slide 9
+  const DEFAULT_TRACK_INDEX = 2; // Hecha Pa' Mí — Grupo Frontera
   let ytPlayer = null;
   let ytReady = false;
-  let currentTrackIndex = Math.floor(Math.random() * TRACKS.length);
-  let lastBlockIndex = null;
+  let currentTrackIndex = DEFAULT_TRACK_INDEX;
+  let manualTrackSelected = false;
+  let renderedLyricsTrackIdx = -1;
+  let activeLyricIdx = -1;
+  let hifiRafId = null;
   let isPlaying = false;
   let userPaused = false;
   let pendingPlay = true;
@@ -323,6 +367,12 @@
   const vinylDisc = document.getElementById('vinyl-disc');
   const vinylTonearm = document.getElementById('vinyl-tonearm');
   const soundWave = document.getElementById('sound-wave');
+  const hifiBackdrop = document.getElementById('hifi-backdrop');
+  const hifiScrubber = document.getElementById('hifi-scrubber');
+  const hifiProgressFill = document.getElementById('hifi-progress-fill');
+  const hifiCurTime = document.getElementById('hifi-cur-time');
+  const hifiDurTime = document.getElementById('hifi-dur-time');
+  const hifiLyricsList = document.getElementById('hifi-lyrics-list');
   const npCover = document.getElementById('np-cover');
   const vinylCover = document.getElementById('vinyl-cover');
   const npStatus = document.getElementById('np-status');
@@ -900,6 +950,7 @@
 
   function goToSlide(index, isInitial = false) {
     if (index < 0 || index >= totalSlides) return;
+    const prevSlide = currentSlide;
     currentSlide = index;
 
     slides.forEach((slide, i) => {
@@ -943,26 +994,24 @@
       stopConstellationLoop();
     }
 
-    const blockIdx = SLIDE_TO_BLOCK[currentSlide];
-    const blockTrack = TRACKS[blockIdx];
-    if (blockChipCover && blockChipText && blockTrack) {
-      blockChipCover.src = blockTrack.cover;
-      blockChipText.textContent = `${blockTrack.title} · ${blockTrack.artist}`;
-    }
-
-    if (!isInitial && lastBlockIndex !== null && blockIdx !== lastBlockIndex) {
-      lastBlockIndex = blockIdx;
-      if (!userPaused && currentTrackIndex !== blockIdx && currentSlide !== 9) {
-        playTrack(blockIdx, true);
-      }
-    } else if (lastBlockIndex === null) {
-      lastBlockIndex = blockIdx;
-    }
-
     if (currentSlide === 9) {
       enterWoohohSlide(false);
     } else {
       leaveWoohohSlide();
+      // Return seamlessly to Hecha Pa' Mí when leaving WO OH OH (or leaving Soundtrack if no manual pick)
+      if (!isInitial && !userPaused) {
+        if (prevSlide === 9 && currentSlide !== 10 && !manualTrackSelected && currentTrackIndex !== DEFAULT_TRACK_INDEX) {
+          playTrack(DEFAULT_TRACK_INDEX, true);
+        } else if (prevSlide === 10 && currentSlide !== 9 && !manualTrackSelected && currentTrackIndex !== DEFAULT_TRACK_INDEX) {
+          playTrack(DEFAULT_TRACK_INDEX, true);
+        }
+      }
+    }
+
+    if (currentSlide === 10) {
+      startHiFiSyncLoop();
+    } else {
+      stopHiFiSyncLoop();
     }
 
     if (currentSlide === 12) {
@@ -1026,7 +1075,7 @@
 
   slidesViewport.addEventListener('touchstart', (e) => {
     ignoreSlideSwipe = Boolean(
-      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #constellation-canvas, #ritual-deck, #pack-rip-track, #polaroid-stack, #memory-board, #tree-canvas')
+      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #constellation-canvas, #ritual-deck, #pack-rip-track, #polaroid-stack, #hifi-scrubber, #hifi-lyrics-list, #memory-board, #tree-canvas')
     );
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
@@ -2059,6 +2108,7 @@
         <span class="drawer-item-num">0${idx + 1}</span>
       `;
       dBtn.addEventListener('click', () => {
+        manualTrackSelected = true;
         userPaused = false;
         playTrack(idx, true);
         closeMusicDrawer();
@@ -2069,16 +2119,17 @@
       sBtn.className = `track-row${isCurrent ? ' active' : ''}`;
       sBtn.innerHTML = `
         <div class="track-row-left">
-          <span class="track-idx">0${idx + 1}</span>
           <img class="track-row-cover" src="${track.cover}" alt="${track.title}" />
-          <div>
+          <div style="min-width:0">
             <span class="track-row-name">${track.title}</span>
             <span class="track-row-artist">${track.artist}</span>
           </div>
         </div>
-        <span class="track-row-status">${isCurrent ? (isPlaying ? 'SONANDO' : 'PAUSADA') : 'ESCUCHAR'}</span>
+        <span class="track-row-status">${isCurrent ? (isPlaying ? 'SONANDO' : 'PAUSA') : 'PLAY'}</span>
       `;
       sBtn.addEventListener('click', () => {
+        manualTrackSelected = true;
+        haptic(10);
         if (idx === currentTrackIndex && isPlaying) {
           togglePlay();
         } else {
@@ -2090,14 +2141,126 @@
     });
   }
 
+  function renderHiFiLyrics(force = false) {
+    if (!hifiLyricsList) return;
+    if (!force && renderedLyricsTrackIdx === currentTrackIndex) return;
+    renderedLyricsTrackIdx = currentTrackIndex;
+    activeLyricIdx = -1;
+
+    const track = TRACKS[currentTrackIndex];
+    const lines = track.lyrics || [];
+    hifiLyricsList.innerHTML = '';
+
+    lines.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lyric-line';
+      btn.dataset.idx = String(idx);
+      btn.textContent = item.text;
+      btn.addEventListener('click', () => {
+        manualTrackSelected = true;
+        userPaused = false;
+        haptic(10);
+        playTrack(currentTrackIndex, true, item.t);
+      });
+      hifiLyricsList.appendChild(btn);
+    });
+    hifiLyricsList.scrollTop = 0;
+  }
+
+  function formatShortTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function tickHiFiConsole() {
+    if (currentSlide !== 10) {
+      hifiRafId = null;
+      return;
+    }
+
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function' && typeof ytPlayer.getDuration === 'function') {
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+
+      if (hifiCurTime) hifiCurTime.textContent = formatShortTime(cur);
+      if (hifiDurTime && dur > 0) hifiDurTime.textContent = formatShortTime(dur);
+      if (hifiProgressFill && dur > 0) {
+        hifiProgressFill.style.width = `${Math.min(100, (cur / dur) * 100).toFixed(2)}%`;
+      }
+
+      const lines = TRACKS[currentTrackIndex].lyrics || [];
+      let found = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (cur >= lines[i].t) found = i;
+        else break;
+      }
+
+      if (found !== activeLyricIdx && hifiLyricsList) {
+        activeLyricIdx = found;
+        const els = hifiLyricsList.querySelectorAll('.lyric-line');
+        els.forEach((el, i) => {
+          const isAct = i === activeLyricIdx;
+          el.classList.toggle('active', isAct);
+          if (isAct) {
+            const targetTop = el.offsetTop - hifiLyricsList.clientHeight * 0.38;
+            hifiLyricsList.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+          }
+        });
+      }
+    }
+
+    hifiRafId = requestAnimationFrame(tickHiFiConsole);
+  }
+
+  function startHiFiSyncLoop() {
+    renderHiFiLyrics(false);
+    if (!hifiRafId) hifiRafId = requestAnimationFrame(tickHiFiConsole);
+  }
+
+  function stopHiFiSyncLoop() {
+    if (hifiRafId) {
+      cancelAnimationFrame(hifiRafId);
+      hifiRafId = null;
+    }
+  }
+
+  if (hifiScrubber) {
+    hifiScrubber.addEventListener('click', (e) => {
+      if (!ytReady || !ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+      const dur = ytPlayer.getDuration();
+      if (!dur || dur <= 0) return;
+      const rect = hifiScrubber.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      ytPlayer.seekTo(ratio * dur, true);
+      if (!isPlaying) {
+        userPaused = false;
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+        isPlaying = true;
+        syncMusicUI();
+      }
+      haptic(10);
+    });
+  }
+
   function syncMusicUI() {
     const track = TRACKS[currentTrackIndex];
     pillCover.src = track.cover;
     pillTrackTitle.textContent = track.title;
     pillTrackArtist.textContent = track.artist;
 
+    if (blockChipCover && blockChipText) {
+      blockChipCover.src = track.cover;
+      blockChipText.textContent = `${track.title} · ${track.artist}`;
+    }
+
     npCover.src = track.cover;
     vinylCover.src = track.cover;
+    if (hifiBackdrop) hifiBackdrop.style.backgroundImage = `url('${track.cover}')`;
     npTitle.textContent = track.title;
     npArtist.textContent = track.artist;
     npNote.textContent = track.note;
@@ -2112,6 +2275,7 @@
     document.body.classList.toggle('music-playing', isPlaying);
 
     renderMusicLists();
+    renderHiFiLyrics(false);
   }
 
   function playTrack(idx, autoPlay = true, startSeconds = null) {
@@ -2184,7 +2348,7 @@
   }
 
   pillPlayBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-  pillNextBtn.addEventListener('click', (e) => { e.stopPropagation(); userPaused = false; playTrack(currentTrackIndex + 1, true); });
+  pillNextBtn.addEventListener('click', (e) => { e.stopPropagation(); manualTrackSelected = true; userPaused = false; playTrack(currentTrackIndex + 1, true); });
   pillDrawerBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const willOpen = musicDrawer.hidden;
@@ -2196,8 +2360,8 @@
   });
 
   stPlayBtn.addEventListener('click', togglePlay);
-  stPrevBtn.addEventListener('click', () => { userPaused = false; playTrack(currentTrackIndex - 1, true); });
-  stNextBtn.addEventListener('click', () => { userPaused = false; playTrack(currentTrackIndex + 1, true); });
+  stPrevBtn.addEventListener('click', () => { manualTrackSelected = true; userPaused = false; playTrack(currentTrackIndex - 1, true); });
+  stNextBtn.addEventListener('click', () => { manualTrackSelected = true; userPaused = false; playTrack(currentTrackIndex + 1, true); });
 
   window.onYouTubeIframeAPIReady = () => {
     ytPlayer = new YT.Player('yt-player', {
@@ -2233,7 +2397,11 @@
             isPlaying = false;
             syncMusicUI();
           } else if (event.data === YT.PlayerState.ENDED) {
-            playTrack(currentTrackIndex + 1, true);
+            if (currentSlide === 10 || manualTrackSelected) {
+              playTrack(currentTrackIndex + 1, true);
+            } else {
+              playTrack(DEFAULT_TRACK_INDEX, true);
+            }
           }
         },
         onError: () => {
