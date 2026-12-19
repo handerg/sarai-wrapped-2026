@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Dynamic Multi-Theme Atmosphere + Shooting Stars -->
@@ -445,9 +445,9 @@
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="currentColor" stroke="none">
                 <polygon points="7 4 20 12 7 20 7 4"></polygon>
               </svg>
-              <span>Escuchar WO OH OH</span>
+              <span>Escuchar esa parte</span>
             </button>
-            <span class="micro-hint">Toca cualquiera de las dos fotos para destacarla</span>
+            <span class="micro-hint">Sincronizado con el minuto 1:53 · Toca una foto para destacarla</span>
           </div>
 
           <div class="song-diptych reveal" id="song-diptych" style="--d: 0.14s">
@@ -459,6 +459,17 @@
               <span class="diptych-tag">PELIRROJA</span>
               <img src="img/carro-blanco.jpeg" alt="Sarai en el carro" />
             </button>
+
+            <!-- Superimposed Beat-Synced Kinetic Lyrics Overlay -->
+            <div class="woohoh-lyrics-overlay" id="woohoh-lyrics" aria-hidden="true">
+              <span class="woohoh-prelude" id="woohoh-prelude">Una carita de diosa, un ángel mujer…</span>
+              <div class="woohoh-stack">
+                <span class="w-line w-line-1" id="w-line-1">TÚ ERES</span>
+                <span class="w-line w-line-2" id="w-line-2">mi nena</span>
+                <span class="w-line w-line-3" id="w-line-3">mi nena</span>
+                <span class="w-line w-line-4" id="w-line-4">mi nena</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -663,6 +674,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

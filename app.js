@@ -224,6 +224,7 @@
   let isPlaying = false;
   let userPaused = false;
   let pendingPlay = true;
+  let pendingStartSeconds = null;
   let unlockedAudio = false;
 
   // Interactive sections state
@@ -272,6 +273,12 @@
   const cafeNextBtn = document.getElementById('cafe-next-btn');
   const songDiptych = document.getElementById('song-diptych');
   const playWoohohBtn = document.getElementById('play-woohoh-btn');
+  const woohohLyrics = document.getElementById('woohoh-lyrics');
+  const woohohPrelude = document.getElementById('woohoh-prelude');
+  const wLine1 = document.getElementById('w-line-1');
+  const wLine2 = document.getElementById('w-line-2');
+  const wLine3 = document.getElementById('w-line-3');
+  const wLine4 = document.getElementById('w-line-4');
 
   // Slide 3 collage
   const scrapbookCollage = document.getElementById('scrapbook-collage');
@@ -738,11 +745,17 @@
 
     if (!isInitial && lastBlockIndex !== null && blockIdx !== lastBlockIndex) {
       lastBlockIndex = blockIdx;
-      if (!userPaused && currentTrackIndex !== blockIdx) {
+      if (!userPaused && currentTrackIndex !== blockIdx && currentSlide !== 9) {
         playTrack(blockIdx, true);
       }
     } else if (lastBlockIndex === null) {
       lastBlockIndex = blockIdx;
+    }
+
+    if (currentSlide === 9) {
+      enterWoohohSlide(false);
+    } else {
+      leaveWoohohSlide();
     }
 
     closeMusicDrawer();
@@ -1131,7 +1144,126 @@
     });
   }
 
-  /* Slide 10 — Tu Canción (TikTok WO OH OH + Selfie Diptych) */
+  /* Slide 10 — Tu Canción (TikTok WO OH OH + Selfie Diptych + Synced Kinetic Lyrics) */
+  const WOOHOH_START_SEC = 113.2; // 01:53.2 -> "Una carita de diosa..." into 01:58.1 "Tú ere' mi nena, mi nena, mi nena"
+  let woohohRafId = null;
+  let woohohEnterTs = 0;
+  let woohohFallbackStartTs = null;
+  let woohohFired3 = false;
+  let woohohFired4 = false;
+
+  function resetWoohohLyricsUI() {
+    if (!woohohLyrics) return;
+    woohohLyrics.classList.remove('is-dropping', 'is-settled');
+    if (woohohPrelude) woohohPrelude.classList.remove('show');
+    [wLine1, wLine2, wLine3, wLine4].forEach((el) => {
+      if (el) el.classList.remove('show');
+    });
+    woohohFired3 = false;
+    woohohFired4 = false;
+  }
+
+  function applyWoohohTime(t) {
+    if (!woohohLyrics) return;
+    const showPrelude = t >= 113.4 && t < 117.75;
+    const isDropping = t >= 117.8 && t < 124.4;
+    const isSettled = t >= 124.4;
+
+    if (woohohPrelude) woohohPrelude.classList.toggle('show', showPrelude);
+    woohohLyrics.classList.toggle('is-dropping', isDropping);
+    woohohLyrics.classList.toggle('is-settled', isSettled);
+
+    if (wLine1) wLine1.classList.toggle('show', t >= 117.85);
+    if (wLine2) wLine2.classList.toggle('show', t >= 118.4);
+
+    if (wLine3) {
+      const show3 = t >= 119.2;
+      wLine3.classList.toggle('show', show3);
+      if (show3 && !woohohFired3) {
+        woohohFired3 = true;
+        if (songDiptych) {
+          const r = songDiptych.getBoundingClientRect();
+          burstSparks(r.left + r.width * 0.52, r.top + r.height * 0.5, 22);
+        }
+      }
+    }
+
+    if (wLine4) {
+      const show4 = t >= 120.0;
+      wLine4.classList.toggle('show', show4);
+      if (show4 && !woohohFired4) {
+        woohohFired4 = true;
+        if (songDiptych) {
+          const r = songDiptych.getBoundingClientRect();
+          burstSparks(r.left + r.width * 0.5, r.top + r.height * 0.55, 28);
+          fireConfetti(r.left + r.width * 0.5, r.top + r.height * 0.45, 42);
+        }
+      }
+    }
+  }
+
+  function tickWoohohLyrics(now) {
+    if (currentSlide !== 9) {
+      woohohRafId = null;
+      return;
+    }
+
+    let syncedTime = null;
+    if (
+      ytReady &&
+      ytPlayer &&
+      currentTrackIndex === 1 &&
+      typeof ytPlayer.getPlayerState === 'function' &&
+      typeof ytPlayer.getCurrentTime === 'function' &&
+      ytPlayer.getPlayerState() === YT.PlayerState.PLAYING
+    ) {
+      const ytTime = ytPlayer.getCurrentTime();
+      if (ytTime >= 112.0 && ytTime <= 135.0) {
+        syncedTime = ytTime;
+        woohohFallbackStartTs = null;
+      }
+    }
+
+    if (syncedTime === null) {
+      // If user paused or YouTube hasn't started after 2.4s, run smooth visual fallback clock
+      const waitElapsed = now - woohohEnterTs;
+      if (userPaused || !ytReady || waitElapsed > 2400) {
+        if (woohohFallbackStartTs === null) woohohFallbackStartTs = now;
+        const fallbackElapsedSec = (now - woohohFallbackStartTs) / 1000;
+        const startOffset = (userPaused || !ytReady) ? 115.4 : 113.4;
+        syncedTime = startOffset + fallbackElapsedSec;
+      }
+    }
+
+    if (syncedTime !== null) {
+      applyWoohohTime(syncedTime);
+    }
+
+    woohohRafId = requestAnimationFrame(tickWoohohLyrics);
+  }
+
+  function enterWoohohSlide(forcePlay = false) {
+    if (woohohRafId) cancelAnimationFrame(woohohRafId);
+    resetWoohohLyricsUI();
+    woohohEnterTs = performance.now();
+    woohohFallbackStartTs = null;
+
+    if (forcePlay || !userPaused) {
+      userPaused = false;
+      playTrack(1, true, WOOHOH_START_SEC);
+    }
+
+    woohohRafId = requestAnimationFrame(tickWoohohLyrics);
+  }
+
+  function leaveWoohohSlide() {
+    if (woohohRafId) {
+      cancelAnimationFrame(woohohRafId);
+      woohohRafId = null;
+    }
+    resetWoohohLyricsUI();
+  }
+
   if (songDiptych) {
     const cards = Array.from(songDiptych.querySelectorAll('.diptych-card'));
     cards.forEach((card) => {
@@ -1145,10 +1277,8 @@
 
   if (playWoohohBtn) {
     playWoohohBtn.addEventListener('click', () => {
-      userPaused = false;
-      playTrack(1, true);
+      enterWoohohSlide(true);
       const r = playWoohohBtn.getBoundingClientRect();
-      fireConfetti(r.left + r.width / 2, r.top, 60);
       burstSparks(r.left + r.width / 2, r.top + r.height / 2, 22);
     });
   }
@@ -1523,22 +1653,32 @@
     renderMusicLists();
   }
 
-  function playTrack(idx, autoPlay = true) {
-    currentTrackIndex = (idx + TRACKS.length) % TRACKS.length;
+  function playTrack(idx, autoPlay = true, startSeconds = null) {
+    const targetIdx = (idx + TRACKS.length) % TRACKS.length;
+    const wasSameTrack = targetIdx === currentTrackIndex;
+    currentTrackIndex = targetIdx;
     const track = TRACKS[currentTrackIndex];
 
     if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
       if (autoPlay) {
         ytPlayer.unMute();
-        ytPlayer.loadVideoById(track.id);
+        if (wasSameTrack && startSeconds !== null && typeof ytPlayer.seekTo === 'function') {
+          ytPlayer.seekTo(startSeconds, true);
+        } else if (startSeconds !== null) {
+          ytPlayer.loadVideoById({ videoId: track.id, startSeconds });
+        } else {
+          ytPlayer.loadVideoById(track.id);
+        }
         ytPlayer.playVideo();
         isPlaying = true;
       } else {
         ytPlayer.cueVideoById(track.id);
         isPlaying = false;
       }
+      pendingStartSeconds = null;
     } else if (autoPlay) {
       pendingPlay = true;
+      pendingStartSeconds = startSeconds;
     }
 
     syncMusicUI();
@@ -1615,7 +1755,12 @@
           ytReady = true;
           if (pendingPlay && !userPaused) {
             pendingPlay = false;
+            const startAt = pendingStartSeconds;
+            pendingStartSeconds = null;
             ytPlayer.unMute();
+            if (startAt !== null) {
+              ytPlayer.loadVideoById({ videoId: TRACKS[currentTrackIndex].id, startSeconds: startAt });
+            }
             ytPlayer.playVideo();
           }
         },
