@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <!-- Dynamic Multi-Theme Atmosphere + Shooting Stars -->
@@ -54,7 +54,7 @@
         <div class="brand-tag">
           <span class="brand-pulse"></span>
           <span class="brand-text">SARAI // 26</span>
-          <span class="slide-counter" id="slide-counter">01/11</span>
+          <span class="slide-counter" id="slide-counter">01/13</span>
         </div>
 
         <!-- Persistent Music Controller -->
@@ -275,12 +275,49 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 5: COLLAGE — COSAS QUE APRENDÍ QUE TE GUSTAN
+           SLIDE 5: UN CAFÉ CONTIGO (4 FOTOS VOLTEABLES CON MENSAJES DETRÁS)
            ========================================================= -->
       <section class="slide" data-slide="4">
+        <div class="slide-inner cafe-layout">
+          <div class="cafe-copy-side reveal">
+            <span class="kicker-line">04 // UN CAFÉ CONTIGO</span>
+            <h2 class="bold-heading">
+              Un café y <em>ganas de verte</em>
+            </h2>
+            <p class="hito-text">
+              Cuando me escribiste para hacer algo juntos. Toca cada foto para voltearla y leer lo que guardé detrás, o deslízala para pasar a la siguiente.
+            </p>
+            <div class="cafe-deck-bar">
+              <div class="polaroid-dots" id="cafe-dots"></div>
+              <div class="cafe-btn-group">
+                <button class="deck-pill-btn" id="cafe-flip-btn" aria-label="Voltear foto">
+                  <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                  <span>Voltear</span>
+                </button>
+                <button class="tactile-mini-btn" id="cafe-next-btn">
+                  <span>Siguiente</span>
+                  <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cafe-deck-side reveal" style="--d: 0.14s">
+            <div class="cafe-stack" id="cafe-stack" aria-label="Fotos del café volteables y arrastrables"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6: COLLAGE — COSAS QUE APRENDÍ QUE TE GUSTAN
+           ========================================================= -->
+      <section class="slide" data-slide="5">
         <div class="slide-inner collage-layout">
           <div class="collage-head reveal">
-            <span class="kicker-line">04 // TUS FAVORITOS</span>
+            <span class="kicker-line">05 // TUS FAVORITOS</span>
             <h2 class="bold-heading">
               Cosas que aprendí <em>que te gustan</em>
             </h2>
@@ -296,11 +333,11 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 6: NUESTROS PLANES — MAZO DE TARJETAS DESLIZABLES
+           SLIDE 7: NUESTROS PLANES — MAZO DE TARJETAS DESLIZABLES
            ========================================================= -->
-      <section class="slide" data-slide="5">
+      <section class="slide" data-slide="6">
         <div class="slide-inner deck-layout">
-          <span class="kicker-line reveal">05 // LO QUE HACÍAMOS</span>
+          <span class="kicker-line reveal">06 // LO QUE HACÍAMOS</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Nuestros planes <em>de noche</em>
           </h2>
@@ -322,11 +359,11 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 7: PAQUETE COLECCIONABLE — TOP 4 QUE ME ENCANTAN DE TI
+           SLIDE 8: PAQUETE COLECCIONABLE — TOP 4 QUE ME ENCANTAN DE TI
            ========================================================= -->
-      <section class="slide" data-slide="6">
+      <section class="slide" data-slide="7">
         <div class="slide-inner pack-layout">
-          <span class="kicker-line reveal">06 // SOBRE COLECCIONABLE</span>
+          <span class="kicker-line reveal">07 // SOBRE COLECCIONABLE</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Top 4 cosas que <em>me encantan de ti</em>
           </h2>
@@ -368,11 +405,11 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 8: TOP 3 FOTOS — PILA DE POLAROIDS ARRASTRABLES
+           SLIDE 9: TOP 3 FOTOS — PILA DE POLAROIDS ARRASTRABLES
            ========================================================= -->
-      <section class="slide" data-slide="7">
+      <section class="slide" data-slide="8">
         <div class="slide-inner polaroid-layout">
-          <span class="kicker-line reveal">07 // GALERÍA</span>
+          <span class="kicker-line reveal">08 // GALERÍA</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Top 3 fotos que <em>más me gustan</em>
           </h2>
@@ -392,11 +429,46 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 9: SOUNDTRACK — 3 CANCIONES CON PORTADAS
+           SLIDE 10: TU CANCIÓN — TIKTOK WO OH OH + CARRO PANTALÓN BLANCO
            ========================================================= -->
-      <section class="slide" data-slide="8">
+      <section class="slide" data-slide="9">
+        <div class="slide-inner song-story-layout">
+          <div class="song-story-copy reveal">
+            <span class="kicker-line">09 // TU CANCIÓN</span>
+            <h2 class="bold-heading">
+              De aquí nace <em>WO OH OH</em>
+            </h2>
+            <p class="hito-text">
+              De aquí es que asocio esta canción contigo… y cada vez que la oigo pienso en ese pelirrojo que me enamora.
+            </p>
+            <button class="tactile-push-btn" id="play-woohoh-btn">
+              <svg class="icon-svg sm" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+              <span>Escuchar WO OH OH</span>
+            </button>
+            <span class="micro-hint">Toca cualquiera de las dos fotos para destacarla</span>
+          </div>
+
+          <div class="song-diptych reveal" id="song-diptych" style="--d: 0.14s">
+            <button class="diptych-card diptych-tiktok" type="button" aria-label="Destacar captura de TikTok">
+              <span class="diptych-tag">TIKTOK // WO OH OH</span>
+              <img src="img/tiktok-woohoh.jpeg" alt="TikTok compartido por Sarai con WO OH OH" />
+            </button>
+            <button class="diptych-card diptych-selfie is-front" type="button" aria-label="Destacar foto de Sarai">
+              <span class="diptych-tag">PELIRROJA</span>
+              <img src="img/carro-blanco.jpeg" alt="Sarai en el carro" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 11: SOUNDTRACK — 3 CANCIONES CON PORTADAS
+           ========================================================= -->
+      <section class="slide" data-slide="10">
         <div class="slide-inner soundtrack-stage">
-          <span class="kicker-line reveal">08 // SOUNDTRACK</span>
+          <span class="kicker-line reveal">10 // SOUNDTRACK</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Tres canciones con <em>tu nombre</em>
           </h2>
@@ -456,11 +528,11 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 10: PUZZLE VISUAL (3x3)
+           SLIDE 12: PUZZLE VISUAL (3x3)
            ========================================================= -->
-      <section class="slide" data-slide="9">
+      <section class="slide" data-slide="11">
         <div class="slide-inner puzzle-layout">
-          <span class="kicker-line reveal">09 // PUZZLE</span>
+          <span class="kicker-line reveal">11 // PUZZLE</span>
           <h2 class="bold-heading reveal" style="--d: 0.06s">
             Intercambia piezas <em>hasta armarla</em>
           </h2>
@@ -487,11 +559,11 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 11: LA CARTA SECRETA ("TÓCAME" 12 TOQUES) + FUEGOS ARTIFICIALES
+           SLIDE 13: LA CARTA SECRETA ("TÓCAME" 12 TOQUES) + FUEGOS ARTIFICIALES
            ========================================================= -->
-      <section class="slide" data-slide="10">
+      <section class="slide" data-slide="12">
         <div class="slide-inner letter-slide-inner">
-          <span class="kicker-line reveal">10 // PARA TI</span>
+          <span class="kicker-line reveal">12 // PARA TI</span>
 
           <div class="envelope-stage reveal" id="envelope-stage" style="--d: 0.1s">
             <h2 class="bold-heading center-text">
@@ -591,6 +663,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

@@ -33,14 +33,53 @@
     }
   ];
 
-  // 11 slides mapped cleanly to the 3 songs
-  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2];
+  // 13 slides mapped cleanly to the 3 songs
+  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2];
 
   const PATIO_PHOTOS = [
     'img/patio-fachada.jpeg',
     'img/patio-pollo.jpeg',
     'img/patio-mesa.jpeg',
     'img/patio-noches.jpeg'
+  ];
+
+  const CAFE_MEMORIES = [
+    {
+      src: 'img/cafe-mensajes.jpeg',
+      stamp: '01 / 04',
+      tag: 'LA INVITACIÓN',
+      title: 'Tu iniciativa',
+      text: 'No me esperaba para nada que tomaras la iniciativa conmigo. Te lo agradezco de verdad, porque me gustó la idea de sentir que piensas en mí.',
+      isChat: true,
+      pos: 'center center'
+    },
+    {
+      src: 'img/cafe-marron.jpeg',
+      stamp: '02 / 04',
+      tag: 'CUANDO TE VI',
+      title: 'Me derretí',
+      text: 'No sabes las ganas que tenía de verte. Cuando te busqué con la mirada y te vi me derretí en serio… no sé qué causas en mí que me tienes tragado de usted.',
+      isChat: false,
+      pos: 'center 20%'
+    },
+    {
+      src: 'img/cafe-tazas.jpeg',
+      stamp: '03 / 04',
+      tag: 'LOS CAFÉS',
+      title: 'El famoso cilantro',
+      text: 'A mí me hicieron un dibujo de un cilantro, ¿qué les pasa vale? pipipi jsjsjsj.',
+      isChat: false,
+      pos: 'center 56%'
+    },
+    {
+      src: 'img/cafe-carro.jpeg',
+      stamp: '04 / 04',
+      tag: 'EN EL CARRO',
+      title: 'Contigo',
+      text: 'No sabes las ganas que tenía de verte y compartir ese rato contigo; ese café y el camino en el carro fueron lo mejor de mi día.',
+      isChat: false,
+      pos: 'center 42%'
+    }
   ];
 
   const COLLAGE_ITEMS = [
@@ -189,6 +228,7 @@
 
   // Interactive sections state
   let patioIndex = 0;
+  let cafeIndex = 0;
   let ritualIndex = 0;
   let polaroidIndex = 0;
   let packOpened = false;
@@ -219,13 +259,19 @@
   const unlockLabel = document.getElementById('unlock-label');
   const unlockKnob = document.getElementById('unlock-knob');
 
-  // Slide 2 origin, Slide 3 El Patio swipe deck & Slide 4 Nov Te quiero
+  // Slide 2 origin, Slide 3 El Patio swipe deck, Slide 4 Nov Te quiero, Slide 5 Café flip deck & Slide 10 WO OH OH
   const originShot = document.getElementById('origin-shot');
   const originSparkBtn = document.getElementById('origin-spark-btn');
   const patioStack = document.getElementById('patio-stack');
   const patioDots = document.getElementById('patio-dots');
   const patioNextBtn = document.getElementById('patio-next-btn');
   const teQuieroCard = document.getElementById('tequiero-milestone');
+  const cafeStack = document.getElementById('cafe-stack');
+  const cafeDots = document.getElementById('cafe-dots');
+  const cafeFlipBtn = document.getElementById('cafe-flip-btn');
+  const cafeNextBtn = document.getElementById('cafe-next-btn');
+  const songDiptych = document.getElementById('song-diptych');
+  const playWoohohBtn = document.getElementById('play-woohoh-btn');
 
   // Slide 3 collage
   const scrapbookCollage = document.getElementById('scrapbook-collage');
@@ -753,7 +799,7 @@
 
   slidesViewport.addEventListener('touchstart', (e) => {
     ignoreSlideSwipe = Boolean(
-      e.target.closest('#slide-unlock, #patio-stack, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
+      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
     );
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
@@ -923,6 +969,187 @@
         e.preventDefault();
         popTeQuiero();
       }
+    });
+  }
+
+  /* Slide 5 — Un Café Contigo: 3D Flippable + Swipeable 4-Photo Deck */
+  function attachSwipeOrFlipPhysics(el, onFlip, onDismiss) {
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let currX = 0;
+    let currY = 0;
+
+    el.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      currX = 0;
+      currY = 0;
+      el.classList.add('dragging');
+      el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 10) moved = true;
+      if (!moved) return;
+      currX = dx;
+      currY = dy * 0.35;
+      el.style.transform = `translate(${currX}px, ${currY}px) rotate(${currX * 0.055}deg)`;
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      el.classList.remove('dragging');
+
+      if (!moved) {
+        onFlip();
+        return;
+      }
+
+      if (Math.abs(currX) > 78) {
+        const dir = currX > 0 ? 1 : -1;
+        el.style.transition = 'transform 0.32s ease-out, opacity 0.32s ease-out';
+        el.style.transform = `translate(${dir * 420}px, ${currY - 20}px) rotate(${dir * 22}deg)`;
+        el.style.opacity = '0';
+        setTimeout(() => onDismiss(dir), 220);
+      } else {
+        el.style.transition = 'transform 0.4s var(--ease-spring)';
+        el.style.transform = 'translateY(0px) scale(1) rotate(-1.2deg)';
+      }
+    };
+
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+  }
+
+  function renderCafeStack() {
+    if (!cafeStack) return;
+    cafeStack.innerHTML = '';
+    const total = CAFE_MEMORIES.length;
+
+    for (let offset = total - 1; offset >= 0; offset--) {
+      const idx = (cafeIndex + offset) % total;
+      const item = CAFE_MEMORIES[idx];
+      const card = document.createElement('article');
+      card.className = 'cafe-card';
+      if (offset === 0) card.dataset.top = 'true';
+
+      const scale = 1 - offset * 0.048;
+      const ty = offset * 10;
+      const rot = offset === 0 ? -1.2 : (offset % 2 === 1 ? 3.2 : -3.4);
+      card.style.transform = `translateY(${ty}px) scale(${scale}) rotate(${rot}deg)`;
+      card.style.zIndex = String(total - offset);
+
+      card.innerHTML = `
+        <div class="cafe-card-inner">
+          <div class="cafe-face cafe-front">
+            <div class="cafe-img-wrap${item.isChat ? ' is-chat' : ''}">
+              <img src="${item.src}" alt="${item.title}" style="object-position: ${item.pos}" />
+              <span class="cafe-stamp">${item.stamp}</span>
+              <span class="cafe-flip-hint">
+                <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Leer detrás</span>
+              </span>
+            </div>
+          </div>
+          <div class="cafe-face cafe-back">
+            <div class="cafe-back-top">
+              <span>${item.stamp}</span>
+              <span>${item.tag}</span>
+            </div>
+            <div class="cafe-back-center">
+              <h3 class="cafe-back-title">${item.title}</h3>
+              <p class="cafe-back-text">${item.text}</p>
+            </div>
+            <div class="cafe-back-foot">
+              <span>Toca para ver la foto</span>
+              <span>Desliza</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (offset === 0) {
+        attachSwipeOrFlipPhysics(
+          card,
+          () => {
+            const nowFlipped = !card.classList.contains('flipped');
+            card.classList.toggle('flipped', nowFlipped);
+            const r = card.getBoundingClientRect();
+            burstSparks(r.left + r.width / 2, r.top + r.height / 2, 18);
+          },
+          (dir) => {
+            cafeIndex = (cafeIndex + (dir > 0 ? 1 : -1) + total) % total;
+            renderCafeStack();
+          }
+        );
+      }
+
+      cafeStack.appendChild(card);
+    }
+
+    if (cafeDots) {
+      cafeDots.innerHTML = '';
+      CAFE_MEMORIES.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `p-dot${idx === cafeIndex ? ' active' : ''}`;
+        dot.setAttribute('aria-label', `Ver foto del café ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          cafeIndex = idx;
+          renderCafeStack();
+        });
+        cafeDots.appendChild(dot);
+      });
+    }
+  }
+
+  if (cafeFlipBtn) {
+    cafeFlipBtn.addEventListener('click', () => {
+      if (!cafeStack) return;
+      const topCard = cafeStack.querySelector('.cafe-card[data-top="true"]');
+      if (!topCard) return;
+      topCard.classList.toggle('flipped');
+      const r = topCard.getBoundingClientRect();
+      burstSparks(r.left + r.width / 2, r.top + r.height / 2, 18);
+    });
+  }
+
+  if (cafeNextBtn) {
+    cafeNextBtn.addEventListener('click', () => {
+      cafeIndex = (cafeIndex + 1) % CAFE_MEMORIES.length;
+      renderCafeStack();
+    });
+  }
+
+  /* Slide 10 — Tu Canción (TikTok WO OH OH + Selfie Diptych) */
+  if (songDiptych) {
+    const cards = Array.from(songDiptych.querySelectorAll('.diptych-card'));
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((c) => c.classList.toggle('is-front', c === card));
+        const r = card.getBoundingClientRect();
+        burstSparks(r.left + r.width / 2, r.top + r.height / 2, 16);
+      });
+    });
+  }
+
+  if (playWoohohBtn) {
+    playWoohohBtn.addEventListener('click', () => {
+      userPaused = false;
+      playTrack(1, true);
+      const r = playWoohohBtn.getBoundingClientRect();
+      fireConfetti(r.left + r.width / 2, r.top, 60);
+      burstSparks(r.left + r.width / 2, r.top + r.height / 2, 22);
     });
   }
 
@@ -2252,6 +2479,7 @@
   goToSlide(0, true);
   syncMusicUI();
   renderPatioStack();
+  renderCafeStack();
   renderCollage();
   renderRitualDeck();
   renderCollectibleCards();

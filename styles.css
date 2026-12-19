@@ -161,6 +161,10 @@ img {
 .ambient-bg[data-theme="9"] .ribbon-2 { background: radial-gradient(circle, rgba(128, 44, 32, 0.45), transparent 68%); }
 .ambient-bg[data-theme="10"] .ribbon-1 { background: radial-gradient(circle, rgba(180, 28, 54, 0.56), transparent 68%); }
 .ambient-bg[data-theme="10"] .ribbon-3 { background: radial-gradient(circle, rgba(223, 193, 154, 0.28), transparent 68%); }
+.ambient-bg[data-theme="11"] .ribbon-1 { background: radial-gradient(circle, rgba(154, 24, 48, 0.54), transparent 68%); }
+.ambient-bg[data-theme="11"] .ribbon-2 { background: radial-gradient(circle, rgba(110, 32, 30, 0.46), transparent 68%); }
+.ambient-bg[data-theme="12"] .ribbon-1 { background: radial-gradient(circle, rgba(184, 26, 54, 0.58), transparent 68%); }
+.ambient-bg[data-theme="12"] .ribbon-3 { background: radial-gradient(circle, rgba(223, 193, 154, 0.3), transparent 68%); }
 
 #cosmos-canvas {
   position: absolute;
@@ -1216,6 +1220,377 @@ img {
   font-size: 13px;
   color: var(--ivory-soft);
   line-height: 1.45;
+}
+
+/* ==========================================================================
+   SLIDE 5: UN CAFÉ CONTIGO — 3D FLIPPABLE & SWIPEABLE PHOTO DECK
+   ========================================================================== */
+.cafe-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.cafe-copy-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cafe-deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.cafe-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-muted);
+  background: rgba(223, 193, 154, 0.1);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.14s ease, border-color 0.2s ease;
+}
+
+.deck-pill-btn:hover {
+  background: rgba(223, 193, 154, 0.18);
+  border-color: var(--gold);
+}
+
+.deck-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.cafe-deck-side {
+  display: flex;
+  justify-content: center;
+}
+
+.cafe-stack {
+  position: relative;
+  width: 282px;
+  height: 344px;
+  perspective: 1200px;
+}
+
+.cafe-card {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.45s var(--ease-out), opacity 0.4s ease;
+  will-change: transform;
+}
+
+.cafe-card.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.cafe-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s var(--ease-spring);
+}
+
+.cafe-card.flipped .cafe-card-inner {
+  transform: rotateY(180deg);
+}
+
+.cafe-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.74);
+}
+
+.cafe-front {
+  padding: 9px;
+  background: #170d11;
+  border: 1px solid rgba(223, 193, 154, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.cafe-img-wrap {
+  position: relative;
+  flex: 1;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #0b0608;
+}
+
+.cafe-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cafe-img-wrap.is-chat {
+  background: radial-gradient(circle at 50% 45%, #231119 0%, #0d070a 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.cafe-img-wrap.is-chat img {
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+
+.cafe-stamp {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(8, 5, 7, 0.84);
+  border: 1px solid var(--gold-muted);
+  color: var(--gold);
+}
+
+.cafe-flip-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(8, 5, 7, 0.86);
+  border: 1px solid var(--line-crimson);
+  color: var(--ivory);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cafe-back {
+  transform: rotateY(180deg);
+  padding: 24px 22px;
+  background: linear-gradient(155deg, #2a0f18 0%, #11070a 100%);
+  border: 1.5px solid var(--gold-muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.cafe-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cafe-back-center {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: auto 0;
+  padding: 12px 0;
+}
+
+.cafe-back-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--crimson-bright);
+}
+
+.cafe-back-text {
+  font-size: 14.2px;
+  line-height: 1.62;
+  color: var(--ivory);
+}
+
+.cafe-back-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 12px;
+  border-top: 1px dashed rgba(248, 242, 236, 0.15);
+}
+
+.cafe-back-foot span:last-child {
+  color: var(--gold);
+}
+
+@media (min-width: 620px) {
+  .cafe-layout {
+    grid-template-columns: 1fr 296px;
+    gap: 28px;
+  }
+
+  .cafe-stack {
+    width: 296px;
+    height: 360px;
+  }
+}
+
+/* ==========================================================================
+   SLIDE 10: TU CANCIÓN — TIKTOK WO OH OH + CARRO PANTALÓN BLANCO
+   ========================================================================== */
+.song-story-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.song-story-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.song-diptych {
+  position: relative;
+  width: 100%;
+  max-width: 344px;
+  height: 334px;
+  margin: 0 auto;
+}
+
+.diptych-card {
+  position: absolute;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 6px;
+  background: #170d11;
+  border: 1.5px solid rgba(223, 193, 154, 0.34);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.74);
+  cursor: pointer;
+  transition: transform 0.45s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease, z-index 0s;
+}
+
+.diptych-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+
+.diptych-tiktok {
+  left: 4px;
+  top: 6px;
+  width: 176px;
+  height: 306px;
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+
+.diptych-tiktok img {
+  object-position: center center;
+}
+
+.diptych-selfie {
+  right: 4px;
+  bottom: 4px;
+  width: 204px;
+  height: 250px;
+  transform: rotate(3.6deg);
+  z-index: 3;
+}
+
+.diptych-selfie img {
+  object-position: center 22%;
+}
+
+.diptych-card.is-front {
+  z-index: 5;
+  border-color: var(--gold);
+  box-shadow: 0 30px 62px rgba(158, 27, 50, 0.44), 0 0 0 1px rgba(223, 193, 154, 0.45);
+}
+
+.diptych-tiktok.is-front {
+  transform: rotate(-1.5deg) scale(1.04);
+}
+
+.diptych-selfie.is-front {
+  transform: rotate(1.4deg) scale(1.04);
+}
+
+.diptych-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: rgba(8, 5, 7, 0.85);
+  border: 1px solid var(--line-crimson);
+  color: var(--gold);
+  pointer-events: none;
+}
+
+@media (min-width: 620px) {
+  .song-story-layout {
+    grid-template-columns: 1fr 354px;
+    gap: 28px;
+  }
+
+  .song-diptych {
+    max-width: 354px;
+    height: 358px;
+  }
+
+  .diptych-tiktok {
+    width: 188px;
+    height: 326px;
+  }
+
+  .diptych-selfie {
+    width: 214px;
+    height: 266px;
+  }
 }
 
 /* ==========================================================================
