@@ -273,16 +273,51 @@ body.music-playing .ribbon-1 {
 @keyframes spinSlow { to { transform: rotate(360deg); } }
 @keyframes drawRing { to { stroke-dashoffset: 0; } }
 
-.intro-monogram {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 56px;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold), #c29958);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  line-height: 1;
+.intro-s-glow {
+  fill: none;
+  stroke: rgba(236, 208, 149, 0.45);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: blur(4px);
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: drawIntroS 1.45s cubic-bezier(0.45, 0, 0.2, 1) 0.2s forwards;
+}
+
+.intro-s-stroke {
+  fill: none;
+  stroke: url(#introSGold);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: drawIntroS 1.45s cubic-bezier(0.45, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes drawIntroS {
+  to { stroke-dashoffset: 0; }
+}
+
+.intro-s-dot {
+  fill: #fff6dc;
+  opacity: 0;
+  transform-origin: center;
+}
+
+.intro-s-dot.top {
+  animation: dotPop 0.4s ease 0.22s forwards;
+}
+
+.intro-s-dot.bot {
+  animation: dotPop 0.45s ease 1.55s forwards;
+}
+
+@keyframes dotPop {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 0.92; transform: scale(1); }
 }
 
 .intro-hairline {

@@ -139,12 +139,40 @@
     }
   ];
 
+  // Sampled calligraphic S curve in normalized [-0.5..0.5] square space (preserves exact S proportions on every screen)
+  const S_BEZIER_SEGS = [
+    [[0.26, -0.34], [0.22, -0.46], [0.08, -0.49], [-0.05, -0.46]],
+    [[-0.05, -0.46], [-0.22, -0.42], [-0.29, -0.30], [-0.27, -0.17]],
+    [[-0.27, -0.17], [-0.25, -0.06], [-0.14, -0.02], [0.0, 0.0]],
+    [[0.0, 0.0], [0.16, 0.03], [0.29, 0.09], [0.28, 0.22]],
+    [[0.28, 0.22], [0.27, 0.37], [0.13, 0.47], [-0.04, 0.46]],
+    [[-0.04, 0.46], [-0.18, 0.45], [-0.27, 0.38], [-0.28, 0.28]]
+  ];
+
+  function buildSCurveSamples(stepsPerSeg = 22) {
+    const pts = [];
+    S_BEZIER_SEGS.forEach((seg, sIdx) => {
+      const [p0, p1, p2, p3] = seg;
+      const startI = sIdx === 0 ? 0 : 1;
+      for (let i = startI; i <= stepsPerSeg; i++) {
+        const t = i / stepsPerSeg;
+        const mt = 1 - t;
+        const x = mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0];
+        const y = mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1];
+        pts.push({ x, y });
+      }
+    });
+    return pts;
+  }
+
+  const S_CURVE_PTS = buildSCurveSamples(22);
+
   const CONSTELLATION_STARS = [
-    { x: 0.72, y: 0.22, date: '29 DE AGOSTO', text: 'El día en que un simple "Hola ;)" cambió por completo mi año.' },
-    { x: 0.28, y: 0.30, date: '29 DE OCTUBRE · EL PATIO', text: 'Los nervios más bonitos que he sentido antes de una salida.' },
-    { x: 0.50, y: 0.50, date: '12 DE NOVIEMBRE · 10:28 PM', text: 'La noche en que ya no me pude guardar el primer "Te quiero".' },
-    { x: 0.73, y: 0.70, date: 'UN CAFÉ CONTIGO', text: 'El día que tomaste la iniciativa y me dejaste sin palabras.' },
-    { x: 0.27, y: 0.80, date: 'NAVIDAD 2026', text: 'Cinco puntos en el año. Todos terminan llevando tu nombre.' }
+    { frac: 0.02, date: '29 DE AGOSTO', text: 'El día en que un simple "Hola ;)" cambió por completo mi año.' },
+    { frac: 0.28, date: '29 DE OCTUBRE · EL PATIO', text: 'Los nervios más bonitos que he sentido antes de una salida.' },
+    { frac: 0.50, date: '12 DE NOVIEMBRE · 10:28 PM', text: 'La noche en que ya no me pude guardar el primer "Te quiero".' },
+    { frac: 0.72, date: 'UN CAFÉ CONTIGO', text: 'El día que tomaste la iniciativa y me dejaste sin palabras.' },
+    { frac: 0.98, date: 'NAVIDAD 2026', text: 'Cinco estrellas en el año. Todas forman tu inicial.' }
   ];
 
   const PLANS = [
@@ -548,7 +576,7 @@
       }, 1050);
     }
 
-    const autoTimer = setTimeout(openCurtain, 2900);
+    const autoTimer = setTimeout(openCurtain, 3250);
 
     if (introSkipBtn) {
       introSkipBtn.addEventListener('click', (e) => {
@@ -1571,14 +1599,28 @@
   }
 
   /* ========================================================================
-     6. SLIDE 6 — NUESTRA CONSTELACIÓN (CIELO INTERACTIVO DE 5 ESTRELLAS)
+     6. SLIDE 6 — NUESTRA CONSTELACIÓN (CURVA CALIGRÁFICA "S" INTERACTIVA)
      ======================================================================== */
   let constConnected = 0;
+  let constDrawFrac = 0;
   let constRafId = null;
   let constBgStars = [];
   let constAutoTimer = null;
   let constW = 500;
   let constH = 290;
+
+  function getConstPoint(normPt) {
+    const size = Math.min(constW * 0.78, constH * 0.84);
+    return {
+      x: constW * 0.5 + normPt.x * size,
+      y: constH * 0.5 + normPt.y * size
+    };
+  }
+
+  function getStarCurvePos(frac) {
+    const idx = Math.min(S_CURVE_PTS.length - 1, Math.max(0, Math.round(frac * (S_CURVE_PTS.length - 1))));
+    return getConstPoint(S_CURVE_PTS[idx]);
+  }
 
   function updateConstellationUI() {
     const total = CONSTELLATION_STARS.length;
@@ -1589,7 +1631,7 @@
     }
     if (constConnected === 0) {
       if (constDateEl) constDateEl.textContent = 'TOCA LA ESTRELLA DORADA';
-      if (constNoteEl) constNoteEl.textContent = 'Conecta las cinco estrellas del año para trazar tu constelación.';
+      if (constNoteEl) constNoteEl.textContent = 'Conecta las cinco estrellas del año para trazar tu inicial.';
     } else {
       const item = CONSTELLATION_STARS[constConnected - 1];
       if (constDateEl) constDateEl.textContent = item.date;
@@ -1610,7 +1652,8 @@
       if (constellationCanvas) {
         const r = constellationCanvas.getBoundingClientRect();
         const st = CONSTELLATION_STARS[constConnected - 1];
-        burstSparks(r.left + st.x * r.width, r.top + st.y * r.height, constConnected === total ? 34 : 18);
+        const pt = getStarCurvePos(st.frac);
+        burstSparks(r.left + (pt.x / constW) * r.width, r.top + (pt.y / constH) * r.height, constConnected === total ? 34 : 18);
         if (constConnected === total) {
           fireConfetti(r.left + r.width * 0.5, r.top + r.height * 0.45, 72);
           if (typeof spawnShootingStar === 'function') {
@@ -1661,16 +1704,19 @@
       }
 
       const t = now * 0.001;
+      const targetFrac = constConnected <= 0 ? 0 : CONSTELLATION_STARS[constConnected - 1].frac;
+      constDrawFrac += (targetFrac - constDrawFrac) * 0.09;
+
       ctx.clearRect(0, 0, constW, constH);
 
       // Subtle astrolabe rings
       ctx.strokeStyle = 'rgba(236, 208, 149, 0.07)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.42, 0, Math.PI * 2);
+      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.44, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.25, 0, Math.PI * 2);
+      ctx.arc(constW * 0.5, constH * 0.5, Math.min(constW, constH) * 0.27, 0, Math.PI * 2);
       ctx.stroke();
 
       // Background dust stars
@@ -1684,54 +1730,56 @@
         ctx.fill();
       }
 
-      // Faint guide path connecting all 5 stars in an S
+      // Faint dotted calligraphic S guide across the sky
       ctx.save();
-      ctx.setLineDash([4, 6]);
-      ctx.strokeStyle = 'rgba(236, 208, 149, 0.14)';
-      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 6]);
+      ctx.strokeStyle = 'rgba(236, 208, 149, 0.18)';
+      ctx.lineWidth = 1.15;
       ctx.beginPath();
-      CONSTELLATION_STARS.forEach((st, i) => {
-        const px = st.x * constW;
-        const py = st.y * constH;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+      S_CURVE_PTS.forEach((normPt, i) => {
+        const p = getConstPoint(normPt);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
       });
       ctx.stroke();
       ctx.restore();
 
-      // Luminous connected filaments
-      if (constConnected >= 2) {
-        const grad = ctx.createLinearGradient(0, 0, constW, constH);
-        grad.addColorStop(0, '#f8e9c6');
-        grad.addColorStop(0.5, '#ecd095');
+      // Smoothly flowing golden S filament up to constDrawFrac
+      const maxIdx = Math.floor(constDrawFrac * (S_CURVE_PTS.length - 1));
+      if (constConnected >= 2 && maxIdx >= 2) {
+        const grad = ctx.createLinearGradient(constW * 0.3, constH * 0.1, constW * 0.7, constH * 0.9);
+        grad.addColorStop(0, '#fff4d2');
+        grad.addColorStop(0.55, '#ecd095');
         grad.addColorStop(1, '#df3050');
 
         ctx.save();
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2;
-        ctx.shadowColor = 'rgba(236, 208, 149, 0.65)';
-        ctx.shadowBlur = 12;
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = 'rgba(236, 208, 149, 0.72)';
+        ctx.shadowBlur = 14;
         ctx.beginPath();
-        for (let i = 0; i < constConnected; i++) {
-          const px = CONSTELLATION_STARS[i].x * constW;
-          const py = CONSTELLATION_STARS[i].y * constH;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+        for (let i = 0; i <= maxIdx; i++) {
+          const p = getConstPoint(S_CURVE_PTS[i]);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
         }
         ctx.stroke();
         ctx.restore();
       }
 
-      // Draw the 5 stars
+      // Draw the 5 milestone stars directly along the calligraphic S
       CONSTELLATION_STARS.forEach((st, idx) => {
-        const px = st.x * constW;
-        const py = st.y * constH;
+        const pt = getStarCurvePos(st.frac);
+        const px = pt.x;
+        const py = pt.y;
         const isLit = idx < constConnected;
         const isNext = idx === constConnected;
 
         if (isNext) {
           const pulseR = 12 + ((t * 18) % 20);
-          const pulseA = Math.max(0, 0.68 - ((t * 18) % 20) / 30);
+          const pulseA = Math.max(0, 0.7 - ((t * 18) % 20) / 30);
           ctx.beginPath();
           ctx.arc(px, py, pulseR, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(236, 208, 149, ${pulseA.toFixed(3)})`;
@@ -1741,7 +1789,7 @@
 
         const glowR = isLit ? 22 : (isNext ? 18 : 10);
         const g = ctx.createRadialGradient(px, py, 1, px, py, glowR);
-        g.addColorStop(0, isLit ? 'rgba(255, 245, 214, 0.92)' : (isNext ? 'rgba(236, 208, 149, 0.72)' : 'rgba(250, 246, 239, 0.28)'));
+        g.addColorStop(0, isLit ? 'rgba(255, 245, 214, 0.94)' : (isNext ? 'rgba(236, 208, 149, 0.74)' : 'rgba(250, 246, 239, 0.28)'));
         g.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -1809,6 +1857,7 @@
       constResetBtn.addEventListener('click', () => {
         if (constAutoTimer) { clearInterval(constAutoTimer); constAutoTimer = null; }
         constConnected = 0;
+        constDrawFrac = 0;
         updateConstellationUI();
       });
     }
