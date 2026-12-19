@@ -33,11 +33,11 @@
     }
   ];
 
-  // 13 slides mapped cleanly to the 3 songs
-  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2];
+  // 14 slides mapped cleanly to the 3 songs
+  const SLIDE_TO_BLOCK = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2];
 
   const CHAPTER_TITLES = [
-    'Portada · 2026',
+    'Portada · Navidad \'26',
     'El Comienzo · 29 Ago',
     'El Patio · 29 Oct',
     'Noviembre y Te quiero',
@@ -48,7 +48,8 @@
     'Top 3 Fotos',
     'Tu Canción · WO OH OH',
     'Soundtrack',
-    'Puzzle 3×3',
+    'Juego de Memoria',
+    'Tu Arbolito de Navidad',
     'La Carta Secreta'
   ];
 
@@ -361,12 +362,25 @@
   const trackSelectorList = document.getElementById('track-selector-list');
   const ytFallbackNote = document.getElementById('yt-fallback-note');
 
-  // Puzzle DOM
-  const puzzleBoard = document.getElementById('puzzle-board');
-  const puzzleMovesEl = document.getElementById('puzzle-moves');
-  const puzzleShuffleBtn = document.getElementById('puzzle-shuffle-btn');
-  const puzzleSolveBtn = document.getElementById('puzzle-solve-btn');
-  const puzzleReward = document.getElementById('puzzle-reward');
+  // Intro, Memory Game & Christmas Tree DOM
+  const introCurtain = document.getElementById('intro-curtain');
+  const introSkipBtn = document.getElementById('intro-skip-btn');
+
+  const memoryBoard = document.getElementById('memory-board');
+  const memoryPairsEl = document.getElementById('memory-pairs');
+  const memoryMovesEl = document.getElementById('memory-moves');
+  const memoryWhisperEl = document.getElementById('memory-whisper');
+  const memoryShuffleBtn = document.getElementById('memory-shuffle-btn');
+  const memoryRevealBtn = document.getElementById('memory-reveal-btn');
+  const memoryReward = document.getElementById('memory-reward');
+
+  const treeCanvas = document.getElementById('tree-canvas');
+  const treeWishCard = document.getElementById('tree-wish-card');
+  const treeWishTag = document.getElementById('tree-wish-tag');
+  const treeWishText = document.getElementById('tree-wish-text');
+  const treeLightBtn = document.getElementById('tree-light-btn');
+  const treeLightLabel = document.getElementById('tree-light-label');
+  const treeResetBtn = document.getElementById('tree-reset-btn');
 
   // Letter & Secret Rose Easter Egg DOM
   const envelopeStage = document.getElementById('envelope-stage');
@@ -484,9 +498,44 @@
   }
 
   /* ========================================================================
+     0. CINEMATIC PRESENTATION INTRO CURTAIN
+     ======================================================================== */
+  function initIntroCurtain() {
+    if (!introCurtain) return;
+    let opened = false;
+
+    function openCurtain() {
+      if (opened) return;
+      opened = true;
+      haptic(18);
+      introCurtain.classList.add('opening');
+      document.body.classList.remove('intro-locked');
+      burstSparks(window.innerWidth * 0.5, window.innerHeight * 0.5, 34);
+      setTimeout(() => {
+        introCurtain.classList.add('done');
+      }, 1050);
+    }
+
+    const autoTimer = setTimeout(openCurtain, 2900);
+
+    if (introSkipBtn) {
+      introSkipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearTimeout(autoTimer);
+        openCurtain();
+      });
+    }
+
+    introCurtain.addEventListener('click', () => {
+      clearTimeout(autoTimer);
+      openCurtain();
+    });
+  }
+
+  /* ========================================================================
      1. CONFETTI & FIREWORKS FX ENGINE
      ======================================================================== */
-  const FX_PALETTE = ['#cf2a49', '#9e1b32', '#dfc19a', '#f8f2ec', '#b83254', '#e8c9a0'];
+  const FX_PALETTE = ['#ecd095', '#f8e9c6', '#df3050', '#287562', '#faf6ef', '#c99b4e'];
   const confettiParticles = [];
   const fireworkRockets = [];
   const fireworkSparks = [];
@@ -685,8 +734,9 @@
     let width = 0;
     let height = 0;
     const stars = [];
+    const snow = [];
     const shooters = [];
-    const STAR_COLORS = ['248, 242, 236', '223, 193, 154', '224, 130, 150'];
+    const STAR_COLORS = ['250, 246, 239', '236, 208, 149', '166, 224, 210'];
 
     function resize() {
       width = window.innerWidth;
@@ -697,18 +747,35 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       stars.length = 0;
-      const count = Math.min(105, Math.max(60, Math.floor((width * height) / 13000)));
+      const count = Math.min(95, Math.max(52, Math.floor((width * height) / 14500)));
       for (let i = 0; i < count; i++) {
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.45 + 0.35,
-          vx: (Math.random() - 0.5) * 0.12,
-          vy: (Math.random() - 0.5) * 0.08,
-          baseAlpha: Math.random() * 0.48 + 0.2,
+          r: Math.random() * 1.4 + 0.35,
+          vx: (Math.random() - 0.5) * 0.1,
+          vy: (Math.random() - 0.5) * 0.06,
+          baseAlpha: Math.random() * 0.44 + 0.18,
           phase: Math.random() * Math.PI * 2,
           twinkleSpeed: Math.random() * 0.025 + 0.01,
           color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)]
+        });
+      }
+
+      snow.length = 0;
+      const snowCount = Math.min(56, Math.max(28, Math.floor((width * height) / 24000)));
+      for (let i = 0; i < snowCount; i++) {
+        const depth = 0.4 + Math.random() * 0.9;
+        snow.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: (0.9 + Math.random() * 1.7) * depth,
+          vy: (0.28 + Math.random() * 0.52) * depth,
+          vx: (Math.random() - 0.35) * 0.28,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.016,
+          alpha: 0.16 + Math.random() * 0.42,
+          gold: Math.random() > 0.78
         });
       }
     }
@@ -758,6 +825,27 @@
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${s.color}, ${Math.max(0.06, alpha).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Soft Winter Snowfall & Golden Bokeh Flakes
+      for (let i = 0; i < snow.length; i++) {
+        const fl = snow[i];
+        fl.sway += fl.swaySpeed;
+        fl.x += fl.vx + Math.sin(fl.sway) * 0.32;
+        fl.y += fl.vy;
+        if (fl.y > height + 8) {
+          fl.y = -8;
+          fl.x = Math.random() * width;
+        }
+        if (fl.x < -8) fl.x = width + 8;
+        if (fl.x > width + 8) fl.x = -8;
+
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+        ctx.fillStyle = fl.gold
+          ? `rgba(236, 208, 149, ${fl.alpha.toFixed(3)})`
+          : `rgba(246, 250, 252, ${fl.alpha.toFixed(3)})`;
         ctx.fill();
       }
 
@@ -896,6 +984,12 @@
       leaveWoohohSlide();
     }
 
+    if (currentSlide === 12) {
+      startTreeLoop();
+    } else {
+      stopTreeLoop();
+    }
+
     closeMusicDrawer();
     closeChaptersDrawer();
   }
@@ -951,7 +1045,7 @@
 
   slidesViewport.addEventListener('touchstart', (e) => {
     ignoreSlideSwipe = Boolean(
-      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #ritual-deck, #pack-rip-track, #polaroid-stack, #puzzle-board')
+      e.target.closest('#slide-unlock, #patio-stack, #cafe-stack, #ritual-deck, #pack-rip-track, #polaroid-stack, #memory-board, #tree-canvas')
     );
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
@@ -1952,91 +2046,490 @@
   };
 
   /* ========================================================================
-     11. PUZZLE 3x3 + CONFETTI/FIREWORKS
+     11. NUEVO PUZZLE — MEMORIA DE CRISTAL (12 CARTAS 3D · 6 PARES REALES)
      ======================================================================== */
-  function initPuzzle() {
-    puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    do {
-      for (let i = puzzleOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [puzzleOrder[i], puzzleOrder[j]] = [puzzleOrder[j], puzzleOrder[i]];
-      }
-    } while (isPuzzleOrderSolved(puzzleOrder));
+  const MEMORY_PAIRS = [
+    { id: 0, img: 'img/foto-1-nueva.jpeg', label: 'Inolvidable', whisper: 'Esa foto con la que me derretí por vos.' },
+    { id: 1, img: 'img/foto-1.jpeg', label: 'Tus ojitos', whisper: 'Tus ojitos café que honestamente me quitan el sueño.' },
+    { id: 2, img: 'img/foto-2.jpeg', label: 'Siendo tú', whisper: 'Cuando destacas simplemente siendo tú.' },
+    { id: 3, img: 'img/cafe-marron.jpeg', label: 'Un café', whisper: 'El café en el que te busqué con la mirada y me derretí.' },
+    { id: 4, img: 'img/carro-blanco.jpeg', label: 'Pelirroja', whisper: 'Ese pelirrojo que siempre asocio con WO OH OH.' },
+    { id: 5, img: 'img/patio-fachada.jpeg', label: 'El Patio', whisper: '29 de octubre — nuestra primera salida inolvidable.' }
+  ];
 
-    selectedTilePos = null;
-    puzzleMoves = 0;
-    puzzleSolved = false;
-    puzzleMovesEl.textContent = '0';
-    puzzleReward.hidden = true;
-    puzzleBoard.classList.remove('solved');
-    renderPuzzle();
-  }
+  let memDeck = [];
+  let memFirst = null;
+  let memSecond = null;
+  let memLock = false;
+  let memMatched = 0;
+  let memMoves = 0;
 
-  function isPuzzleOrderSolved(arr) {
-    return arr.every((val, idx) => val === idx);
-  }
+  function initMemoryGame() {
+    if (!memoryBoard) return;
+    memDeck = [...MEMORY_PAIRS, ...MEMORY_PAIRS].map((item, uid) => ({ ...item, uid, matched: false }));
+    for (let i = memDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [memDeck[i], memDeck[j]] = [memDeck[j], memDeck[i]];
+    }
+    memFirst = null;
+    memSecond = null;
+    memLock = false;
+    memMatched = 0;
+    memMoves = 0;
+    if (memoryPairsEl) memoryPairsEl.textContent = `0 / ${MEMORY_PAIRS.length}`;
+    if (memoryMovesEl) memoryMovesEl.textContent = '0';
+    if (memoryWhisperEl) memoryWhisperEl.textContent = 'Voltea dos cartas doradas para conectar cada momento.';
+    if (memoryReward) memoryReward.hidden = true;
 
-  function renderPuzzle() {
-    puzzleBoard.innerHTML = '';
-    puzzleOrder.forEach((pieceId, boardPos) => {
-      const tile = document.createElement('button');
-      tile.className = 'puzzle-tile';
-      if (selectedTilePos === boardPos) tile.classList.add('selected');
-      const col = pieceId % 3;
-      const row = Math.floor(pieceId / 3);
-      tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-      tile.setAttribute('aria-label', `Pieza ${boardPos + 1}`);
-      tile.addEventListener('click', () => handleTileTap(boardPos));
-      puzzleBoard.appendChild(tile);
+    memoryBoard.innerHTML = '';
+    memDeck.forEach((cardData, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mem-card';
+      btn.dataset.idx = String(idx);
+      btn.setAttribute('aria-label', `Carta de memoria ${idx + 1}`);
+      btn.innerHTML = `
+        <div class="mem-inner">
+          <div class="mem-face mem-back"><span class="mem-crest">S</span></div>
+          <div class="mem-face mem-front"><img src="${cardData.img}" alt="${cardData.label}" /></div>
+        </div>
+      `;
+      btn.addEventListener('click', () => handleMemoryTap(btn, cardData));
+      memoryBoard.appendChild(btn);
     });
   }
 
-  function celebratePuzzleWin() {
-    const r = puzzleBoard.getBoundingClientRect();
-    fireConfetti(r.left + r.width / 2, r.top + r.height / 2, 90);
+  function celebrateMemoryWin() {
+    if (memoryReward) memoryReward.hidden = false;
+    if (memoryWhisperEl) memoryWhisperEl.textContent = 'Todos los recuerdos conectados.';
+    haptic([24, 35, 40]);
+    if (memoryBoard) {
+      const r = memoryBoard.getBoundingClientRect();
+      fireConfetti(r.left + r.width / 2, r.top + r.height / 2, 100);
+    }
     launchFireworks(3);
   }
 
-  function handleTileTap(boardPos) {
-    if (puzzleSolved) return;
-    if (selectedTilePos === null) {
-      selectedTilePos = boardPos;
-      renderPuzzle();
-      return;
-    }
-    if (selectedTilePos === boardPos) {
-      selectedTilePos = null;
-      renderPuzzle();
+  function handleMemoryTap(cardEl, cardData) {
+    if (memLock || cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+    haptic(10);
+    cardEl.classList.add('flipped');
+
+    if (!memFirst) {
+      memFirst = { el: cardEl, data: cardData };
       return;
     }
 
-    [puzzleOrder[selectedTilePos], puzzleOrder[boardPos]] = [
-      puzzleOrder[boardPos],
-      puzzleOrder[selectedTilePos]
-    ];
-    selectedTilePos = null;
-    puzzleMoves++;
-    puzzleMovesEl.textContent = String(puzzleMoves);
+    memSecond = { el: cardEl, data: cardData };
+    memMoves++;
+    if (memoryMovesEl) memoryMovesEl.textContent = String(memMoves);
 
-    if (isPuzzleOrderSolved(puzzleOrder)) {
-      puzzleSolved = true;
-      puzzleBoard.classList.add('solved');
-      puzzleReward.hidden = false;
-      celebratePuzzleWin();
+    if (memFirst.data.id === memSecond.data.id) {
+      memFirst.el.classList.add('matched');
+      memSecond.el.classList.add('matched');
+      memMatched++;
+      if (memoryPairsEl) memoryPairsEl.textContent = `${memMatched} / ${MEMORY_PAIRS.length}`;
+      if (memoryWhisperEl) memoryWhisperEl.textContent = cardData.whisper;
+      const r = cardEl.getBoundingClientRect();
+      burstSparks(r.left + r.width / 2, r.top + r.height / 2, 22);
+      haptic(18);
+      memFirst = null;
+      memSecond = null;
+      if (memMatched === MEMORY_PAIRS.length) {
+        setTimeout(celebrateMemoryWin, 320);
+      }
+    } else {
+      memLock = true;
+      setTimeout(() => {
+        if (memFirst) memFirst.el.classList.remove('flipped');
+        if (memSecond) memSecond.el.classList.remove('flipped');
+        memFirst = null;
+        memSecond = null;
+        memLock = false;
+      }, 720);
     }
-    renderPuzzle();
   }
 
-  puzzleShuffleBtn.addEventListener('click', initPuzzle);
-  puzzleSolveBtn.addEventListener('click', () => {
-    puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    selectedTilePos = null;
-    puzzleSolved = true;
-    puzzleBoard.classList.add('solved');
-    puzzleReward.hidden = false;
-    renderPuzzle();
-    celebratePuzzleWin();
-  });
+  if (memoryShuffleBtn) memoryShuffleBtn.addEventListener('click', initMemoryGame);
+  if (memoryRevealBtn) {
+    memoryRevealBtn.addEventListener('click', () => {
+      if (!memoryBoard) return;
+      memoryBoard.querySelectorAll('.mem-card').forEach((c) => {
+        c.classList.add('flipped', 'matched');
+      });
+      memMatched = MEMORY_PAIRS.length;
+      if (memoryPairsEl) memoryPairsEl.textContent = `${MEMORY_PAIRS.length} / ${MEMORY_PAIRS.length}`;
+      celebrateMemoryWin();
+    });
+  }
+
+  /* ========================================================================
+     11B. ARBOLITO DE NAVIDAD 3D INTERACTIVO (CANVAS 60FPS + 6 DESEOS)
+     ======================================================================== */
+  const TREE_WISHES = [
+    'Deseo 01 — Que nunca pierdas esa risa capaz de arreglarme cualquier día.',
+    'Deseo 02 — Que nunca falte el sushi de camarones, los Flips ni el próximo café juntos.',
+    'Deseo 03 — Que este diciembre te regale toda la paz, luz y alegría que mereces.',
+    'Deseo 04 — Más noches de series, películas y revanchas de Plato sin mirar el reloj.',
+    'Deseo 05 — Seguir recibiendo tus videonotas icónicas que me alegran la jornada.',
+    'Deseo 06 — Feliz Navidad, Sarai. Gracias por haber sido lo mejor de mi 2026.'
+  ];
+
+  let treeRafId = null;
+  let treeLitCount = 0;
+  let treeRotY = 0;
+  let treeVelY = 0.008;
+  let treePulse = 0;
+  let treeNeedles = [];
+  let treeGarland = [];
+  let treeOrnaments = [];
+  let treeSnow = [];
+
+  function buildTreeGeometry() {
+    treeNeedles = [];
+    treeGarland = [];
+    treeOrnaments = [];
+    treeSnow = [];
+
+    // 7 layered pine boughs in 3D cone silhouette
+    for (let i = 0; i < 480; i++) {
+      const h = Math.random(); // 0 = top, 1 = bottom
+      const tierMod = 0.78 + 0.26 * Math.sin(h * Math.PI * 12);
+      const radius = (0.06 + h * 1.05) * tierMod * (0.55 + Math.random() * 0.45);
+      const ang = Math.random() * Math.PI * 2;
+      treeNeedles.push({
+        x: Math.cos(ang) * radius,
+        y: (h - 0.48) * 2.35,
+        z: Math.sin(ang) * radius,
+        size: 1.5 + Math.random() * 2.1,
+        frost: Math.random() > 0.74,
+        twinkle: Math.random() * Math.PI * 2
+      });
+    }
+
+    // Spiraling champagne-gold & ruby light garland
+    const gSteps = 135;
+    for (let i = 0; i < gSteps; i++) {
+      const t = i / gSteps;
+      const ang = t * Math.PI * 11;
+      const r = 0.08 + t * 1.08;
+      treeGarland.push({
+        x: Math.cos(ang) * r,
+        y: (t - 0.48) * 2.32,
+        z: Math.sin(ang) * r,
+        ruby: i % 5 === 0,
+        phase: i * 0.35
+      });
+    }
+
+    // 6 interactive 3D glass ornaments placed artfully around the tree
+    const ornamentHeights = [0.26, 0.40, 0.54, 0.66, 0.78, 0.89];
+    ornamentHeights.forEach((h, idx) => {
+      const ang = idx * 1.18 + 0.4;
+      const r = 0.12 + h * 1.06;
+      treeOrnaments.push({
+        x: Math.cos(ang) * r,
+        y: (h - 0.48) * 2.32,
+        z: Math.sin(ang) * r,
+        ruby: idx % 2 === 0
+      });
+    });
+
+    for (let i = 0; i < 42; i++) {
+      treeSnow.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.9 + Math.random() * 1.7,
+        vy: 0.0014 + Math.random() * 0.0022,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function updateTreeUI() {
+    const total = TREE_WISHES.length;
+    if (treeWishTag) {
+      treeWishTag.textContent = treeLitCount === total
+        ? `ÁRBOL ENCENDIDO · ${total} / ${total} · FELIZ NAVIDAD`
+        : `ESFERAS ENCENDIDAS · ${treeLitCount} / ${total}`;
+    }
+    if (treeWishText) {
+      treeWishText.textContent = treeLitCount === 0
+        ? 'Toca el árbol o el botón de abajo para encender tu primer deseo de Navidad.'
+        : TREE_WISHES[treeLitCount - 1];
+    }
+    if (treeLightLabel) {
+      treeLightLabel.textContent = treeLitCount >= total
+        ? 'Iluminar en modo gala'
+        : `Colgar esfera (${treeLitCount}/${total})`;
+    }
+    if (treeWishCard) {
+      treeWishCard.classList.toggle('gala', treeLitCount >= total);
+    }
+  }
+
+  function lightNextOrnament() {
+    const total = TREE_WISHES.length;
+    if (treeLitCount < total) {
+      treeLitCount++;
+    }
+    treePulse = 1.0;
+    treeVelY = 0.032;
+    haptic(treeLitCount === total ? [24, 30, 42] : 14);
+    updateTreeUI();
+
+    if (treeCanvas) {
+      const r = treeCanvas.getBoundingClientRect();
+      burstSparks(r.left + r.width / 2, r.top + r.height * 0.42, treeLitCount === total ? 36 : 20);
+      if (treeLitCount === total) {
+        fireConfetti(r.left + r.width / 2, r.top + r.height * 0.3, 95);
+        launchFireworks(4);
+      }
+    }
+  }
+
+  function drawStarShape(ctx, cx, cy, spikes, outerR, innerR) {
+    let rot = (Math.PI / 2) * 3;
+    const step = Math.PI / spikes;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerR);
+    for (let i = 0; i < spikes; i++) {
+      ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+      rot += step;
+      ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+      rot += step;
+    }
+    ctx.closePath();
+  }
+
+  function startTreeLoop() {
+    if (!treeCanvas || treeRafId) return;
+    const ctx = treeCanvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 300;
+    let h = 368;
+    function resizeTree() {
+      const rect = treeCanvas.getBoundingClientRect();
+      w = Math.max(220, rect.width || 300);
+      h = Math.max(280, rect.height || 368);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      treeCanvas.width = Math.floor(w * dpr);
+      treeCanvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeTree();
+
+    function renderTree(now) {
+      if (currentSlide !== 12) {
+        treeRafId = null;
+        return;
+      }
+
+      const t = now * 0.001;
+      treeRotY += treeVelY;
+      treeVelY += (0.008 - treeVelY) * 0.04;
+      treePulse *= 0.94;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.54;
+      const scale = Math.min(w, h) * 0.34;
+      const galaRatio = treeLitCount / TREE_WISHES.length;
+
+      // Soft warm winter halo behind tree
+      const halo = ctx.createRadialGradient(cx, cy - scale * 0.25, 10, cx, cy, scale * 1.6);
+      halo.addColorStop(0, `rgba(236, 208, 149, ${(0.08 + galaRatio * 0.16 + treePulse * 0.14).toFixed(3)})`);
+      halo.addColorStop(0.55, `rgba(24, 108, 86, ${(0.12 + galaRatio * 0.14).toFixed(3)})`);
+      halo.addColorStop(1, 'rgba(4, 10, 12, 0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, h);
+
+      // Snow inside snowglobe
+      for (let i = 0; i < treeSnow.length; i++) {
+        const s = treeSnow[i];
+        s.y += s.vy * (1 + galaRatio * 0.6);
+        s.phase += 0.025;
+        if (s.y > 1.02) { s.y = -0.02; s.x = Math.random(); }
+        const sx = (s.x + Math.sin(s.phase) * 0.015) * w;
+        const sy = s.y * h;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 244, 236, ${(0.25 + galaRatio * 0.28).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Trunk base
+      ctx.fillStyle = '#2d1c14';
+      ctx.fillRect(cx - scale * 0.11, cy + scale * 1.15, scale * 0.22, scale * 0.32);
+
+      const cosY = Math.cos(treeRotY);
+      const sinY = Math.sin(treeRotY);
+
+      const drawables = [];
+      const project = (px, py, pz) => {
+        const rx = px * cosY - pz * sinY;
+        const rz = px * sinY + pz * cosY;
+        const persp = 3.8 / (3.8 - rz);
+        return { x: cx + rx * scale * persp, y: cy + py * scale * persp, z: rz, persp };
+      };
+
+      // Needles
+      for (let i = 0; i < treeNeedles.length; i++) {
+        const n = treeNeedles[i];
+        const p = project(n.x, n.y, n.z);
+        drawables.push({ type: 'needle', ...p, size: n.size, frost: n.frost, twinkle: n.twinkle });
+      }
+
+      // Garland lights
+      for (let i = 0; i < treeGarland.length; i++) {
+        const g = treeGarland[i];
+        const p = project(g.x, g.y, g.z);
+        drawables.push({ type: 'garland', ...p, ruby: g.ruby, phase: g.phase });
+      }
+
+      // 6 Ornaments
+      for (let i = 0; i < treeOrnaments.length; i++) {
+        const o = treeOrnaments[i];
+        const p = project(o.x, o.y, o.z);
+        drawables.push({ type: 'ornament', ...p, ruby: o.ruby, lit: i < treeLitCount });
+      }
+
+      drawables.sort((a, b) => a.z - b.z);
+
+      for (let i = 0; i < drawables.length; i++) {
+        const d = drawables[i];
+        const depth = Math.max(0.28, Math.min(1.15, 0.72 + d.z * 0.35));
+
+        if (d.type === 'needle') {
+          const glow = 0.5 + 0.5 * Math.sin(t * 2.4 + d.twinkle);
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.size * d.persp, 0, Math.PI * 2);
+          if (d.frost) {
+            ctx.fillStyle = `rgba(175, 224, 210, ${(0.24 + depth * 0.32 + glow * 0.14).toFixed(3)})`;
+          } else {
+            const gCol = Math.round(78 + depth * 92 + galaRatio * 24);
+            ctx.fillStyle = `rgba(${Math.round(14 + depth * 22)}, ${gCol}, ${Math.round(52 + depth * 48)}, ${(0.35 + depth * 0.55).toFixed(3)})`;
+          }
+          ctx.fill();
+        } else if (d.type === 'garland') {
+          const pulse = 0.55 + 0.45 * Math.sin(t * 3.8 + d.phase);
+          const alpha = (0.18 + galaRatio * 0.68 + treePulse * 0.25) * pulse * depth;
+          const r = (1.6 + galaRatio * 1.4) * d.persp;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = d.ruby
+            ? `rgba(235, 58, 88, ${Math.min(1, alpha).toFixed(3)})`
+            : `rgba(248, 224, 166, ${Math.min(1, alpha).toFixed(3)})`;
+          ctx.fill();
+        } else if (d.type === 'ornament') {
+          const rad = (d.lit ? 7.8 + treePulse * 2.4 : 4.8) * d.persp;
+          if (d.lit) {
+            const og = ctx.createRadialGradient(d.x, d.y, 1, d.x, d.y, rad * 2.3);
+            og.addColorStop(0, d.ruby ? 'rgba(255, 72, 104, 0.72)' : 'rgba(255, 232, 168, 0.78)');
+            og.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = og;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, rad * 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, rad, 0, Math.PI * 2);
+          if (!d.lit) {
+            ctx.fillStyle = 'rgba(132, 148, 151, 0.34)';
+          } else {
+            ctx.fillStyle = d.ruby ? '#df3050' : '#f2d38e';
+          }
+          ctx.fill();
+
+          if (d.lit) {
+            ctx.beginPath();
+            ctx.arc(d.x - rad * 0.3, d.y - rad * 0.3, rad * 0.28, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fill();
+          }
+        }
+      }
+
+      // Radiant 8-point Summit Star
+      const starY = cy - scale * 1.24;
+      const starGlowR = (24 + galaRatio * 34 + treePulse * 22);
+      const sg = ctx.createRadialGradient(cx, starY, 2, cx, starY, starGlowR);
+      sg.addColorStop(0, `rgba(255, 246, 214, ${(0.75 + galaRatio * 0.25).toFixed(3)})`);
+      sg.addColorStop(0.45, `rgba(236, 208, 149, ${(0.28 + galaRatio * 0.38).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(236, 208, 149, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(cx, starY, starGlowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, starY);
+      ctx.rotate(t * (0.25 + galaRatio * 0.45));
+      drawStarShape(ctx, 0, 0, 8, 11 + galaRatio * 6 + treePulse * 4, 4.5 + galaRatio * 2.2);
+      ctx.fillStyle = '#fff5d6';
+      ctx.fill();
+      ctx.restore();
+
+      treeRafId = requestAnimationFrame(renderTree);
+    }
+
+    treeRafId = requestAnimationFrame(renderTree);
+  }
+
+  function stopTreeLoop() {
+    if (treeRafId) {
+      cancelAnimationFrame(treeRafId);
+      treeRafId = null;
+    }
+  }
+
+  function initChristmasTree() {
+    buildTreeGeometry();
+    updateTreeUI();
+
+    if (treeCanvas) {
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+
+      treeCanvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        treeCanvas.setPointerCapture(e.pointerId);
+      });
+
+      treeCanvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) moved = true;
+        treeRotY += dx * 0.012;
+        treeVelY = dx * 0.0025;
+        startX = e.clientX;
+      });
+
+      const endTreeDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) lightNextOrnament();
+      };
+
+      treeCanvas.addEventListener('pointerup', endTreeDrag);
+      treeCanvas.addEventListener('pointercancel', endTreeDrag);
+    }
+
+    if (treeLightBtn) treeLightBtn.addEventListener('click', lightNextOrnament);
+    if (treeResetBtn) {
+      treeResetBtn.addEventListener('click', () => {
+        treeLitCount = 0;
+        treePulse = 0;
+        updateTreeUI();
+      });
+    }
+  }
 
   /* ========================================================================
      12. INTERACTIVE WAX-SEAL LETTER ("TÓCAME" 12 TAPS + FIREWORKS)
@@ -2789,6 +3282,7 @@
   initPointerAtmosphere();
   initCosmos();
   initFXCanvas();
+  initIntroCurtain();
   buildProgressSegments();
   renderChaptersMenu();
   goToSlide(0, true);
@@ -2799,6 +3293,7 @@
   renderRitualDeck();
   renderCollectibleCards();
   renderPolaroidStack();
-  initPuzzle();
+  initMemoryGame();
+  initChristmasTree();
   updateLetterSeal();
 })();

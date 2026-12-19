@@ -5,16 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sarai · Wrapped 2026</title>
   <meta name="description" content="Una recapitulación de lo que vivimos este año." />
-  <meta name="theme-color" content="#080507" />
+  <meta name="theme-color" content="#050b0d" />
 
-  <!-- Bold Avant-Garde Editorial Typography -->
+  <!-- Luxury Winter Gala Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
-<body>
+<body class="intro-locked">
+  <!-- Cinematic Presentation Intro Curtain -->
+  <div class="intro-curtain" id="intro-curtain" role="presentation">
+    <div class="curtain-half curtain-top"></div>
+    <div class="curtain-half curtain-bottom"></div>
+    <div class="intro-stage" id="intro-stage">
+      <div class="intro-crest-wrap">
+        <svg class="intro-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+          <circle class="intro-ring outer" cx="70" cy="70" r="64"></circle>
+          <circle class="intro-ring inner" cx="70" cy="70" r="54"></circle>
+        </svg>
+        <span class="intro-monogram">S</span>
+      </div>
+      <div class="intro-hairline"></div>
+      <span class="intro-kicker">29 AGOSTO — DICIEMBRE 2026</span>
+      <h2 class="intro-headline">Una historia <em>para Sarai</em></h2>
+      <span class="intro-edition">EDICIÓN DE NAVIDAD · WRAPPED '26</span>
+    </div>
+    <button class="intro-skip-btn" id="intro-skip-btn" type="button">Entrar</button>
+  </div>
+
+  <!-- Art-Deco Midnight Winter Frame -->
+  <div class="atelier-frame" aria-hidden="true">
+    <span class="af-corner tl"></span>
+    <span class="af-corner tr"></span>
+    <span class="af-corner bl"></span>
+    <span class="af-corner br"></span>
+  </div>
   <!-- Dynamic Multi-Theme Atmosphere + Shooting Stars -->
   <div class="ambient-bg" id="ambient-bg" data-theme="0" aria-hidden="true">
     <div class="bg-ribbon ribbon-1"></div>
@@ -56,7 +83,7 @@
           <button class="brand-tag" id="chapters-btn" type="button" aria-label="Abrir índice de capítulos" title="Capítulos">
             <span class="brand-pulse"></span>
             <span class="brand-text">SARAI // 26</span>
-            <span class="slide-counter" id="slide-counter">01/13</span>
+            <span class="slide-counter" id="slide-counter">01/14</span>
             <svg class="icon-svg icon-chevron brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
@@ -65,7 +92,7 @@
           <nav class="chapters-drawer" id="chapters-drawer" aria-label="Capítulos" hidden>
             <div class="drawer-header">
               <span>Capítulos</span>
-              <span class="drawer-hint">13 momentos</span>
+              <span class="drawer-hint">14 momentos</span>
             </div>
             <div class="chapters-list" id="chapters-list"></div>
           </nav>
@@ -143,13 +170,13 @@
           </div>
 
           <div class="cover-hero reveal">
-            <span class="stamp-tag">29 DE AGOSTO — DICIEMBRE 2026</span>
+            <span class="stamp-tag">EDICIÓN DE NAVIDAD · 29 AGO — DIC 2026</span>
             <h1 class="mega-title">
               <span class="mt-top">SARAI</span>
               <span class="mt-accent">Wrapped <em>'26</em></span>
             </h1>
             <p class="cover-lead">
-              Una recapitulación de lo que vivimos este año.
+              Una recapitulación invernal de lo que vivimos este año.
             </p>
           </div>
 
@@ -586,42 +613,92 @@
       </section>
 
       <!-- =========================================================
-           SLIDE 12: PUZZLE VISUAL (3x3)
+           SLIDE 12: NUEVO PUZZLE — MEMORIA DE CRISTAL (6 PARES · 12 CARTAS 3D)
            ========================================================= -->
       <section class="slide" data-slide="11">
-        <div class="slide-inner puzzle-layout">
-          <span class="kicker-line reveal">11 // PUZZLE</span>
-          <h2 class="bold-heading reveal" style="--d: 0.06s">
-            Intercambia piezas <em>hasta armarla</em>
-          </h2>
+        <div class="slide-inner memory-layout">
+          <div class="memory-head reveal">
+            <span class="kicker-line">11 // JUEGO DE MEMORIA</span>
+            <h2 class="bold-heading">
+              Encuentra cada <em>recuerdo</em>
+            </h2>
+          </div>
 
-          <div class="puzzle-wrap reveal" style="--d: 0.14s">
+          <div class="memory-wrap reveal" style="--d: 0.12s">
             <div class="puzzle-toolbar">
-              <span class="puzzle-stat">MOVIMIENTOS <strong id="puzzle-moves">0</strong></span>
+              <span class="puzzle-stat">PARES <strong id="memory-pairs">0 / 6</strong> · INTENTOS <strong id="memory-moves">0</strong></span>
               <div class="puzzle-btns">
-                <button class="ghost-link-btn" id="puzzle-shuffle-btn">Mezclar</button>
-                <button class="ghost-link-btn" id="puzzle-solve-btn">Resolver</button>
+                <button class="ghost-link-btn" id="memory-shuffle-btn">Reiniciar</button>
+                <button class="ghost-link-btn" id="memory-reveal-btn">Revelar</button>
               </div>
             </div>
 
-            <div class="puzzle-board" id="puzzle-board" aria-label="Rompecabezas de 9 piezas"></div>
+            <div class="memory-board" id="memory-board" aria-label="Juego de memoria de 12 cartas"></div>
 
-            <div class="puzzle-reward" id="puzzle-reward" hidden>
+            <div class="memory-whisper" id="memory-whisper">
+              Voltea dos cartas doradas para conectar cada momento.
+            </div>
+
+            <div class="puzzle-reward" id="memory-reward" hidden>
               <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span><strong>Lista.</strong> Siempre encajas perfecto.</span>
+              <span><strong>Memoria perfecta.</strong> Cada recuerdo contigo vale oro.</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 13: LA CARTA SECRETA ("TÓCAME" 12 TOQUES) + FUEGOS ARTIFICIALES
+           SLIDE 13: ARBOLITO DE NAVIDAD 3D INTERACTIVO
            ========================================================= -->
       <section class="slide" data-slide="12">
+        <div class="slide-inner tree-layout">
+          <div class="tree-copy-side reveal">
+            <span class="kicker-line">12 // NAVIDAD CONTIGO</span>
+            <h2 class="bold-heading">
+              Enciende tu <em>arbolito</em>
+            </h2>
+            <p class="hito-text">
+              Toca el árbol para colgar y encender cada esfera de deseo, o arrástralo para girarlo en 3D.
+            </p>
+
+            <div class="tree-wish-card" id="tree-wish-card">
+              <div class="tw-top">
+                <span class="tw-tag" id="tree-wish-tag">ESFERAS ENCENDIDAS · 0 / 6</span>
+                <svg class="icon-svg sm tw-star" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <p class="tw-text" id="tree-wish-text">Toca el árbol o el botón de abajo para encender tu primer deseo de Navidad.</p>
+            </div>
+
+            <div class="tree-actions">
+              <button class="tactile-push-btn" id="tree-light-btn">
+                <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span id="tree-light-label">Colgar esfera (0/6)</span>
+              </button>
+              <button class="ghost-link-btn" id="tree-reset-btn">Apagar</button>
+            </div>
+          </div>
+
+          <div class="tree-stage-side reveal" style="--d: 0.14s">
+            <div class="tree-canvas-frame">
+              <canvas id="tree-canvas" aria-label="Árbol de Navidad 3D interactivo"></canvas>
+              <span class="tree-drag-badge">Toca para encender · Arrastra para girar</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 14: LA CARTA SECRETA ("TÓCAME" 12 TOQUES) + FUEGOS ARTIFICIALES
+           ========================================================= -->
+      <section class="slide" data-slide="13">
         <div class="slide-inner letter-slide-inner">
-          <span class="kicker-line reveal">12 // PARA TI</span>
+          <span class="kicker-line reveal">13 // PARA TI</span>
 
           <div class="envelope-stage reveal" id="envelope-stage" style="--d: 0.1s">
             <h2 class="bold-heading center-text">
@@ -724,6 +801,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
