@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <!-- Dynamic Multi-Theme Atmosphere + Shooting Stars -->
@@ -20,6 +20,7 @@
     <div class="bg-ribbon ribbon-1"></div>
     <div class="bg-ribbon ribbon-2"></div>
     <div class="bg-ribbon ribbon-3"></div>
+    <div class="cursor-spotlight" id="cursor-spotlight"></div>
     <div class="bg-mesh"></div>
     <canvas id="cosmos-canvas"></canvas>
     <div class="grain-overlay"></div>
@@ -51,10 +52,23 @@
     <!-- Top Chrome: Minimal Brand + Persistent Music Pill (No progress bar) -->
     <header class="top-chrome">
       <div class="top-bar-row">
-        <div class="brand-tag">
-          <span class="brand-pulse"></span>
-          <span class="brand-text">SARAI // 26</span>
-          <span class="slide-counter" id="slide-counter">01/13</span>
+        <div class="brand-menu-wrap" id="brand-menu-wrap">
+          <button class="brand-tag" id="chapters-btn" type="button" aria-label="Abrir índice de capítulos" title="Capítulos">
+            <span class="brand-pulse"></span>
+            <span class="brand-text">SARAI // 26</span>
+            <span class="slide-counter" id="slide-counter">01/13</span>
+            <svg class="icon-svg icon-chevron brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <nav class="chapters-drawer" id="chapters-drawer" aria-label="Capítulos" hidden>
+            <div class="drawer-header">
+              <span>Capítulos</span>
+              <span class="drawer-hint">13 momentos</span>
+            </div>
+            <div class="chapters-list" id="chapters-list"></div>
+          </nav>
         </div>
 
         <!-- Persistent Music Controller -->
@@ -156,6 +170,23 @@
             </div>
             <span class="micro-hint">Arrastra hacia la derecha · Música activada</span>
           </div>
+
+          <div class="poster-marquee reverse" aria-hidden="true">
+            <div class="marquee-track">
+              <span>ONLINE · ARIBELA</span>
+              <span class="m-sep">/</span>
+              <span>WO OH OH · OMAR COURTZ &amp; ROA</span>
+              <span class="m-sep">/</span>
+              <span>HECHA PA' MÍ · GRUPO FRONTERA</span>
+              <span class="m-sep">/</span>
+              <span>ONLINE · ARIBELA</span>
+              <span class="m-sep">/</span>
+              <span>WO OH OH · OMAR COURTZ &amp; ROA</span>
+              <span class="m-sep">/</span>
+              <span>HECHA PA' MÍ · GRUPO FRONTERA</span>
+              <span class="m-sep">/</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -246,7 +277,7 @@
             </div>
             <div class="s-bar-col is-peak">
               <span class="s-peak-tag">RÉCORD</span>
-              <span class="s-bar-val">9,370</span>
+              <span class="s-bar-val" id="nov-count-val">9,370</span>
               <div class="s-bar-track">
                 <div class="s-bar-pillar" style="--h: 100%"></div>
               </div>
@@ -447,6 +478,14 @@
               </svg>
               <span>Escuchar esa parte</span>
             </button>
+            <div class="woohoh-timeline" id="woohoh-timeline" aria-hidden="true">
+              <span class="wt-time" id="woohoh-time-cur">01:53</span>
+              <div class="wt-track">
+                <div class="wt-fill" id="woohoh-bar-fill"></div>
+                <span class="wt-drop-mark" title="01:58 · Tú eres mi nena"></span>
+              </div>
+              <span class="wt-time">02:04</span>
+            </div>
             <span class="micro-hint">Sincronizado con el minuto 1:53 · Toca una foto para destacarla</span>
           </div>
 
@@ -495,6 +534,11 @@
                   <img id="vinyl-cover" src="https://i.ytimg.com/vi/G9YbYu37Gk0/hqdefault.jpg" alt="" />
                 </div>
               </div>
+              <div class="vinyl-tonearm" id="vinyl-tonearm" aria-hidden="true">
+                <span class="tonearm-pivot"></span>
+                <span class="tonearm-rod"></span>
+                <span class="tonearm-head"></span>
+              </div>
             </div>
 
             <div class="np-meta">
@@ -502,6 +546,9 @@
               <h3 class="np-title" id="np-title">Online</h3>
               <p class="np-artist" id="np-artist">Aribela</p>
               <p class="np-note" id="np-note"></p>
+              <div class="sound-wave" id="sound-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </div>
 
@@ -651,6 +698,9 @@
 
     <!-- Bottom Navigation Controls -->
     <footer class="bottom-nav">
+      <div class="horizon-progress" aria-hidden="true">
+        <div class="horizon-progress-fill" id="horizon-progress-fill"></div>
+      </div>
       <button class="nav-btn" id="prev-slide-btn" aria-label="Anterior">
         <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
@@ -674,6 +724,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

@@ -36,6 +36,22 @@
   // 13 slides mapped cleanly to the 3 songs
   const SLIDE_TO_BLOCK = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2];
 
+  const CHAPTER_TITLES = [
+    'Portada · 2026',
+    'El Comienzo · 29 Ago',
+    'El Patio · 29 Oct',
+    'Noviembre y Te quiero',
+    'Un Café Contigo',
+    'Tus Favoritos',
+    'Nuestros Planes',
+    'Top 4 que me encantan',
+    'Top 3 Fotos',
+    'Tu Canción · WO OH OH',
+    'Soundtrack',
+    'Puzzle 3×3',
+    'La Carta Secreta'
+  ];
+
   const PATIO_PHOTOS = [
     'img/patio-fachada.jpeg',
     'img/patio-pollo.jpeg',
@@ -246,10 +262,17 @@
 
   /* ---------- DOM REFERENCES ---------- */
   const ambientBg = document.getElementById('ambient-bg');
+  const cursorSpotlight = document.getElementById('cursor-spotlight');
   const cosmosCanvas = document.getElementById('cosmos-canvas');
   const fxCanvas = document.getElementById('fx-canvas');
   const progressTrack = document.getElementById('progress-track');
+  const horizonProgressFill = document.getElementById('horizon-progress-fill');
+  const brandMenuWrap = document.getElementById('brand-menu-wrap');
+  const chaptersBtn = document.getElementById('chapters-btn');
+  const chaptersDrawer = document.getElementById('chapters-drawer');
+  const chaptersList = document.getElementById('chapters-list');
   const slideCounter = document.getElementById('slide-counter');
+  const novCountVal = document.getElementById('nov-count-val');
   const prevSlideBtn = document.getElementById('prev-slide-btn');
   const nextSlideBtn = document.getElementById('next-slide-btn');
   const slidesViewport = document.getElementById('slides-viewport');
@@ -273,6 +296,8 @@
   const cafeNextBtn = document.getElementById('cafe-next-btn');
   const songDiptych = document.getElementById('song-diptych');
   const playWoohohBtn = document.getElementById('play-woohoh-btn');
+  const woohohTimeCur = document.getElementById('woohoh-time-cur');
+  const woohohBarFill = document.getElementById('woohoh-bar-fill');
   const woohohLyrics = document.getElementById('woohoh-lyrics');
   const woohohPrelude = document.getElementById('woohoh-prelude');
   const wLine1 = document.getElementById('w-line-1');
@@ -322,6 +347,8 @@
   const blockChipText = document.getElementById('block-chip-text');
 
   const vinylDisc = document.getElementById('vinyl-disc');
+  const vinylTonearm = document.getElementById('vinyl-tonearm');
+  const soundWave = document.getElementById('sound-wave');
   const npCover = document.getElementById('np-cover');
   const vinylCover = document.getElementById('vinyl-cover');
   const npStatus = document.getElementById('np-status');
@@ -362,6 +389,99 @@
   const fireworksBtnLabel = document.getElementById('fireworks-btn-label');
   const fireworksHint = document.getElementById('fireworks-hint');
   let fireworksClickCount = 0;
+
+  function haptic(pattern = 14) {
+    try {
+      if (navigator && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pattern);
+      }
+    } catch (_) {
+      /* ignore unsupported devices */
+    }
+  }
+
+  /* Interactive Ambient Spotlight + 3D Foil Tilt */
+  function initPointerAtmosphere() {
+    let lastTrailTs = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (cursorSpotlight) {
+        cursorSpotlight.style.setProperty('--mx', `${e.clientX}px`);
+        cursorSpotlight.style.setProperty('--my', `${e.clientY}px`);
+      }
+      if (e.buttons > 0 && performance.now() - lastTrailTs > 45) {
+        lastTrailTs = performance.now();
+        burstSparks(e.clientX, e.clientY, 3);
+      }
+    }, { passive: true });
+
+    if (boosterPack) {
+      boosterPack.addEventListener('pointermove', (e) => {
+        const r = boosterPack.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        boosterPack.style.setProperty('--tilt-x', `${(-ny * 14).toFixed(2)}deg`);
+        boosterPack.style.setProperty('--tilt-y', `${(nx * 16).toFixed(2)}deg`);
+      });
+      boosterPack.addEventListener('pointerleave', () => {
+        boosterPack.style.setProperty('--tilt-x', '0deg');
+        boosterPack.style.setProperty('--tilt-y', '0deg');
+      });
+    }
+  }
+
+  function animateNovCount() {
+    if (!novCountVal) return;
+    const target = 9370;
+    const dur = 1150;
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      novCountVal.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function closeChaptersDrawer() {
+    if (!chaptersDrawer || !brandMenuWrap) return;
+    chaptersDrawer.hidden = true;
+    brandMenuWrap.classList.remove('open');
+  }
+
+  function renderChaptersMenu() {
+    if (!chaptersList) return;
+    chaptersList.innerHTML = '';
+    CHAPTER_TITLES.forEach((title, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chapter-item${idx === currentSlide ? ' active' : ''}`;
+      btn.innerHTML = `
+        <span class="chapter-num">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="chapter-name">${title}</span>
+      `;
+      btn.addEventListener('click', () => {
+        haptic(10);
+        goToSlide(idx);
+        closeChaptersDrawer();
+      });
+      chaptersList.appendChild(btn);
+    });
+  }
+
+  if (chaptersBtn && chaptersDrawer && brandMenuWrap) {
+    chaptersBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMusicDrawer();
+      const willOpen = chaptersDrawer.hidden;
+      chaptersDrawer.hidden = !willOpen;
+      brandMenuWrap.classList.toggle('open', willOpen);
+      if (willOpen) renderChaptersMenu();
+    });
+    document.addEventListener('click', (e) => {
+      if (!brandMenuWrap.contains(e.target)) closeChaptersDrawer();
+    });
+  }
 
   /* ========================================================================
      1. CONFETTI & FIREWORKS FX ENGINE
@@ -727,6 +847,10 @@
     const totStr = String(totalSlides).padStart(2, '0');
     slideCounter.textContent = `${numStr}/${totStr}`;
 
+    if (horizonProgressFill) {
+      horizonProgressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+    }
+
     prevSlideBtn.disabled = currentSlide === 0;
     nextSlideBtn.disabled = currentSlide === totalSlides - 1;
 
@@ -734,6 +858,20 @@
 
     if (!isInitial && typeof spawnShootingStar === 'function') {
       spawnShootingStar();
+      if (Math.random() > 0.55) setTimeout(spawnShootingStar, 260);
+    }
+
+    if (currentSlide === 3) {
+      animateNovCount();
+    }
+
+    if (currentSlide === 5 && scrapbookCollage && !scrapbookCollage.querySelector('.collage-tile.active')) {
+      const firstTile = scrapbookCollage.querySelector('.collage-tile');
+      if (firstTile) {
+        firstTile.classList.add('active');
+        ccTitle.textContent = COLLAGE_ITEMS[0].title;
+        ccNote.textContent = COLLAGE_ITEMS[0].note;
+      }
     }
 
     const blockIdx = SLIDE_TO_BLOCK[currentSlide];
@@ -759,6 +897,7 @@
     }
 
     closeMusicDrawer();
+    closeChaptersDrawer();
   }
 
   prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
@@ -844,6 +983,7 @@
   }
 
   function completeUnlock() {
+    haptic([18, 30, 28]);
     userPaused = false;
     if (!isPlaying) playTrack(currentTrackIndex, true);
     const rect = slideUnlock.getBoundingClientRect();
@@ -1156,6 +1296,9 @@
     if (!woohohLyrics) return;
     woohohLyrics.classList.remove('is-dropping', 'is-settled');
     if (woohohPrelude) woohohPrelude.classList.remove('show');
+    if (songDiptych) songDiptych.classList.remove('beat-hit');
+    if (woohohTimeCur) woohohTimeCur.textContent = '01:53';
+    if (woohohBarFill) woohohBarFill.style.width = '0%';
     [wLine1, wLine2, wLine3, wLine4].forEach((el) => {
       if (el) el.classList.remove('show');
     });
@@ -1163,11 +1306,29 @@
     woohohFired4 = false;
   }
 
+  function formatMinSec(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
   function applyWoohohTime(t) {
     if (!woohohLyrics) return;
     const showPrelude = t >= 113.4 && t < 117.75;
     const isDropping = t >= 117.8 && t < 124.4;
     const isSettled = t >= 124.4;
+
+    if (woohohTimeCur && woohohBarFill) {
+      const clamped = Math.max(113.2, Math.min(124.4, t));
+      const pct = ((clamped - 113.2) / (124.4 - 113.2)) * 100;
+      woohohTimeCur.textContent = formatMinSec(clamped);
+      woohohBarFill.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    if (songDiptych) {
+      songDiptych.classList.toggle('beat-hit', t >= 117.9 && t < 121.8);
+    }
 
     if (woohohPrelude) woohohPrelude.classList.toggle('show', showPrelude);
     woohohLyrics.classList.toggle('is-dropping', isDropping);
@@ -1181,9 +1342,10 @@
       wLine3.classList.toggle('show', show3);
       if (show3 && !woohohFired3) {
         woohohFired3 = true;
+        haptic(16);
         if (songDiptych) {
           const r = songDiptych.getBoundingClientRect();
-          burstSparks(r.left + r.width * 0.52, r.top + r.height * 0.5, 22);
+          burstSparks(r.left + r.width * 0.52, r.top + r.height * 0.5, 24);
         }
       }
     }
@@ -1193,10 +1355,11 @@
       wLine4.classList.toggle('show', show4);
       if (show4 && !woohohFired4) {
         woohohFired4 = true;
+        haptic([15, 25, 25]);
         if (songDiptych) {
           const r = songDiptych.getBoundingClientRect();
-          burstSparks(r.left + r.width * 0.5, r.top + r.height * 0.55, 28);
-          fireConfetti(r.left + r.width * 0.5, r.top + r.height * 0.45, 42);
+          burstSparks(r.left + r.width * 0.5, r.top + r.height * 0.55, 30);
+          fireConfetti(r.left + r.width * 0.5, r.top + r.height * 0.45, 48);
         }
       }
     }
@@ -1375,6 +1538,7 @@
   function openBoosterPack() {
     if (packOpened) return;
     packOpened = true;
+    haptic([20, 35, 30]);
     const rect = boosterPack.getBoundingClientRect();
     boosterPack.classList.add('ripping');
     fireConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.35, 95);
@@ -1649,6 +1813,9 @@
     pillPlayBtn.classList.toggle('is-playing', isPlaying);
     stPlayBtn.classList.toggle('is-playing', isPlaying);
     vinylDisc.classList.toggle('spinning', isPlaying);
+    if (vinylTonearm) vinylTonearm.classList.toggle('playing', isPlaying);
+    if (soundWave) soundWave.classList.toggle('playing', isPlaying);
+    document.body.classList.toggle('music-playing', isPlaying);
 
     renderMusicLists();
   }
@@ -1891,9 +2058,10 @@
 
     letterTaps++;
     updateLetterSeal();
+    haptic(letterTaps >= REQUIRED_TAPS ? [30, 40, 45] : 14);
 
     const r = waxSeal.getBoundingClientRect();
-    burstSparks(r.left + r.width / 2, r.top + r.height / 2, 16);
+    burstSparks(r.left + r.width / 2, r.top + r.height / 2, 16 + letterTaps);
 
     envelopeTrigger.classList.remove('shake');
     void envelopeTrigger.offsetWidth;
@@ -2618,9 +2786,11 @@
   if (roseReplayBtn) roseReplayBtn.addEventListener('click', startBinaryRoseFinale);
 
   /* ---------- INIT ---------- */
+  initPointerAtmosphere();
   initCosmos();
   initFXCanvas();
   buildProgressSegments();
+  renderChaptersMenu();
   goToSlide(0, true);
   syncMusicUI();
   renderPatioStack();
