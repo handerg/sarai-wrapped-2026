@@ -2504,17 +2504,8 @@
     hkStack.classList.add('show');
   }
 
-  function renderHiFiLyrics(force = false) {
-    if (!force && renderedLyricsTrackIdx === currentTrackIndex) return;
-    renderedLyricsTrackIdx = currentTrackIndex;
-    activeLyricIdx = -1;
-
-    const track = TRACKS[currentTrackIndex];
-    if (hkArtBg) hkArtBg.style.backgroundImage = `url('${track.cover}')`;
-    const lines = track.lyrics || [];
-    if (lines[0]) {
-      setKineticLyricDisplay(lines[0].text, track.title);
-    }
+  function renderHiFiLyrics() {
+    /* Clean Spotify-style player without live lyrics */
   }
 
   function formatShortTime(sec) {
@@ -2539,21 +2530,6 @@
       if (hifiDurTime && dur > 0) hifiDurTime.textContent = formatShortTime(dur);
       if (hifiProgressFill && dur > 0) {
         hifiProgressFill.style.width = `${Math.min(100, (cur / dur) * 100).toFixed(2)}%`;
-      }
-
-      const track = TRACKS[currentTrackIndex];
-      const lines = track.lyrics || [];
-      // Slight lead offset (+1.1s) so lyrics hit right on the main vocal attack instead of trailing echoes
-      const lyricClock = cur + 1.1;
-      let found = 0;
-      for (let i = 0; i < lines.length; i++) {
-        if (lyricClock >= lines[i].t) found = i;
-        else break;
-      }
-
-      if (found !== activeLyricIdx && lines.length > 0) {
-        activeLyricIdx = found;
-        setKineticLyricDisplay(lines[found].text, track.title);
       }
     }
 
