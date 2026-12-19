@@ -271,11 +271,12 @@
   const totalSlides = slides.length;
   let currentSlide = 0;
 
-  // Music State — Hecha Pa' Mí plays throughout; WO OH OH triggers on Slide 9
+  // Music State — Hecha Pa' Mí plays throughout; saves exact timestamp when interrupted!
   const DEFAULT_TRACK_INDEX = 2; // Hecha Pa' Mí — Grupo Frontera
   let ytPlayer = null;
   let ytReady = false;
   let currentTrackIndex = DEFAULT_TRACK_INDEX;
+  let savedMainTrackTime = 0;
   let manualTrackSelected = false;
   let renderedLyricsTrackIdx = -1;
   let activeLyricIdx = -1;
@@ -354,9 +355,16 @@
   const constFullOverlay = document.getElementById('const-full-overlay');
   const constFullCanvas = document.getElementById('const-full-canvas');
   const top3Burst = document.getElementById('top3-burst');
-  const hkPrev = document.getElementById('hk-prev');
-  const hkCurr = document.getElementById('hk-curr');
-  const hkNext = document.getElementById('hk-next');
+  const top3CatBurst = document.getElementById('top3-cat-burst');
+  const tb1 = document.getElementById('tb-1');
+  const tb2 = document.getElementById('tb-2');
+  const tb3 = document.getElementById('tb-3');
+  const hkArtBg = document.getElementById('hk-art-bg');
+  const hkStack = document.getElementById('hk-stack');
+  const hkTop = document.getElementById('hk-top');
+  const hkMid = document.getElementById('hk-mid');
+  const hkBot = document.getElementById('hk-bot');
+  const hkEcho = document.getElementById('hk-echo');
   const smLine1 = document.getElementById('sm-line-1');
   const smLine2 = document.getElementById('sm-line-2');
 
@@ -1057,15 +1065,14 @@
       stopTreeLoop();
     }
 
-    // Restore Hecha Pa' Mí when leaving special audio slides (Loco card, WO OH OH, Soundtrack without manual pick, or Snowman Tree)
+    // Restore Hecha Pa' Mí FROM ITS EXACT SAVED TIMESTAMP when leaving special audio slides
     if (!isInitial && !userPaused && currentSlide !== 9 && currentSlide !== 12) {
       const leavingSpecial = (prevSlide === 7 && playingSpecialId) ||
         (prevSlide === 9 && currentSlide !== 10) ||
         (prevSlide === 10 && !manualTrackSelected) ||
         (prevSlide === 12);
       if (leavingSpecial && (!manualTrackSelected || playingSpecialId)) {
-        playingSpecialId = null;
-        playTrack(DEFAULT_TRACK_INDEX, true);
+        resumeMainTrack();
       }
     }
 
@@ -1590,6 +1597,7 @@
     woohohFallbackStartTs = null;
 
     if (forcePlay || !userPaused) {
+      saveMainTrackPosition();
       userPaused = false;
       playTrack(1, true, WOOHOH_START_SEC);
     }
@@ -2127,8 +2135,7 @@
             playSpecialVideo(LOCO_VIDEO_ID, LOCO_START_SEC);
           }
         } else if (item.playLoco && playingSpecialId === LOCO_VIDEO_ID && !userPaused) {
-          playingSpecialId = null;
-          playTrack(DEFAULT_TRACK_INDEX, true);
+          resumeMainTrack();
         }
       };
 
@@ -2175,17 +2182,39 @@
 
       if (offset === 0) {
         attachSwipePhysics(card, (dir) => {
-          const wasFirst = polaroidIndex === 0;
+          const swipedIdx = polaroidIndex;
           polaroidIndex = (polaroidIndex + (dir > 0 ? 1 : -1) + total) % total;
           renderPolaroidStack();
-          if (wasFirst && top3Burst) {
-            top3Burst.classList.remove('active');
-            void top3Burst.offsetWidth;
-            top3Burst.classList.add('active');
-            haptic([16, 24, 24]);
-            const r = polaroidStack.getBoundingClientRect();
-            fireConfetti(r.left + r.width / 2, r.top + r.height * 0.45, 58);
-            setTimeout(() => top3Burst.classList.remove('active'), 2100);
+
+          const r = polaroidStack.getBoundingClientRect();
+          if (swipedIdx === 0 || swipedIdx === 1) {
+            if (top3CatBurst) top3CatBurst.classList.remove('active');
+            if (top3Burst && tb1 && tb2 && tb3) {
+              if (swipedIdx === 0) {
+                tb1.textContent = 'PRECIOSA';
+                tb2.textContent = 'hermosa';
+                tb3.textContent = 'muak';
+              } else {
+                tb1.textContent = 'ODIOSA';
+                tb2.textContent = 'muñequita';
+                tb3.textContent = 'malgeniada';
+              }
+              top3Burst.classList.remove('active');
+              void top3Burst.offsetWidth;
+              top3Burst.classList.add('active');
+              haptic([16, 24, 24]);
+              fireConfetti(r.left + r.width / 2, r.top + r.height * 0.45, 58);
+              setTimeout(() => top3Burst.classList.remove('active'), 2100);
+            }
+          } else if (swipedIdx === 2 && top3CatBurst) {
+            if (top3Burst) top3Burst.classList.remove('active');
+            top3CatBurst.classList.remove('active');
+            void top3CatBurst.offsetWidth;
+            top3CatBurst.classList.add('active');
+            haptic([18, 28, 32]);
+            fireConfetti(r.left + r.width / 2, r.top + r.height * 0.45, 68);
+            burstSparks(r.left + r.width / 2, r.top + r.height * 0.45, 28);
+            setTimeout(() => top3CatBurst.classList.remove('active'), 2400);
           }
         });
       }
@@ -2335,7 +2364,22 @@
   ];
   let playingSpecialId = null;
 
+  function saveMainTrackPosition() {
+    if (!playingSpecialId && currentTrackIndex === DEFAULT_TRACK_INDEX && ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+      const t = ytPlayer.getCurrentTime();
+      if (isFinite(t) && t > 1) {
+        savedMainTrackTime = t;
+      }
+    }
+  }
+
+  function resumeMainTrack() {
+    playingSpecialId = null;
+    playTrack(DEFAULT_TRACK_INDEX, true, savedMainTrackTime > 1 ? savedMainTrackTime : 0);
+  }
+
   function playSpecialVideo(videoId, startSeconds = 0) {
+    saveMainTrackPosition();
     playingSpecialId = videoId;
     if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
       ytPlayer.unMute();
@@ -2349,15 +2393,42 @@
     }
   }
 
+  function splitLineIntoKineticLayers(text, titleLabel) {
+    const words = text.trim().split(/\s+/);
+    if (words.length <= 3) {
+      return { top: titleLabel, mid: text, bot: words[words.length - 1] || text, echo: words[words.length - 1] || text };
+    }
+    const cut1 = Math.max(1, Math.floor(words.length * 0.32));
+    const cut2 = Math.max(cut1 + 1, Math.floor(words.length * 0.68));
+    const topStr = words.slice(0, cut1).join(' ');
+    const midStr = words.slice(cut1, cut2).join(' ');
+    const botStr = words.slice(cut2).join(' ');
+    return { top: topStr, mid: midStr, bot: botStr, echo: botStr };
+  }
+
+  function setKineticLyricDisplay(lineText, trackTitle) {
+    if (!hkStack || !hkTop || !hkMid || !hkBot || !hkEcho) return;
+    const parts = splitLineIntoKineticLayers(lineText, trackTitle);
+    hkStack.classList.remove('show');
+    hkTop.textContent = parts.top;
+    hkMid.textContent = parts.mid;
+    hkBot.textContent = parts.bot;
+    hkEcho.textContent = parts.echo;
+    void hkStack.offsetWidth;
+    hkStack.classList.add('show');
+  }
+
   function renderHiFiLyrics(force = false) {
     if (!force && renderedLyricsTrackIdx === currentTrackIndex) return;
     renderedLyricsTrackIdx = currentTrackIndex;
     activeLyricIdx = -1;
 
-    const lines = TRACKS[currentTrackIndex].lyrics || [];
-    if (hkPrev) hkPrev.textContent = '';
-    if (hkCurr) hkCurr.textContent = lines[0] ? lines[0].text : '';
-    if (hkNext) hkNext.textContent = lines[1] ? lines[1].text : '';
+    const track = TRACKS[currentTrackIndex];
+    if (hkArtBg) hkArtBg.style.backgroundImage = `url('${track.cover}')`;
+    const lines = track.lyrics || [];
+    if (lines[0]) {
+      setKineticLyricDisplay(lines[0].text, track.title);
+    }
   }
 
   function formatShortTime(sec) {
@@ -2384,7 +2455,8 @@
         hifiProgressFill.style.width = `${Math.min(100, (cur / dur) * 100).toFixed(2)}%`;
       }
 
-      const lines = TRACKS[currentTrackIndex].lyrics || [];
+      const track = TRACKS[currentTrackIndex];
+      const lines = track.lyrics || [];
       let found = 0;
       for (let i = 0; i < lines.length; i++) {
         if (cur >= lines[i].t) found = i;
@@ -2393,14 +2465,7 @@
 
       if (found !== activeLyricIdx && lines.length > 0) {
         activeLyricIdx = found;
-        if (hkPrev) hkPrev.textContent = lines[found - 1] ? lines[found - 1].text : '';
-        if (hkCurr) {
-          hkCurr.textContent = lines[found].text;
-          hkCurr.classList.remove('pop');
-          void hkCurr.offsetWidth;
-          hkCurr.classList.add('pop');
-        }
-        if (hkNext) hkNext.textContent = lines[found + 1] ? lines[found + 1].text : '';
+        setKineticLyricDisplay(lines[found].text, track.title);
       }
     }
 

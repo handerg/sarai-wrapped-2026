@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body class="intro-locked">
   <!-- Cinematic Presentation Intro Curtain -->
@@ -281,7 +281,7 @@
       <section class="slide" data-slide="2">
         <div class="slide-inner patio-only-layout">
           <div class="patio-copy-side reveal">
-            <span class="kicker-line">02 // NUESTRA SALIDA FAVORITA</span>
+            <span class="kicker-line">02 // MI SALIDA FAVORITA CONTIGO</span>
             <h2 class="bold-heading">
               29 de octubre,<br /><em>El Patio</em>
             </h2>
@@ -499,11 +499,14 @@
 
           <div class="polaroid-stage reveal" style="--d: 0.14s">
             <div class="polaroid-stack" id="polaroid-stack" aria-label="Pila de fotos arrastrables"></div>
-            <!-- Kinetic Superimposed Burst on First Photo Pull -->
+            <!-- Kinetic Superimposed Bursts on Each Top 3 Photo Pull -->
             <div class="top3-burst" id="top3-burst" aria-hidden="true">
-              <span class="tb-line tb-1">PRECIOSA</span>
-              <span class="tb-line tb-2">hermosa</span>
-              <span class="tb-line tb-3">muak</span>
+              <span class="tb-line tb-1" id="tb-1">PRECIOSA</span>
+              <span class="tb-line tb-2" id="tb-2">hermosa</span>
+              <span class="tb-line tb-3" id="tb-3">muak</span>
+            </div>
+            <div class="top3-cat-burst" id="top3-cat-burst" aria-hidden="true">
+              <img src="img/cat-kiss.jpg" alt="Gato tirando un beso" />
             </div>
           </div>
 
@@ -657,16 +660,20 @@
                 </div>
               </div>
 
-              <!-- Kinetic Beat-Synced Lyrics Stage (Like WO OH OH) -->
+              <!-- Superimposed Kinetic Lyrics Stage (Exact "mi nena" Editorial Style) -->
               <div class="hifi-lyrics-shell">
                 <div class="hifi-lyrics-header">
                   <span>LETRA SINCRONIZADA</span>
                   <span class="hl-hint">En vivo con la canción</span>
                 </div>
                 <div class="hifi-kinetic-stage" id="hifi-kinetic-stage" aria-live="polite">
-                  <span class="hk-line hk-prev" id="hk-prev"></span>
-                  <span class="hk-line hk-curr" id="hk-curr">Dale Play para ver la letra en vivo…</span>
-                  <span class="hk-line hk-next" id="hk-next"></span>
+                  <div class="hk-art-bg" id="hk-art-bg" aria-hidden="true"></div>
+                  <div class="hk-stack" id="hk-stack">
+                    <span class="hk-layer hk-top" id="hk-top">EN REPRODUCCIÓN</span>
+                    <span class="hk-layer hk-mid" id="hk-mid">Hecha pa' mí</span>
+                    <span class="hk-layer hk-bot" id="hk-bot">pa' mí</span>
+                    <span class="hk-layer hk-echo" id="hk-echo">pa' mí</span>
+                  </div>
                 </div>
               </div>
 
@@ -874,6 +881,6 @@
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>
